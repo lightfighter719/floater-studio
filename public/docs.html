@@ -816,6 +816,81 @@
       margin: 0 !important;
     }
 
+    /* REST API Method Badges */
+    .http-method {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+      letter-spacing: 0.04em;
+    }
+
+    .http-get {
+      background: rgba(34, 197, 94, 0.14);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+
+    .http-post {
+      background: rgba(255, 77, 26, 0.15);
+      color: #ff7a52;
+      border: 1px solid rgba(255, 77, 26, 0.4);
+    }
+
+    /* Contact & Community Cards */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 18px 0 12px;
+    }
+
+    .contact-card {
+      background: linear-gradient(160deg, #161822 0%, #11131a 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--edge-hi);
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .contact-card:hover {
+      border-color: rgba(255, 77, 26, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .contact-card-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .contact-card h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+      color: #ffffff;
+    }
+
+    .contact-card p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text-sec);
+    }
+
+    .contact-card .btn {
+      width: fit-content;
+    }
+
     @media (max-width: 960px) {
       .docs-layout {
         grid-template-columns: 1fr;
@@ -828,7 +903,8 @@
       .logo-card {
         max-width: 240px;
       }
-      .spec-grid {
+      .spec-grid,
+      .contact-grid {
         grid-template-columns: 1fr;
       }
       h1 { font-size: 34px; }
@@ -848,6 +924,8 @@
     </a>
 
     <div class="header-actions">
+      <a href="#kv-api" class="btn">REST API</a>
+      <a href="#contact" class="btn">Contact</a>
       <a href="https://www.npmjs.com/package/floater-js" target="_blank" rel="noopener" class="btn">npm ↗</a>
       <a href="https://github.com/lightfighter719/floater-studio" target="_blank" rel="noopener" class="btn">GitHub ↗</a>
       <a href="/" class="btn btn-primary">Open Visual Studio →</a>
@@ -867,8 +945,9 @@
       <a href="#events">Lifecycle Events</a>
       <span class="toc-heading">Ecosystem</span>
       <a href="#frameworks">React, Vue &amp; Astro</a>
-      <a href="#kv-api">Permanent Embeds</a>
-      <a href="#npm-package">npm &amp; CDN Mirrors</a>
+      <a href="#kv-api">REST Edge API</a>
+      <a href="#npm-package">npm, CLI &amp; CDN</a>
+      <a href="#contact">Contact &amp; Support</a>
     </nav>
 
     <main class="docs-content">
@@ -1265,32 +1344,115 @@ export function FloaterWidget({ id = '1798781028' }: { id?: string }) {
         </div>
       </section>
 
-      <!-- 9. Permanent Embed API -->
+      <!-- 9. REST Edge Hosting API -->
       <section id="kv-api">
-        <h2>9. Permanent Global Edge Hosting</h2>
-        <p>Every widget published in the <a href="/" style="color: var(--accent);">floater.js Studio</a> is stored permanently in Cloudflare Workers KV and served globally with edge caching and CORS enabled:</p>
+        <h2>9. Permanent Edge Hosting &amp; REST API</h2>
+        <p>Every widget published via <a href="/" style="color: var(--accent);">Floater Studio</a> or the REST API is stored permanently in <strong>Cloudflare Workers KV</strong> and served globally over Cloudflare's edge cache with <code>Access-Control-Allow-Origin: *</code>.</p>
 
-        <div class="code-block">
-          <div class="code-block-bar">
-            <span>Permanent Global Script Embed</span>
-            <button type="button" class="copy-btn" data-copy='<script src="https://fstudio.jessejesse.com/b/1798781028.js" defer></script>'>Copy</button>
-          </div>
-          <pre><code>&lt;script src="https://fstudio.jessejesse.com/b/1798781028.js" defer&gt;&lt;/script&gt;</code></pre>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>Endpoint</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="http-method http-post">POST</span></td>
+                <td><code>/api/buttons</code></td>
+                <td>Publishes a new widget script or updates an existing ID (requires matching <code>editToken</code> to overwrite an existing slug).</td>
+              </tr>
+              <tr>
+                <td><span class="http-method http-get">GET</span></td>
+                <td><code>/api/buttons/:id</code></td>
+                <td>Returns public metadata, Studio config JSON, byte size, timestamps, and embed links for <code>/?id=:id</code> editing or remixing.</td>
+              </tr>
+              <tr>
+                <td><span class="http-method http-get">GET / HEAD</span></td>
+                <td><code>/b/:id.js</code></td>
+                <td>Serves the permanent hosted JavaScript bundle (<code>application/javascript</code>, edge-cached <code>s-maxage=86400</code>, CORS <code>*</code>).</td>
+              </tr>
+              <tr>
+                <td><span class="http-method http-get">GET</span></td>
+                <td><code>/healthz</code></td>
+                <td>Edge &amp; KV storage health check returning <code>{"status":"ok","storage":"kv"}</code>.</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
 
-        <p>Publish unlimited widgets under unique IDs (<code>/b/support.js</code>, <code>/b/portfolio.js</code>, etc.) and edit them in-place via <code>https://fstudio.jessejesse.com/?id=&lt;your-id&gt;</code>.</p>
-      </section>
-
-      <!-- 10. npm Package & CDN Mirrors -->
-      <section id="npm-package">
-        <h2>10. npm Package &amp; Global CDN Mirrors</h2>
-        <p>Install <strong>floater-js</strong> from npm for dual ESM + CommonJS exports, TypeScript declarations, and the React <code>FloaterLogo</code> component — or load directly from any global CDN:</p>
+        <h3>Publish or Update a Widget via <code>curl</code></h3>
         <div class="code-block">
           <div class="code-block-bar">
-            <span>Shell — npm Install</span>
-            <button type="button" class="copy-btn" data-copy="npm i floater-js">Copy</button>
+            <span>POST https://fstudio.jessejesse.com/api/buttons</span>
+            <button type="button" class="copy-btn" data-copy='curl -X POST https://fstudio.jessejesse.com/api/buttons \
+  -H "Content-Type: application/json" \
+  -d &apos;{
+    "id": "my-brand-widget",
+    "script": "/* your floater.js bundle */",
+    "config": { "targetUrl": "https://jessejesse.com", "tooltipText": "JesseJesse.com" }
+  }&apos;'>Copy</button>
           </div>
-          <pre><code>npm i floater-js</code></pre>
+          <pre><code>curl -X POST https://fstudio.jessejesse.com/api/buttons \
+  -H "Content-Type: application/json" \
+  -d '{
+    "id": "my-brand-widget",
+    "script": "/* your floater.js bundle */",
+    "config": { "targetUrl": "https://jessejesse.com", "tooltipText": "JesseJesse.com" }
+  }'</code></pre>
+        </div>
+
+        <h3>API Response Schema</h3>
+        <div class="code-block">
+          <div class="code-block-bar">
+            <span>201 Created — JSON Response</span>
+            <button type="button" class="copy-btn" data-copy='{
+  "id": "my-brand-widget",
+  "scriptUrl": "https://fstudio.jessejesse.com/b/my-brand-widget.js",
+  "embedTag": "<script src=\"https://fstudio.jessejesse.com/b/my-brand-widget.js\" defer></script>",
+  "editUrl": "https://fstudio.jessejesse.com/?id=my-brand-widget",
+  "editToken": "generated-secret-token-for-future-updates",
+  "bytes": 4120,
+  "updated": false
+}'>Copy</button>
+          </div>
+          <pre><code>{
+  "id": "my-brand-widget",
+  "scriptUrl": "https://fstudio.jessejesse.com/b/my-brand-widget.js",
+  "embedTag": "&lt;script src=\"https://fstudio.jessejesse.com/b/my-brand-widget.js\" defer&gt;&lt;/script&gt;",
+  "editUrl": "https://fstudio.jessejesse.com/?id=my-brand-widget",
+  "editToken": "generated-secret-token-for-future-updates",
+  "bytes": 4120,
+  "updated": false
+}</code></pre>
+        </div>
+
+        <div class="callout">
+          <strong>Limits &amp; Ownership Protection:</strong> Custom IDs accept <code>3–48</code> characters (<code>a-z</code>, <code>0-9</code>, <code>-</code>, <code>_</code>). Max script payload is <code>512 KB</code> (max config <code>128 KB</code>). Each published widget stores a SHA-256 hash of its <code>editToken</code> so only the creator can overwrite it — updates automatically purge Cloudflare's edge cache in milliseconds.
+        </div>
+      </section>
+
+      <!-- 10. npm, CLI & Global CDN Mirrors -->
+      <section id="npm-package">
+        <h2>10. npm Package, CLI &amp; Global CDN Mirrors</h2>
+        <p>Run the zero-dependency interactive CLI straight from any terminal, install <strong>floater-js</strong> via npm for dual ESM + CommonJS + TypeScript + React <code>FloaterLogo</code>, or load directly from any global CDN:</p>
+
+        <div class="code-block">
+          <div class="code-block-bar">
+            <span>Shell — Interactive CLI &amp; Library Install</span>
+            <button type="button" class="copy-btn" data-copy="npx floater-js">Copy</button>
+          </div>
+          <pre><code># Interactive widget generator (creates ready-to-open floater-test.html)
+npx floater-js
+
+# Quick zero-prompt generation or copyable 1-line &lt;script&gt; tag
+npx floater-js --yes
+npx floater-js --tag
+
+# Install as a dependency
+npm i floater-js</code></pre>
         </div>
 
         <div class="code-block">
@@ -1322,11 +1484,56 @@ import { FloaterLogo } from 'floater-js/logo';</code></pre>
         </div>
       </section>
 
+      <!-- 11. Contact, Community & Open Source -->
+      <section id="contact">
+        <h2>11. Contact, Community &amp; Support</h2>
+        <p><strong>floater.js</strong> is created and maintained by <strong>JesseRoper</strong> under the MIT License — free for personal projects, startups, and commercial websites worldwide.</p>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <div>
+              <div class="contact-card-eyebrow">Creator &amp; Direct Contact</div>
+              <h3>JesseRoper</h3>
+              <p>Questions about custom floating widgets, brand integrations, sponsorships, or collaborations? Reach out directly via JesseJesse.com.</p>
+            </div>
+            <a href="https://jessejesse.com" target="_blank" rel="noopener" class="btn btn-primary">Visit JesseJesse.com ↗</a>
+          </div>
+
+          <div class="contact-card">
+            <div>
+              <div class="contact-card-eyebrow">Bugs &amp; Feature Requests</div>
+              <h3>GitHub Issues</h3>
+              <p>Found a browser edge case, want a new Studio preset, or need a new <code>data-*</code> attribute? Open an issue directly on the repository.</p>
+            </div>
+            <a href="https://github.com/lightfighter719/floater-studio/issues" target="_blank" rel="noopener" class="btn">Open an Issue ↗</a>
+          </div>
+
+          <div class="contact-card">
+            <div>
+              <div class="contact-card-eyebrow">Community &amp; Showcase</div>
+              <h3>GitHub Discussions</h3>
+              <p>Show off a widget you built with <code>floater.js</code>, ask integration questions for React / Next.js / Astro, or vote on roadmap ideas.</p>
+            </div>
+            <a href="https://github.com/lightfighter719/floater-studio/discussions" target="_blank" rel="noopener" class="btn">Join Discussions ↗</a>
+          </div>
+
+          <div class="contact-card">
+            <div>
+              <div class="contact-card-eyebrow">Open Source · MIT License</div>
+              <h3>Contribute &amp; Self-Host</h3>
+              <p>Fork the Studio, run locally on Node.js, or deploy your own Cloudflare Workers + KV instance in one command with <code>npm run deploy</code>.</p>
+            </div>
+            <a href="https://github.com/lightfighter719/floater-studio" target="_blank" rel="noopener" class="btn">Star on GitHub ↗</a>
+          </div>
+        </div>
+      </section>
+
       <footer class="docs-footer">
         <span><strong>floater.js</strong> v3.2.0 — by <strong>JesseRoper</strong> (MIT License)</span>
         <span>
           <a href="/">Visual Studio</a> ·
-          <a href="/floater.js" download="floater.js">Download Library</a> ·
+          <a href="#kv-api">REST API</a> ·
+          <a href="#contact">Contact</a> ·
           <a href="/logo.svg" download="floater-logo.svg">SVG Logo</a> ·
           <a href="https://www.npmjs.com/package/floater-js" target="_blank" rel="noopener">npm: floater-js</a> ·
           <a href="https://github.com/lightfighter719/floater-studio" target="_blank" rel="noopener">GitHub</a>
