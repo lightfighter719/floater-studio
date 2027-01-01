@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Floater Studio — Visual Floating Button Creator &amp; Permanent Embed Host</title>
+  <meta name="description" content="Design, preview, drag-test, publish permanent hosted script embeds, and export zero-dependency Floater.js floating action buttons.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="studio-shell">
+    <!-- Top Studio Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.8" opacity="0.45"/>
+              <circle cx="15.5" cy="15.5" r="4.5" fill="currentColor"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1>Floater Studio</h1>
+            <span class="brand-meta">Floater.js by J.R.</span>
+          </div>
+        </div>
+
+        <div class="preset-bar" role="group" aria-label="Starter presets">
+          <button type="button" class="preset-chip active" data-preset="jr-classic" id="preset-jr-classic">J.R. Classic</button>
+          <button type="button" class="preset-chip" data-preset="obsidian-portal" id="preset-obsidian-portal">Portal</button>
+          <button type="button" class="preset-chip" data-preset="support-beacon" id="preset-support-beacon">Support</button>
+          <button type="button" class="preset-chip" data-preset="cli-link" id="preset-cli-link">Direct Link</button>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <button type="button" class="npm-copy-btn" id="copy-npm-top" title="Copy npm install command">
+          <span class="npm-prompt">$</span>
+          <span class="npm-cmd">npm i floater-xyz</span>
+          <span class="npm-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </span>
+        </button>
+
+        <button type="button" class="btn-secondary" id="btn-export-zip-top">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Export .ZIP</span>
+        </button>
+
+        <button type="button" class="btn-primary" id="btn-publish-top">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v14"/><polyline points="7 7 12 2 17 7"/><path d="M20 16v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3"/></svg>
+          <span id="btn-publish-top-label">Publish Embed</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Split Workbench -->
+    <main class="workbench">
+      <!-- Left Inspector -->
+      <aside class="inspector" aria-label="Button configuration inspector">
+        <nav class="inspector-tabs" role="tablist" aria-label="Inspector sections">
+          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="design" id="tab-design">Design</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="behavior" id="tab-behavior">Behavior</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="popup" id="tab-popup">Popup</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="cli" id="tab-cli">Saved</button>
+        </nav>
+
+        <div class="inspector-scroll">
+          <!-- TAB 1: DESIGN -->
+          <section class="tab-panel active" id="panel-design" role="tabpanel" aria-labelledby="tab-design">
+            <div class="control-group">
+              <div class="group-header">
+                <h2 class="group-title">Identity &amp; Embed Slug</h2>
+                <button type="button" class="micro-btn" id="btn-regen-id" title="Generate new unique ID">New ID</button>
+              </div>
+
+              <div class="field-row">
+                <label class="field-label" for="input-instance-id">Button ID / Embed Slug</label>
+                <div class="input-with-prefix">
+                  <span class="input-prefix">btn-</span>
+                  <input type="text" id="input-instance-id" class="text-input mono" value="1798781028" spellcheck="false" autocomplete="off">
+                </div>
+              </div>
+
+              <div class="field-row">
+                <label class="field-label" for="input-tooltip-text">Tooltip Label</label>
+                <input type="text" id="input-tooltip-text" class="text-input" value="JesseJesse.com" placeholder="e.g. JesseJesse.com">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="group-header">
+                <h2 class="group-title">Button Artwork</h2>
+              </div>
+
+              <div class="segmented-control" role="group" aria-label="Button visual source">
+                <button type="button" class="seg-btn active" data-source="image" id="src-image">Image URL</button>
+                <button type="button" class="seg-btn" data-source="upload" id="src-upload">Upload</button>
+                <button type="button" class="seg-btn" data-source="icon" id="src-icon">Icon</button>
+                <button type="button" class="seg-btn" data-source="text" id="src-text">Text</button>
+              </div>
+
+              <!-- Image URL subpanel -->
+              <div class="source-pane active" id="source-pane-image">
+                <div class="field-row">
+                  <label class="field-label" for="input-image-url">Background Image URL</label>
+                  <input type="url" id="input-image-url" class="text-input mono" value="https://bimi-svg.netlify.app/apple-touch-icon.png" placeholder="https://example.com/icon.png">
+                </div>
+                <div class="field-row inline-split">
+                  <label class="field-label" for="select-image-fit">Image Fit</label>
+                  <select id="select-image-fit" class="select-input">
+                    <option value="cover" selected>Cover (fill)</option>
+                    <option value="contain">Contain (fit)</option>
+                    <option value="70%">Centered 70%</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Upload subpanel -->
+              <div class="source-pane" id="source-pane-upload">
+                <label class="upload-zone" for="input-image-file" id="upload-dropzone">
+                  <input type="file" id="input-image-file" accept="image/*" hidden>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                  <span class="upload-title" id="upload-status">Drop PNG, SVG, or JPG — embedded as Base64</span>
+                  <span class="upload-sub">Max 380 KB recommended for fast edge embeds</span>
+                </label>
+              </div>
+
+              <!-- Built-in Icon subpanel -->
+              <div class="source-pane" id="source-pane-icon">
+                <div class="icon-grid" id="icon-picker-grid" role="group" aria-label="Built-in icons"></div>
+                <div class="field-row inline-split">
+                  <label class="field-label" for="input-icon-color">Icon Color</label>
+                  <div class="color-combo">
+                    <input type="color" id="input-icon-color" value="#ffffff" aria-label="Icon color picker">
+                    <input type="text" id="input-icon-color-hex" class="hex-input mono" value="#ffffff" maxlength="7">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Text / Emoji subpanel -->
+              <div class="source-pane" id="source-pane-text">
+                <div class="field-row inline-split">
+                  <label class="field-label" for="input-glyph-text">Label / Emoji</label>
+                  <input type="text" id="input-glyph-text" class="text-input compact" value="JR" maxlength="6" placeholder="JR or ⚡">
+                </div>
+                <div class="field-row inline-split">
+                  <label class="field-label" for="input-glyph-color">Text Color</label>
+                  <div class="color-combo">
+                    <input type="color" id="input-glyph-color" value="#ffffff" aria-label="Text color picker">
+                    <input type="text" id="input-glyph-color-hex" class="hex-input mono" value="#ffffff" maxlength="7">
+                  </div>
+                </div>
+                <div class="slider-row">
+                  <div class="slider-meta">
+                    <label class="field-label" for="range-glyph-size">Font Size</label>
+                    <span class="value-badge mono" id="val-glyph-size">22px</span>
+                  </div>
+                  <input type="range" id="range-glyph-size" min="12" max="42" value="22">
+                </div>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="group-header">
+                <h2 class="group-title">Dimensions &amp; Surface</h2>
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-meta">
+                  <label class="field-label" for="range-size">Button Size</label>
+                  <span class="value-badge mono" id="val-size">60px</span>
+                </div>
+                <input type="range" id="range-size" min="40" max="96" value="60">
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-meta">
+                  <label class="field-label" for="range-radius">Corner Radius</label>
+                  <span class="value-badge mono" id="val-radius">50%</span>
+                </div>
+                <input type="range" id="range-radius" min="0" max="50" value="50">
+              </div>
+
+              <div class="field-row inline-split">
+                <label class="field-label" for="input-tooltip-bg">Tooltip Background</label>
+                <div class="color-combo">
+                  <input type="color" id="input-tooltip-bg" value="#000000" aria-label="Tooltip background color picker">
+                  <input type="text" id="input-tooltip-bg-hex" class="hex-input mono" value="#000000" maxlength="7">
+                </div>
+              </div>
+
+              <div class="field-row inline-split">
+                <label class="field-label" for="input-tooltip-color">Tooltip Text</label>
+                <div class="color-combo">
+                  <input type="color" id="input-tooltip-color" value="#f8f8f2" aria-label="Tooltip text color picker">
+                  <input type="text" id="input-tooltip-color-hex" class="hex-input mono" value="#f8f8f2" maxlength="7">
+                </div>
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-meta">
+                  <label class="field-label" for="range-tooltip-opacity">Tooltip Opacity</label>
+                  <span class="value-badge mono" id="val-tooltip-opacity">85%</span>
+                </div>
+                <input type="range" id="range-tooltip-opacity" min="20" max="100" value="85">
+              </div>
+
+              <div class="field-row inline-split">
+                <label class="field-label" for="select-shadow">Drop Shadow</label>
+                <select id="select-shadow" class="select-input">
+                  <option value="classic" selected>Classic (0 4px 8px)</option>
+                  <option value="elevated">Elevated Studio</option>
+                  <option value="crisp">Hard Offset</option>
+                  <option value="none">Flat (None)</option>
+                </select>
+              </div>
+
+              <div class="field-row inline-split">
+                <label class="field-label" for="range-border-width">Border Ring</label>
+                <div class="dual-inline">
+                  <input type="range" id="range-border-width" min="0" max="5" value="0" class="mini-range">
+                  <span class="value-badge mono" id="val-border-width">0px</span>
+                  <input type="color" id="input-border-color" value="#ffffff" aria-label="Border ring color">
+                </div>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="group-header">
+                <h2 class="group-title">Anchor Position</h2>
+              </div>
+
+              <div class="corner-grid" role="group" aria-label="Viewport corner anchor">
+                <button type="button" class="corner-btn" data-corner="top-left" id="corner-tl">Top Left</button>
+                <button type="button" class="corner-btn" data-corner="top-right" id="corner-tr">Top Right</button>
+                <button type="button" class="corner-btn" data-corner="bottom-left" id="corner-bl">Bottom Left</button>
+                <button type="button" class="corner-btn active" data-corner="bottom-right" id="corner-br">Bottom Right</button>
+              </div>
+
+              <div class="two-col-sliders">
+                <div class="slider-row">
+                  <div class="slider-meta">
+                    <label class="field-label" for="range-offset-x">X Offset</label>
+                    <span class="value-badge mono" id="val-offset-x">20px</span>
+                  </div>
+                  <input type="range" id="range-offset-x" min="8" max="96" value="20">
+                </div>
+
+                <div class="slider-row">
+                  <div class="slider-meta">
+                    <label class="field-label" for="range-offset-y">Y Offset</label>
+                    <span class="value-badge mono" id="val-offset-y">20px</span>
+                  </div>
+                  <input type="range" id="range-offset-y" min="8" max="96" value="20">
+                </div>
+              </div>
+
+              <div class="field-row inline-split">
+                <label class="field-label" for="input-zindex">Z-Index Layer</label>
+                <input type="number" id="input-zindex" class="text-input compact mono" value="1000" min="1" max="2147483640">
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 2: BEHAVIOR -->
+          <section class="tab-panel" id="panel-behavior" role="tabpanel" aria-labelledby="tab-behavior">
+            <div class="control-group">
+              <div class="group-header">
+                <h2 class="group-title">Click Action</h2>
+              </div>
+
+              <div class="segmented-control" role="group" aria-label="Button click action mode">
+                <button type="button" class="seg-btn active" data-action="popup" id="act-popup">Iframe Popup</button>
+                <button type="button" class="seg-btn" data-action="link" id="act-link">Direct Link</button>
+              </div>
+
+              <div class="field-row">
+                <label class="field-label" for="input-target-url">Destination URL</label>
+                <input type="url" id="input-target-url" class="text-input mono" value="https://jessejesse.com" placeholder="https://jessejesse.com">
+              </div>
+
+              <div class="toggle-row" id="row-link-newtab" style="display: none;">
+                <div>
+                  <span class="toggle-label">Open in New Tab</span>
+                  <span class="toggle-sub">Uses target="_blank" with rel="noopener"</span>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="toggle-link-newtab" checked>
+                  <span class="switch-track"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="group-header">
+                <h2 class="group-title">Tooltip</h2>
+              </div>
+
+              <div class="toggle-row">
+                <div>
+                  <span class="toggle-label">Show Hover Tooltip</span>
+                  <span class="toggle-sub">Reveals label above button on hover &amp; touch</span>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="toggle-tooltip" checked>
+                  <span class="switch-track"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="group-header">
+                <h2 class="group-title">Drag &amp; Tactile Feedback</h2>
+              </div>
+
+              <div class="toggle-row">
+                <div>
+                  <span class="toggle-label">Draggable Position</span>
+                  <span class="toggle-sub">Users can drag button with mouse or touch</span>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="toggle-draggable" checked>
+                  <span class="switch-track"></span>
+                </label>
+              </div>
+
+              <div class="toggle-row">
+                <div>
+                  <span class="toggle-label">Clamp Inside Viewport</span>
+                  <span class="toggle-sub">Prevents dragging button off-screen</span>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="toggle-clamp" checked>
+                  <span class="switch-track"></span>
+                </label>
+              </div>
+
+              <div class="toggle-row">
+                <div>
+                  <span class="toggle-label">Long-Press Rumble</span>
+                  <span class="toggle-sub">Triggers rumble shake + popup after hold</span>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="toggle-longpress" checked>
+                  <span class="switch-track"></span>
+                </label>
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-meta">
+                  <label class="field-label" for="range-longpress-ms">Long-Press Hold</label>
+                  <span class="value-badge mono" id="val-longpress-ms">500ms</span>
+                </div>
+                <input type="range" id="range-longpress-ms" min="250" max="1200" step="50" value="500">
+              </div>
+
+              <div class="toggle-row">
+                <div>
+                  <span class="toggle-label">Haptic Vibration</span>
+                  <span class="toggle-sub">Calls navigator.vibrate(200) on mobile</span>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="toggle-vibrate" checked>
+                  <span class="switch-track"></span>
+                </label>
+              </div>
+
+              <div class="field-row inline-split">
+                <label class="field-label" for="select-idle-anim">Idle Motion</label>
+                <select id="select-idle-anim" class="select-input">
+                  <option value="none" selected>Still (Classic)</option>
+                  <option value="float">Gentle Float</option>
+                  <option value="pulse">Subtle Breathe</option>
+                </select>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 3: POPUP -->
+          <section class="tab-panel" id="panel-popup" role="tabpanel" aria-labelledby="tab-popup">
+            <div class="control-group">
+              <div class="group-header">
+                <h2 class="group-title">Modal Geometry</h2>
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-meta">
+                  <label class="field-label" for="range-popup-maxw">Max Width</label>
+                  <span class="value-badge mono" id="val-popup-maxw">600px</span>
+                </div>
+                <input type="range" id="range-popup-maxw" min="320" max="960" step="20" value="600">
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-meta">
+                  <label class="field-label" for="range-popup-height">Iframe Height</label>
+                  <span class="value-badge mono" id="val-popup-height">400px</span>
+                </div>
+                <input type="range" id="range-popup-height" min="240" max="680" step="20" value="400">
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-meta">
+                  <label class="field-label" for="range-popup-radius">Modal Radius</label>
+                  <span class="value-badge mono" id="val-popup-radius">8px</span>
+                </div>
+                <input type="range" id="range-popup-radius" min="0" max="24" value="8">
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-meta">
+                  <label class="field-label" for="range-popup-padding">Modal Padding</label>
+                  <span class="value-badge mono" id="val-popup-padding">20px</span>
+                </div>
+                <input type="range" id="range-popup-padding" min="0" max="36" value="20">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="group-header">
+                <h2 class="group-title">Modal Surface &amp; Close Control</h2>
+              </div>
+
+              <div class="field-row inline-split">
+                <label class="field-label" for="input-popup-bg">Modal Background</label>
+                <div class="color-combo">
+                  <input type="color" id="input-popup-bg" value="#2d3748" aria-label="Modal background color">
+                  <input type="text" id="input-popup-bg-hex" class="hex-input mono" value="#2d3748" maxlength="7">
+                </div>
+              </div>
+
+              <div class="field-row inline-split">
+                <label class="field-label" for="input-close-bg">Close Button Fill</label>
+                <div class="color-combo">
+                  <input type="color" id="input-close-bg" value="#e74c3c" aria-label="Close button background color">
+                  <input type="text" id="input-close-bg-hex" class="hex-input mono" value="#e74c3c" maxlength="7">
+                </div>
+              </div>
+
+              <div class="field-row">
+                <label class="field-label" for="input-iframe-title">Iframe Title (a11y)</label>
+                <input type="text" id="input-iframe-title" class="text-input" value="Floater Content">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="group-header">
+                <h2 class="group-title">Modal UX Options</h2>
+              </div>
+
+              <div class="toggle-row">
+                <div>
+                  <span class="toggle-label">Backdrop Dimmer</span>
+                  <span class="toggle-sub">Adds dark scrim behind popup; click to dismiss</span>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="toggle-backdrop" checked>
+                  <span class="switch-track"></span>
+                </label>
+              </div>
+
+              <div class="toggle-row">
+                <div>
+                  <span class="toggle-label">Close on Escape Key</span>
+                  <span class="toggle-sub">Keyboard accessible modal dismissal</span>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="toggle-esc-close" checked>
+                  <span class="switch-track"></span>
+                </label>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 4: SAVED EMBEDS & CLI -->
+          <section class="tab-panel" id="panel-cli" role="tabpanel" aria-labelledby="tab-cli">
+            <div class="control-group">
+              <div class="group-header">
+                <h2 class="group-title">Published Permanent Embeds</h2>
+                <span class="spec-tag mono" id="saved-count-badge">0</span>
+              </div>
+              <p class="helper-copy">Buttons you publish get a permanent hosted script URL you can drop into any website and update anytime.</p>
+              <div class="saved-list" id="saved-buttons-list">
+                <div class="saved-empty">No published buttons yet. Click <strong>Publish Embed</strong> in the top bar to save your first permanent link.</div>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="group-header">
+                <h2 class="group-title">floater-xyz npm Package</h2>
+                <span class="spec-tag mono">v2.4.0</span>
+              </div>
+
+              <p class="helper-copy">Generate floating buttons right from your terminal using J.R.'s official zero-code CLI package.</p>
+
+              <div class="cli-card">
+                <div class="cli-line">
+                  <code class="mono">npm i floater-xyz</code>
+                  <button type="button" class="micro-btn copy-inline" data-copy="npm i floater-xyz">Copy</button>
+                </div>
+                <div class="cli-line">
+                  <code class="mono">npx floater-xyz</code>
+                  <button type="button" class="micro-btn copy-inline" data-copy="npx floater-xyz">Copy</button>
+                </div>
+              </div>
+
+              <div class="cli-links">
+                <a href="https://www.npmjs.com/package/floater-xyz" target="_blank" rel="noopener" class="ext-link">npmjs.com/package/floater-xyz ↗</a>
+                <a href="https://github.com/lightfighter719/floater-studio" target="_blank" rel="noopener" class="ext-link">GitHub: floater-studio ↗</a>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="group-header">
+                <h2 class="group-title">Preset Portability</h2>
+              </div>
+              <p class="helper-copy">Save your button settings as JSON or load a previously exported configuration.</p>
+
+              <div class="button-stack">
+                <button type="button" class="btn-secondary full-width" id="btn-export-json">Download Config (.json)</button>
+                <label class="btn-secondary full-width file-btn" for="input-import-json">
+                  <span>Import Config (.json)</span>
+                  <input type="file" id="input-import-json" accept="application/json,.json" hidden>
+                </label>
+                <button type="button" class="btn-ghost full-width" id="btn-reset-defaults">Reset to J.R. Classic Defaults</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </aside>
+
+      <!-- Right Stage & Code Workspace -->
+      <section class="workspace" aria-label="Live preview stage and code exporter">
+        <!-- Stage Controls Bar -->
+        <div class="stage-toolbar">
+          <div class="toolbar-group">
+            <div class="segmented-mini" role="group" aria-label="Preview viewport size">
+              <button type="button" class="mini-seg active" data-viewport="desktop" id="vp-desktop">Desktop</button>
+              <button type="button" class="mini-seg" data-viewport="mobile" id="vp-mobile">Mobile</button>
+            </div>
+
+            <div class="segmented-mini" role="group" aria-label="Host site theme">
+              <button type="button" class="mini-seg active" data-host-theme="dark" id="theme-dark">Dark Site</button>
+              <button type="button" class="mini-seg" data-host-theme="light" id="theme-light">Light Site</button>
+              <button type="button" class="mini-seg" data-host-theme="paper" id="theme-paper">Editorial</button>
+            </div>
+          </div>
+
+          <div class="toolbar-group">
+            <button type="button" class="stage-action-btn" id="btn-test-popup">
+              <span class="dot-indicator" aria-hidden="true"></span>
+              <span>Test Popup</span>
+            </button>
+            <button type="button" class="stage-action-btn" id="btn-test-rumble">Test Rumble</button>
+            <button type="button" class="stage-action-btn" id="btn-reset-pos">Reset Pos</button>
+            <div class="segmented-mini" role="group" aria-label="Workspace layout">
+              <button type="button" class="mini-seg active" data-layout="split" id="layout-split">Split</button>
+              <button type="button" class="mini-seg" data-layout="stage" id="layout-stage">Stage</button>
+              <button type="button" class="mini-seg" data-layout="code" id="layout-code">Code</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Split Container: Preview Stage + Export Deck -->
+        <div class="workspace-body layout-split" id="workspace-body">
+          <!-- Interactive Preview Stage -->
+          <div class="stage-area" id="stage-area">
+            <div class="browser-frame viewport-desktop" id="browser-frame">
+              <div class="browser-chrome">
+                <div class="window-dots" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+                <div class="address-bar mono">
+                  <span class="lock-icon" aria-hidden="true">●</span>
+                  <span id="preview-url-display">yoursite.com/test-floater.html</span>
+                </div>
+                <div class="telemetry-pill mono" id="stage-telemetry">ANCHOR: bottom-right</div>
+              </div>
+
+              <!-- Simulated Host Website Canvas -->
+              <div class="host-viewport theme-dark" id="host-viewport">
+                <div class="host-site-content">
+                  <div class="host-nav">
+                    <span class="host-logo">ACME // HOST PAGE</span>
+                    <div class="host-nav-links">
+                      <span>Docs</span>
+                      <span>Showcase</span>
+                      <span>Pricing</span>
+                    </div>
+                  </div>
+                  <div class="host-hero">
+                    <h3 class="host-heading">Floating Button Test</h3>
+                    <p class="host-lead">This is a live test sandbox for your generated <code>floater.js</code> script. Hover for the tooltip, drag the button anywhere across the viewport, hold to feel the long-press rumble, or click to launch your modal.</p>
+                    <div class="host-hints">
+                      <span class="hint-chip">Click → Trigger Action</span>
+                      <span class="hint-chip">Drag → Reposition</span>
+                      <span class="hint-chip">Hold 500ms → Rumble</span>
+                    </div>
+                  </div>
+                  <div class="host-mock-cards">
+                    <div class="mock-card">
+                      <div class="mock-line w-40"></div>
+                      <div class="mock-line w-85"></div>
+                      <div class="mock-line w-65"></div>
+                    </div>
+                    <div class="mock-card">
+                      <div class="mock-line w-50"></div>
+                      <div class="mock-line w-80"></div>
+                      <div class="mock-line w-60"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Live Rendered Floater Mount Layer -->
+                <div class="floater-sandbox-layer" id="floater-sandbox-layer">
+                  <div class="preview-backdrop" id="preview-backdrop"></div>
+                  <div class="preview-popup" id="preview-popup" role="dialog" aria-modal="true" aria-label="Floater popup preview">
+                    <button type="button" class="preview-close-btn" id="preview-close-btn" aria-label="Close popup">×</button>
+                    <div class="preview-iframe-wrap" id="preview-iframe-wrap">
+                      <iframe id="preview-iframe" title="Floater Content" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
+                    </div>
+                    <div class="preview-popup-foot mono">
+                      <span id="preview-popup-url-label">https://jessejesse.com</span>
+                      <button type="button" class="micro-link-btn" id="btn-toggle-fallback-frame">Use Demo Card</button>
+                    </div>
+                  </div>
+
+                  <div class="preview-floater-btn" id="preview-floater-btn" tabindex="0" role="button" aria-label="Floating action button preview">
+                    <span class="preview-floater-inner" id="preview-floater-inner"></span>
+                    <div class="preview-tooltip" id="preview-tooltip">JesseJesse.com</div>
+                  </div>
+                </div>
+
+                <!-- Subtle Live Toast inside Stage -->
+                <div class="stage-toast mono" id="stage-toast" aria-live="polite"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Code & Export Deck -->
+          <div class="code-deck" id="code-deck">
+            <div class="code-deck-header">
+              <div class="code-tabs" role="tablist" aria-label="Export file formats">
+                <button type="button" class="code-tab" role="tab" aria-selected="false" data-code-tab="embed" id="code-tab-embed">
+                  <span>Permanent Embed</span>
+                  <span class="live-dot" id="embed-live-dot" aria-hidden="true"></span>
+                </button>
+                <button type="button" class="code-tab active" role="tab" aria-selected="true" data-code-tab="js" id="code-tab-js">
+                  <span>floater.js</span>
+                  <span class="size-pill mono" id="size-badge-js">3.2 KB</span>
+                </button>
+                <button type="button" class="code-tab" role="tab" aria-selected="false" data-code-tab="html" id="code-tab-html">
+                  <span>index.html</span>
+                </button>
+                <button type="button" class="code-tab" role="tab" aria-selected="false" data-code-tab="standalone" id="code-tab-standalone">
+                  <span>standalone.html</span>
+                </button>
+                <button type="button" class="code-tab" role="tab" aria-selected="false" data-code-tab="frameworks" id="code-tab-frameworks">
+                  <span>npm / React</span>
+                </button>
+              </div>
+
+              <div class="code-actions">
+                <label class="minify-check" id="minify-toggle-wrap">
+                  <input type="checkbox" id="toggle-minify">
+                  <span>Minify</span>
+                </label>
+                <button type="button" class="code-btn" id="btn-copy-code">Copy</button>
+                <button type="button" class="code-btn" id="btn-download-active">Download File</button>
+                <button type="button" class="code-btn accent" id="btn-publish-deck">Publish Embed</button>
+              </div>
+            </div>
+
+            <!-- Permanent Embed Banner (shown on Permanent Embed tab) -->
+            <div class="embed-panel" id="embed-panel" style="display: none;">
+              <div class="embed-card">
+                <div class="embed-status-row">
+                  <div class="embed-status-left">
+                    <span class="embed-badge mono" id="embed-status-badge">NOT PUBLISHED</span>
+                    <span class="embed-meta mono" id="embed-meta-text">Save this button to generate a permanent global script URL.</span>
+                  </div>
+                  <div class="embed-status-actions">
+                    <button type="button" class="code-btn" id="btn-copy-edit-url" style="display: none;">Copy Edit Link</button>
+                    <button type="button" class="code-btn accent" id="btn-publish-panel">Publish Permanent Embed</button>
+                  </div>
+                </div>
+
+                <div class="embed-snippet-box">
+                  <code class="mono" id="embed-script-tag">&lt;!-- Click "Publish Permanent Embed" to generate your permanent &lt;script&gt; tag --&gt;</code>
+                  <button type="button" class="micro-btn" id="btn-copy-embed-tag" disabled>Copy Tag</button>
+                </div>
+
+                <div class="embed-url-row" id="embed-url-row" style="display: none;">
+                  <span class="embed-url-label">Hosted Script URL:</span>
+                  <a href="#" target="_blank" rel="noopener" class="ext-link mono" id="embed-direct-link"></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="code-viewer-wrap" id="code-viewer-wrap">
+              <pre class="code-pre"><code id="code-output" class="mono"></code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Global Notification Toast -->
+  <div class="global-toast" id="global-toast" role="status" aria-live="polite"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
