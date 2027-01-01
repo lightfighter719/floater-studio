@@ -698,14 +698,22 @@
       <!-- 1. Installation -->
       <section id="install">
         <h2>1. Installation &amp; Global CDN</h2>
-        <p>Drop a single script tag onto any webpage — <strong>v3.1.0 auto-mounts immediately</strong> with the built-in Floater.JS emblem, drag-and-drop, tooltip, and modal:</p>
+        <p>Install via <strong>npm</strong> or drop a single script tag onto any webpage — <strong>v3.1.0 auto-mounts immediately</strong> with the built-in Floater.JS emblem, drag-and-drop, tooltip, and modal:</p>
 
         <div class="code-block">
           <div class="code-block-bar">
-            <span>HTML — jsDelivr Global Multi-CDN (Auto-Mounts Out of the Box)</span>
-            <button type="button" class="copy-btn" data-copy='<script src="https://cdn.jsdelivr.net/gh/lightfighter719/floater-studio@v3.1.0/packages/floater-js/floater.js" defer></script>'>Copy</button>
+            <span>npm — Install Library (ESM + CJS + TypeScript + React Logo)</span>
+            <button type="button" class="copy-btn" data-copy="npm install floater-js">Copy</button>
           </div>
-          <pre><code>&lt;script src="https://cdn.jsdelivr.net/gh/lightfighter719/floater-studio@v3.1.0/packages/floater-js/floater.js" defer&gt;&lt;/script&gt;</code></pre>
+          <pre><code>npm install floater-js</code></pre>
+        </div>
+
+        <div class="code-block">
+          <div class="code-block-bar">
+            <span>HTML — jsDelivr npm CDN (Auto-Mounts Out of the Box)</span>
+            <button type="button" class="copy-btn" data-copy='<script src="https://cdn.jsdelivr.net/npm/floater-js@3.1.0" defer></script>'>Copy</button>
+          </div>
+          <pre><code>&lt;script src="https://cdn.jsdelivr.net/npm/floater-js@3.1.0" defer&gt;&lt;/script&gt;</code></pre>
         </div>
 
         <div class="code-block">
@@ -717,7 +725,7 @@
         </div>
 
         <div class="callout">
-          <strong>Programmatic mode tip:</strong> If you want to load the library without auto-mounting a default widget (so you can call <code>Floater.create({...})</code> manually later), add the <code>data-manual</code> attribute: <code>&lt;script src="...floater.js" data-manual defer&gt;&lt;/script&gt;</code>.
+          <strong>Programmatic mode tip:</strong> If you want to load the library without auto-mounting a default widget (so you can call <code>Floater.create({...})</code> manually later), add the <code>data-manual</code> attribute: <code>&lt;script src="https://cdn.jsdelivr.net/npm/floater-js@3.1.0" data-manual defer&gt;&lt;/script&gt;</code>. Also available via unpkg (<code>https://unpkg.com/floater-js@3.1.0</code>) and GitHub jsDelivr.
         </div>
       </section>
 
@@ -730,7 +738,7 @@
           <div class="code-block-bar">
             <span>HTML — Custom Attributes Auto-Mount</span>
             <button type="button" class="copy-btn" data-copy='<script
-  src="https://cdn.jsdelivr.net/gh/lightfighter719/floater-studio@v3.1.0/packages/floater-js/floater.js"
+  src="https://cdn.jsdelivr.net/npm/floater-js@3.1.0"
   data-url="https://jessejesse.com"
   data-tooltip="JesseJesse.com"
   data-tooltip-bg="#000000"
@@ -741,7 +749,7 @@
 ></script>'>Copy</button>
           </div>
           <pre><code>&lt;script
-  src="https://cdn.jsdelivr.net/gh/lightfighter719/floater-studio@v3.1.0/packages/floater-js/floater.js"
+  src="https://cdn.jsdelivr.net/npm/floater-js@3.1.0"
   data-url="https://jessejesse.com"
   data-tooltip="JesseJesse.com"
   data-tooltip-bg="#000000"
@@ -993,7 +1001,8 @@ npx floater-xyz</code></pre>
           <a href="/">Visual Studio</a> ·
           <a href="/floater.js" download="floater.js">Download Library</a> ·
           <a href="/logo.svg" download="floater-logo.svg">SVG Logo</a> ·
-          <a href="https://www.npmjs.com/package/floater-xyz" target="_blank" rel="noopener">npm: floater-xyz</a> ·
+          <a href="https://www.npmjs.com/package/floater-js" target="_blank" rel="noopener">npm: floater-js</a> ·
+          <a href="https://www.npmjs.com/package/floater-xyz" target="_blank" rel="noopener">CLI: floater-xyz</a> ·
           <a href="https://github.com/lightfighter719/floater-studio" target="_blank" rel="noopener">GitHub</a>
         </span>
       </footer>

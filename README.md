@@ -6,7 +6,8 @@
 
 **Live Studio:** [https://fstudio.jessejesse.com](https://fstudio.jessejesse.com)
 **Interactive Docs:** [https://fstudio.jessejesse.com/docs](https://fstudio.jessejesse.com/docs)
-**Global CDN Script:** [`https://fstudio.jessejesse.com/floater.js`](https://fstudio.jessejesse.com/floater.js)
+**npm Library:** [`floater-js`](https://www.npmjs.com/package/floater-js) (`npm install floater-js`)
+**Global CDN:** `https://cdn.jsdelivr.net/npm/floater-js@3.1.0` · `https://fstudio.jessejesse.com/floater.js`
 **npm CLI:** [`floater-xyz`](https://www.npmjs.com/package/floater-xyz) (`npm i floater-xyz`)
 **Full Library Docs:** [docs/FLOATER_JS.md](./docs/FLOATER_JS.md)
 
@@ -14,7 +15,7 @@
 
 ## Features
 
-- **Complete Standalone `floater.js` v3.0.0 Library**: Programmatic `Floater.create(options)` API with controller methods, lifecycle events, TypeScript types (`packages/floater-js/index.d.ts`), and zero-code `<script data-floater>` auto-init.
+- **Complete Standalone `floater.js` v3.1.0 Library**: Programmatic `Floater.create(options)` API with controller methods, lifecycle events, TypeScript types (`packages/floater-js/index.d.ts`), dual CJS/ESM exports, React `FloaterLogo`, and 1-line CDN auto-mount.
 - **Collision-Free Scoped CSS**: Every instance isolates its CSS under `.btn-<id>-*` so unlimited widgets run safely on any host website worldwide.
 - **Full Visual Customization**:
   - Artwork modes: **Image URL**, **drag-and-drop Base64 upload**, **8 built-in SVG icons**, or **Text / Emoji**.
