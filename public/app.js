@@ -6,6 +6,10 @@
   'use strict';
 
   const BUILTIN_ICONS = {
+    floater: {
+      label: 'Floater.JS',
+      svg: '<svg viewBox="0 0 180 180" width="38" height="38" fill="currentColor" aria-hidden="true"><path d="M55.3 53.2c-13.1 13-15.7 16.8-13.4 19.1.9.9 10.4 1.3 32.4 1.7l31.2.5.3 16.4c.3 19.4-.9 24.9-6.5 31.2-3.4 3.7-8 6.9-10.1 6.9-1.8 0-10.2-7.3-12.1-10.6-1.1-1.9-2.6-6.3-3.2-9.9-.9-5.3-1.5-6.6-3.3-7-1.1-.3-8.6-.4-16.6-.3l-14.5.3v6c0 11.1 9.5 25.5 20.1 30.4 5.8 2.8 15 2.8 23.3.1l6.2-2.1 8.5 2.1c9.4 2.4 14.8 1.9 22.4-2 5.4-2.7 14.6-12.2 17.8-18.4l2.7-5.1.3-34.2c.2-23.2-.1-34.9-.8-36.3-1-1.9-1.9-2-36.2-2H68.7L55.3 53.2zm80.5 22.2c.2 24.6 0 30.9-1.3 35.3-1.9 6.6-9.7 16.2-16.3 20-4.1 2.4-5.7 2.8-12.4 2.8-4.2 0-8-.3-8.3-.7-.3-.3 1.6-2.8 4.3-5.5 8.1-8.1 9.2-12.5 9.2-35.8 0-15.5-.3-19.6-1.4-20.8-2-2-11.4-2.6-36.1-2.3-11.5.1-21.8 0-22.8-.2-1.5-.4.5-2.9 9.5-11.9l11.3-11.3 32 .2 32 .3.3 29.9zM68.2 109c.4 1.4 1.3 4.5 1.9 7 .8 3.4 2.6 6 7 10.4 3.3 3.3 5.8 6 5.7 6.1-1 .7-10.3 2.5-13 2.5-4.8 0-13.2-4.5-16.7-8.8-5.8-7.4-10.2-18.5-7.7-19.6.6-.3 5.8-.4 11.6-.3 10.2.2 10.5.3 11.2 2.7z"/></svg>',
+    },
     globe: {
       label: 'Globe',
       svg: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
@@ -55,8 +59,8 @@
       imageUrl: 'https://bimi-svg.netlify.app/apple-touch-icon.png',
       uploadedDataUri: '',
       imageFit: 'cover',
-      iconKey: 'globe',
-      iconColor: '#ffffff',
+      iconKey: 'floater',
+      iconColor: '#371a94',
       glyphText: 'JR',
       glyphColor: '#ffffff',
       glyphSize: 22,
@@ -91,6 +95,52 @@
       popupBg: '#2d3748',
       closeBg: '#e74c3c',
       iframeTitle: 'Floater Content',
+      useBackdrop: true,
+      escClose: true,
+    },
+    'floater-emblem': {
+      instanceId: 'floater-emblem',
+      tooltipText: 'floater.js by JesseRoper',
+      sourceType: 'icon',
+      imageUrl: '',
+      uploadedDataUri: '',
+      imageFit: 'cover',
+      iconKey: 'floater',
+      iconColor: '#371a94',
+      glyphText: 'JR',
+      glyphColor: '#ffffff',
+      glyphSize: 22,
+      size: 64,
+      radius: 50,
+      bgColor: '#ffffff',
+      hoverColor: '#f3f0ff',
+      hoverOpacity: 95,
+      shadow: 'elevated',
+      borderWidth: 2,
+      borderColor: '#371a94',
+      corner: 'bottom-right',
+      offsetX: 24,
+      offsetY: 24,
+      zIndex: 1000,
+      actionMode: 'popup',
+      targetUrl: 'https://jessejesse.com',
+      linkNewTab: true,
+      showTooltip: true,
+      tooltipBg: '#371a94',
+      tooltipColor: '#ffffff',
+      draggable: true,
+      clampViewport: true,
+      longPressEnabled: true,
+      longPressMs: 500,
+      vibrateEnabled: true,
+      idleAnim: 'float',
+      popupMaxWidth: 640,
+      popupHeight: 440,
+      popupRadius: 12,
+      popupPadding: 16,
+      popupBg: '#161426',
+      closeBg: '#ff4d1a',
+      iframeTitle: 'Floater.JS by JesseRoper',
       useBackdrop: true,
       escClose: true,
     },
@@ -955,50 +1005,116 @@ ${js}
 `;
   }
 
+  function generateCdnTagSnippet() {
+    const id = sanitizeId(state.instanceId);
+    const attrs = [
+      `  src="https://cdn.jsdelivr.net/npm/floater-js@3.1.0"`,
+      `  data-id="${escapeHtml(id)}"`,
+      `  data-url="${escapeHtml(state.targetUrl || 'https://jessejesse.com')}"`,
+    ];
+    if (state.actionMode === 'link') attrs.push(`  data-action="link"`);
+    if (state.sourceType === 'image' && state.imageUrl) {
+      attrs.push(`  data-image="${escapeHtml(state.imageUrl)}"`);
+    } else if (state.sourceType === 'text' && state.glyphText) {
+      attrs.push(`  data-text="${escapeHtml(state.glyphText)}"`);
+    }
+    if (state.showTooltip) {
+      attrs.push(`  data-tooltip="${escapeHtml(state.tooltipText || '')}"`);
+      attrs.push(`  data-tooltip-bg="${escapeHtml(state.tooltipBg)}"`);
+      attrs.push(`  data-tooltip-color="${escapeHtml(state.tooltipColor)}"`);
+    } else {
+      attrs.push(`  data-tooltip=""`);
+    }
+    if (state.corner !== 'bottom-right') attrs.push(`  data-corner="${escapeHtml(state.corner)}"`);
+    if (Number(state.size) !== 60) attrs.push(`  data-size="${Number(state.size)}"`);
+    if (Number(state.radius) !== 50) attrs.push(`  data-radius="${Number(state.radius)}%"`);
+    if (!state.draggable) attrs.push(`  data-draggable="false"`);
+    if (!state.longPressEnabled) attrs.push(`  data-long-press="false"`);
+    if (state.idleAnim && state.idleAnim !== 'none') attrs.push(`  data-idle="${escapeHtml(state.idleAnim)}"`);
+    attrs.push(`  defer`);
+
+    const tag = `<script\n${attrs.join('\n')}\n></script>`;
+    return `<!-- 1. Zero-Build jsDelivr Global CDN (floater-js@3.1.0 by JesseRoper) -->\n${tag}\n\n<!-- 2. unpkg CDN Mirror -->\n<script src="https://unpkg.com/floater-js@3.1.0" data-url="${escapeHtml(state.targetUrl || 'https://jessejesse.com')}" data-tooltip="${escapeHtml(state.tooltipText || 'JesseJesse.com')}" defer></script>\n\n<!-- 3. Official Edge CDN (fstudio.jessejesse.com) -->\n<script src="https://fstudio.jessejesse.com/floater.js" defer></script>\n`;
+  }
+
   function generateFrameworksSnippet() {
+    const id = sanitizeId(state.instanceId);
     const scriptSrc = getActiveScriptSrc();
     const isHosted = scriptSrc.startsWith('http');
+    const configLines = [
+      `  id: '${escapeJsString(id)}',`,
+      `  url: '${escapeJsString(state.targetUrl || 'https://jessejesse.com')}',`,
+      `  action: '${escapeJsString(state.actionMode)}',`,
+    ];
+    if (state.sourceType === 'image' && state.imageUrl) {
+      configLines.push(`  image: '${escapeJsString(state.imageUrl)}',`);
+    } else if (state.sourceType === 'text' && state.glyphText) {
+      configLines.push(`  text: '${escapeJsString(state.glyphText)}',`);
+    }
+    configLines.push(
+      `  tooltip: '${escapeJsString(state.showTooltip ? state.tooltipText : '')}',`,
+      `  tooltipBg: '${escapeJsString(state.tooltipBg)}',`,
+      `  tooltipColor: '${escapeJsString(state.tooltipColor)}',`,
+      `  tooltipOpacity: ${Math.round((Number(state.hoverOpacity) || 85)) / 100},`,
+      `  corner: '${escapeJsString(state.corner)}',`,
+      `  size: ${Number(state.size)},`,
+      `  radius: '${Number(state.radius)}%',`,
+      `  draggable: ${Boolean(state.draggable)},`,
+      `  longPress: ${Boolean(state.longPressEnabled)},`,
+      `  vibrate: ${Boolean(state.vibrateEnabled)},`,
+      `  idleAnimation: '${escapeJsString(state.idleAnim || 'none')}',`
+    );
+
     return `// =========================================================================
-// 1. Permanent Global Edge Embed (floater.js by JesseRoper)
+// 1. Install floater-js from npm (ESM + CJS + TypeScript + React Logo)
 // =========================================================================
-// ${isHosted ? 'Your widget is live globally! Paste this into any HTML <head> or <body>:' : 'Click "Publish Embed" to save permanently to edge storage, then paste:'}
+//   npm install floater-js
 //
-//   <script src="${isHosted ? scriptSrc : `${window.location.origin}/b/${sanitizeId(state.instanceId)}.js`}" defer></script>
-
-
-// =========================================================================
-// 2. Official CLI Package (floater-xyz by JesseRoper)
-// =========================================================================
-// Install globally or run directly with npx:
-//
-//   npm i floater-xyz
-//   npx floater-xyz
-//
+// Package: https://www.npmjs.com/package/floater-js
 // Docs:    https://fstudio.jessejesse.com/docs
-// Package: https://www.npmjs.com/package/floater-xyz
 // GitHub:  https://github.com/lightfighter719/floater-studio
 
+import Floater from 'floater-js';
+
+const widget = Floater.create({
+${configLines.join('\n')}
+});
+
+widget.on('open', (e) => console.log('Opened:', e.url));
+
 
 // =========================================================================
-// 3. React / Next.js Client Component Loader
+// 2. React / Next.js Client Component (Zero-Leak Lifecycle)
 // =========================================================================
 'use client';
 import { useEffect } from 'react';
+import Floater from 'floater-js';
+import { FloaterLogo } from 'floater-js/logo';
 
 export function FloaterWidget() {
   useEffect(() => {
-    const script = document.createElement('script');
-    script.src = '${isHosted ? scriptSrc : '/floater.js'}';
-    script.async = true;
-    document.body.appendChild(script);
-    return () => {
-      script.remove();
-      document.querySelectorAll('[class*="btn-${sanitizeId(state.instanceId)}"]').forEach((el) => el.remove());
-    };
+    const instance = Floater.create({
+${configLines.map((l) => '    ' + l).join('\n')}
+    });
+    return () => instance.destroy();
   }, []);
 
   return null;
 }
+
+export function BrandBadge() {
+  return <FloaterLogo size={40} color="#371a94" />;
+}
+
+
+// =========================================================================
+// 3. Permanent Global Edge Embed & jsDelivr CDN
+// =========================================================================
+// ${isHosted ? 'Your widget is live globally:' : 'Click "Publish Embed" to host permanently on Cloudflare KV:'}
+//   <script src="${isHosted ? scriptSrc : `${window.location.origin}/b/${id}.js`}" defer></script>
+//
+// Zero-Build CDN:
+//   <script src="https://cdn.jsdelivr.net/npm/floater-js@3.1.0" defer></script>
 `;
   }
 
@@ -1132,6 +1248,7 @@ export function FloaterWidget() {
     const js = generateFloaterJs(minifyJs);
     const html = generateTestHtml();
     const standalone = generateStandaloneHtml();
+    const cdnHtml = generateCdnTagSnippet();
     const readme = `floater.js Export Bundle — by JesseRoper
 =========================================
 
@@ -1139,23 +1256,25 @@ Files included:
 - floater.js      : Self-contained floater.js widget script
 - index.html      : Ready-to-run host page loading floater.js
 - standalone.html : Single-file HTML with floater.js embedded inline
+- cdn-tag.html    : Zero-build jsDelivr / unpkg / edge CDN embed tags
 
-Docs & Global Studio:
+Docs & Visual Studio:
   https://fstudio.jessejesse.com
   https://fstudio.jessejesse.com/docs
 
-CLI alternative:
-  npm i floater-xyz
-  npx floater-xyz
+npm Package:
+  npm i floater-js
+  https://www.npmjs.com/package/floater-js
 `;
     const zipBlob = buildZipBlob([
       { name: 'floater.js', content: js },
       { name: 'index.html', content: html },
       { name: 'standalone.html', content: standalone },
+      { name: 'cdn-tag.html', content: cdnHtml },
       { name: 'README.txt', content: readme },
     ]);
     triggerDownload(`floater-${sanitizeId(state.instanceId)}.zip`, zipBlob, 'application/zip');
-    showGlobalToast('Downloaded floater-bundle .ZIP (4 files)');
+    showGlobalToast('Downloaded floater-bundle .ZIP (5 files)');
   }
 
   // =========================================================================
@@ -1590,6 +1709,14 @@ CLI alternative:
         code: tag,
       };
     }
+    if (activeCodeTab === 'cdn') {
+      return {
+        filename: 'floater-cdn.html',
+        mime: 'text/html;charset=utf-8',
+        mode: 'html',
+        code: generateCdnTagSnippet(),
+      };
+    }
     if (activeCodeTab === 'js') {
       return {
         filename: 'floater.js',
@@ -1801,7 +1928,7 @@ CLI alternative:
 
     // Topbar actions
     document.getElementById('copy-npm-top').addEventListener('click', () => {
-      copyToClipboard('npm i floater-xyz', 'Copied: npm i floater-xyz');
+      copyToClipboard('npm i floater-js', 'Copied: npm i floater-js');
     });
     document.getElementById('btn-export-zip-top').addEventListener('click', downloadBundleZip);
     el.btnPublishTop.addEventListener('click', publishCurrentButton);
@@ -2165,6 +2292,10 @@ CLI alternative:
       if (e.key === 'Escape' && popupIsOpen && state.escClose) {
         closePreviewPopup();
       }
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 's') {
+        e.preventDefault();
+        publishCurrentButton();
+      }
     });
 
     // Code Deck Tabs & Exports
@@ -2189,6 +2320,25 @@ CLI alternative:
       triggerDownload(payload.filename, payload.code, payload.mime);
       showGlobalToast(`Downloaded ${payload.filename}`);
     });
+
+    // Shareable Studio Config URL
+    const shareLinkBtn = document.getElementById('btn-copy-share-link');
+    if (shareLinkBtn) {
+      shareLinkBtn.addEventListener('click', () => {
+        try {
+          const shareable = { ...state, uploadedDataUri: '' };
+          const json = JSON.stringify(shareable);
+          const bytes = new TextEncoder().encode(json);
+          let bin = '';
+          for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+          const b64 = btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+          const url = `${window.location.origin}/?cfg=${b64}`;
+          copyToClipboard(url, 'Copied shareable Studio link');
+        } catch {
+          showGlobalToast('Could not encode shareable link');
+        }
+      });
+    }
 
     // Config JSON export / import / reset
     document.getElementById('btn-export-json').addEventListener('click', () => {
@@ -2234,9 +2384,26 @@ CLI alternative:
   // Boot
   bindEvents();
   renderSavedButtons();
+
+  const urlParams = new URLSearchParams(window.location.search);
+  const initialCfg = urlParams.get('cfg');
+  if (initialCfg) {
+    try {
+      const padded = initialCfg.replace(/-/g, '+').replace(/_/g, '/');
+      const bin = atob(padded);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      const parsed = JSON.parse(new TextDecoder().decode(bytes));
+      state = { ...PRESETS['jr-classic'], ...parsed };
+      showGlobalToast('Loaded shared Studio configuration');
+    } catch {
+      // Ignore malformed share parameter
+    }
+  }
+
   syncControlsFromState();
 
-  const initialId = new URLSearchParams(window.location.search).get('id');
+  const initialId = urlParams.get('id');
   if (initialId) {
     loadButtonFromServer(initialId);
   }

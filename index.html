@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>floater.js — by JesseRoper | Interactive Widget Studio &amp; Edge CDN</title>
-  <meta name="description" content="floater.js by JesseRoper — Zero-dependency floating widget library, live interactive studio, permanent global edge embeds, and CLI.">
+  <meta name="description" content="floater.js by JesseRoper — Zero-dependency floating widget library (npm i floater-js), live interactive studio, and permanent global edge embeds.">
   <link rel="icon" type="image/svg+xml" href="/logo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,12 +24,13 @@
           </div>
           <div class="brand-text">
             <h1>floater.js</h1>
-            <span class="brand-meta">by JesseRoper</span>
+            <span class="brand-meta">by JesseRoper · v3.1.0</span>
           </div>
         </div>
 
         <div class="preset-bar" role="group" aria-label="Starter presets">
           <button type="button" class="preset-chip active" data-preset="jr-classic" id="preset-jr-classic">Classic</button>
+          <button type="button" class="preset-chip" data-preset="floater-emblem" id="preset-floater-emblem">Emblem</button>
           <button type="button" class="preset-chip" data-preset="obsidian-portal" id="preset-obsidian-portal">Portal</button>
           <button type="button" class="preset-chip" data-preset="support-beacon" id="preset-support-beacon">Support</button>
           <button type="button" class="preset-chip" data-preset="cli-link" id="preset-cli-link">Direct Link</button>
@@ -37,9 +38,9 @@
       </div>
 
       <div class="topbar-right">
-        <button type="button" class="npm-copy-btn" id="copy-npm-top" title="Copy npm install command">
+        <button type="button" class="npm-copy-btn" id="copy-npm-top" title="Copy npm install floater-js">
           <span class="npm-prompt">$</span>
-          <span class="npm-cmd">npm i floater-xyz</span>
+          <span class="npm-cmd">npm i floater-js</span>
           <span class="npm-icon" aria-hidden="true">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
           </span>
@@ -495,25 +496,25 @@
 
             <div class="control-group">
               <div class="group-header">
-                <h2 class="group-title">floater-xyz npm Package</h2>
-                <span class="spec-tag mono">v2.4.0</span>
+                <h2 class="group-title">floater-js npm Package</h2>
+                <span class="spec-tag mono">v3.1.0</span>
               </div>
 
-              <p class="helper-copy">Generate floater.js widgets straight from your terminal with JesseRoper's official zero-code CLI package.</p>
+              <p class="helper-copy">Install the zero-dependency <strong>floater-js</strong> library (ESM, CJS, TypeScript, React Logo) or embed via global CDN.</p>
 
               <div class="cli-card">
                 <div class="cli-line">
-                  <code class="mono">npm i floater-xyz</code>
-                  <button type="button" class="micro-btn copy-inline" data-copy="npm i floater-xyz">Copy</button>
+                  <code class="mono">npm i floater-js</code>
+                  <button type="button" class="micro-btn copy-inline" data-copy="npm i floater-js">Copy</button>
                 </div>
                 <div class="cli-line">
-                  <code class="mono">npx floater-xyz</code>
-                  <button type="button" class="micro-btn copy-inline" data-copy="npx floater-xyz">Copy</button>
+                  <code class="mono">cdn.jsdelivr.net/npm/floater-js@3.1.0</code>
+                  <button type="button" class="micro-btn copy-inline" data-copy='<script src="https://cdn.jsdelivr.net/npm/floater-js@3.1.0" defer></script>'>Copy</button>
                 </div>
               </div>
 
               <div class="cli-links">
-                <a href="https://www.npmjs.com/package/floater-xyz" target="_blank" rel="noopener" class="ext-link">npmjs.com/package/floater-xyz ↗</a>
+                <a href="https://www.npmjs.com/package/floater-js" target="_blank" rel="noopener" class="ext-link">npmjs.com/package/floater-js ↗</a>
                 <a href="https://github.com/lightfighter719/floater-studio" target="_blank" rel="noopener" class="ext-link">GitHub: floater-studio ↗</a>
               </div>
             </div>
@@ -522,9 +523,10 @@
               <div class="group-header">
                 <h2 class="group-title">Preset Portability</h2>
               </div>
-              <p class="helper-copy">Save your floater.js configuration as JSON or import a previously exported preset.</p>
+              <p class="helper-copy">Share your current design via URL, download as JSON, or import a saved preset.</p>
 
               <div class="button-stack">
+                <button type="button" class="btn-secondary full-width" id="btn-copy-share-link">Copy Shareable Studio Link</button>
                 <button type="button" class="btn-secondary full-width" id="btn-export-json">Download Config (.json)</button>
                 <label class="btn-secondary full-width file-btn" for="input-import-json">
                   <span>Import Config (.json)</span>
@@ -652,6 +654,9 @@
                 <button type="button" class="code-tab" role="tab" aria-selected="false" data-code-tab="embed" id="code-tab-embed">
                   <span>Permanent Embed</span>
                   <span class="live-dot" id="embed-live-dot" aria-hidden="true"></span>
+                </button>
+                <button type="button" class="code-tab" role="tab" aria-selected="false" data-code-tab="cdn" id="code-tab-cdn">
+                  <span>CDN Tag</span>
                 </button>
                 <button type="button" class="code-tab active" role="tab" aria-selected="true" data-code-tab="js" id="code-tab-js">
                   <span>floater.js</span>

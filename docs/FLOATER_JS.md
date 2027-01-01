@@ -3,8 +3,8 @@
 **Author:** JesseRoper
 **Live Studio:** [https://fstudio.jessejesse.com](https://fstudio.jessejesse.com)
 **Live Docs:** [https://fstudio.jessejesse.com/docs](https://fstudio.jessejesse.com/docs)
-**Global CDN:** `https://fstudio.jessejesse.com/floater.js`
-**npm CLI:** [`floater-xyz`](https://www.npmjs.com/package/floater-xyz)
+**Global CDN:** `https://cdn.jsdelivr.net/npm/floater-js@3.1.0` · `https://fstudio.jessejesse.com/floater.js`
+**npm Package:** [`floater-js`](https://www.npmjs.com/package/floater-js) (`npm i floater-js`)
 **Repository:** [https://github.com/lightfighter719/floater-studio](https://github.com/lightfighter719/floater-studio)
 
 ---
@@ -24,7 +24,7 @@
 6. [Complete Configuration Reference](#6-complete-configuration-reference)
 7. [Embedding Guides (HTML, React, Next.js, Vue, Astro)](#7-embedding-guides)
 8. [Multiple Buttons on One Page](#8-multiple-buttons-on-one-page)
-9. [Using the `floater-xyz` npm CLI](#9-using-the-floater-xyz-npm-cli)
+9. [Using the `floater-js` npm Package](#9-using-the-floater-js-npm-package)
 10. [Permanent Edge Hosting API (Cloudflare Workers KV)](#10-permanent-edge-hosting-api-cloudflare-workers-kv)
 11. [Extending & Building Custom Floater Modules](#11-extending--building-custom-floater-modules)
 
@@ -348,19 +348,26 @@ Just give each button its own unique **Button ID / Embed Slug** and corner ancho
 
 ---
 
-## 9. Using the `floater-xyz` npm CLI
+## 9. Using the `floater-js` npm Package
 
-Prefer generating a quick floating link button straight from your terminal? Use Jesse Roper's official CLI package:
+Install **floater-js** in any Node, Vite, Next.js, React, Vue, or Astro project:
 
 ```bash
-# Install locally or globally
-npm i floater-xyz
-
-# Or run immediately with npx
-npx floater-xyz
+npm i floater-js
 ```
 
-The CLI prompts for your target URL and button color (hex, e.g., `#000`) and generates a ready-to-drop floating button script with zero boilerplate.
+```ts
+import Floater, { createFloater } from 'floater-js';
+import { FloaterLogo } from 'floater-js/logo';
+
+const widget = createFloater({
+  id: 'my-widget',
+  url: 'https://jessejesse.com',
+  tooltip: 'JesseJesse.com',
+});
+```
+
+Includes dual ESM + CommonJS exports, full TypeScript definitions (`index.d.ts`), and zero runtime dependencies.
 
 ---
 
