@@ -5,15 +5,31 @@
   "author": "JesseRoper",
   "license": "MIT",
   "homepage": "https://fstudio.jessejesse.com/docs",
+  "bugs": {
+    "url": "https://github.com/lightfighter719/floater-studio/issues"
+  },
   "repository": {
     "type": "git",
-    "url": "https://github.com/lightfighter719/floater-studio.git",
+    "url": "git+https://github.com/lightfighter719/floater-studio.git",
     "directory": "packages/floater-js"
   },
   "main": "./floater.js",
+  "unpkg": "./floater.js",
+  "jsdelivr": "./floater.js",
   "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./floater.mjs",
+      "require": "./floater.js",
+      "default": "./floater.js"
+    },
+    "./logo": "./FloaterLogo.jsx",
+    "./package.json": "./package.json"
+  },
   "files": [
     "floater.js",
+    "floater.mjs",
     "FloaterLogo.jsx",
     "index.d.ts",
     "README.md"
@@ -21,11 +37,14 @@
   "keywords": [
     "floater",
     "floater.js",
+    "floater-js",
     "floater-xyz",
+    "floating-widget",
     "floating-button",
     "fab",
     "draggable",
     "modal",
-    "jesse-roper"
+    "zero-dependency",
+    "jesseroper"
   ]
 }

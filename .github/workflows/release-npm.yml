@@ -23,7 +23,9 @@ jobs:
           registry-url: "https://registry.npmjs.org"
 
       - name: Verify library syntax
-        run: node --check packages/floater-js/floater.js
+        run: |
+          node --check packages/floater-js/floater.js
+          node --check packages/floater-js/floater.mjs
 
       - name: Publish to npm
         working-directory: packages/floater-js

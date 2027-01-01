@@ -571,7 +571,7 @@
   function autoInitFromScriptTag() {
     if (typeof document === 'undefined') return;
     var explicit = document.querySelectorAll(
-      'script[data-floater], script[src*="floater.js"][data-url], script[src*="floater.js"][data-image], script[src*="floater.js"][data-tooltip], script[src*="floater.js"][data-text]'
+      'script[data-floater], script[src*="floater.js"][data-url], script[src*="floater.js"][data-image], script[src*="floater.js"][data-tooltip], script[src*="floater.js"][data-text], script[src*="floater-js"][data-url], script[src*="floater-js"][data-image], script[src*="floater-js"][data-tooltip], script[src*="floater-js"][data-text]'
     );
     var mountedAny = false;
     explicit.forEach(function (s) {
@@ -582,7 +582,9 @@
     });
 
     if (!mountedAny) {
-      var bare = document.querySelector('script[src*="floater.js"]:not([data-manual]):not([data-floater-mounted])');
+      var bare = document.querySelector(
+        'script[src*="floater.js"]:not([data-manual]):not([data-floater-mounted]), script[src*="floater-js"]:not([data-manual]):not([data-floater-mounted])'
+      );
       if (bare) {
         setTimeout(function () {
           if (instances.size === 0 && !bare.hasAttribute('data-manual') && !bare.getAttribute('data-floater-mounted')) {
@@ -605,6 +607,7 @@
   return {
     version: VERSION,
     create: create,
+    createFloater: create,
     get: function (id) {
       return instances.get(String(id));
     },
