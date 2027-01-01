@@ -1,5 +1,7 @@
 # floater.js — by JesseRoper
 
+[![Deploy floater.js Studio to Cloudflare Workers](https://github.com/lightfighter719/floater-studio/actions/workflows/deploy.yml/badge.svg)](https://github.com/lightfighter719/floater-studio/actions/workflows/deploy.yml)
+
 > Zero-dependency interactive floating widget library, global edge CDN, visual studio, and permanent Cloudflare KV embed host — created by **JesseRoper**.
 
 **Live Studio:** [https://fstudio.jessejesse.com](https://fstudio.jessejesse.com)
