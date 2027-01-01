@@ -3,9 +3,47 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>floater.js v3.1 — Official Library Documentation by JesseRoper</title>
-  <meta name="description" content="floater.js by JesseRoper — Zero-dependency interactive floating widget library with drag-and-drop, iframe modals, tooltips, long-press rumble, haptics, and global edge embeds.">
+  <title>floater.js v3.2.0 — Official Library Documentation &amp; Live Playground by JesseRoper</title>
+  <meta name="description" content="floater.js by JesseRoper — Zero-dependency interactive floating widget library + CLI (npx floater-js) with drag-and-drop, iframe modals, tooltips, long-press rumble, haptics, and global edge embeds.">
+  <meta name="author" content="JesseRoper">
+  <meta name="theme-color" content="#090a0d">
+  <link rel="canonical" href="https://fstudio.jessejesse.com/docs">
   <link rel="icon" type="image/svg+xml" href="/logo.svg">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="floater.js by JesseRoper">
+  <meta property="og:title" content="floater.js v3.2.0 — Official Documentation &amp; Live Playground">
+  <meta property="og:description" content="Install with npm i floater-js, run npx floater-js, or embed with 1 line of HTML. Full API reference, React/Next.js examples, and live sandbox.">
+  <meta property="og:url" content="https://fstudio.jessejesse.com/docs">
+  <meta property="og:image" content="https://fstudio.jessejesse.com/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="floater.js v3.2.0 documentation and live playground by JesseRoper">
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="floater.js v3.2.0 — Documentation &amp; Live Playground">
+  <meta name="twitter:description" content="Zero-dependency floating widget library + CLI (npx floater-js). Test live in the browser and copy your 1-line CDN tag.">
+  <meta name="twitter:image" content="https://fstudio.jessejesse.com/og-card.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "floater.js v3.2.0 — Official Library Documentation",
+    "description": "Complete API reference, CDN guide, CLI usage (npx floater-js), and live playground for floater.js by JesseRoper.",
+    "url": "https://fstudio.jessejesse.com/docs",
+    "image": "https://fstudio.jessejesse.com/og-card.png",
+    "author": {
+      "@type": "Person",
+      "name": "JesseRoper",
+      "url": "https://jessejesse.com"
+    }
+  }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -36,8 +74,9 @@
     body {
       margin: 0;
       background:
-        radial-gradient(1100px 540px at 82% -12%, rgba(255, 77, 26, 0.065), transparent 60%),
-        var(--bg-root);
+        radial-gradient(900px 520px at 14% -5%, rgba(255, 77, 26, 0.09), transparent 60%),
+        radial-gradient(880px 520px at 88% 12%, rgba(55, 26, 148, 0.16), transparent 62%),
+        #090a0d;
       color: var(--text);
       font-family: var(--font-ui);
       font-size: 14px;
@@ -61,8 +100,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      background: rgba(20, 22, 27, 0.9);
-      backdrop-filter: blur(12px);
+      background: rgba(11, 12, 16, 0.88);
+      backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
       box-shadow: var(--edge-hi);
     }
@@ -202,51 +241,130 @@
 
     .docs-content {
       min-width: 0;
-      max-width: 880px;
+      max-width: 900px;
     }
 
-    /* Hero Split */
+    /* Hero Card (OG Card Inspired Flagship Showcase) */
     .docs-hero {
+      position: relative;
+      overflow: hidden;
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 232px;
+      grid-template-columns: minmax(0, 1fr) 256px;
       gap: 28px;
       align-items: center;
-      padding-bottom: 30px;
-      margin-bottom: 28px;
-      border-bottom: 1px solid var(--border);
+      padding: 32px;
+      margin-bottom: 24px;
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      background:
+        radial-gradient(480px 320px at 10% 8%, rgba(255, 77, 26, 0.16), transparent 65%),
+        radial-gradient(460px 360px at 90% 88%, rgba(55, 26, 148, 0.34), transparent 65%),
+        linear-gradient(145deg, #0d0f15 0%, #090a0d 58%, #0f0d1b 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 24px 64px rgba(0, 0, 0, 0.52);
+    }
+
+    .docs-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 32px 32px;
+      mask-image: radial-gradient(circle at 50% 50%, black 40%, transparent 96%);
+      pointer-events: none;
+    }
+
+    .docs-hero > * {
+      position: relative;
+      z-index: 2;
     }
 
     .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 77, 26, 0.12);
+      border: 1px solid rgba(255, 77, 26, 0.38);
       font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: var(--accent);
+      font-size: 11px;
+      font-weight: 600;
+      color: #ff7a52;
       letter-spacing: 0.05em;
       text-transform: uppercase;
-      margin-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .hero-eyebrow .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #ff4d1a;
+      box-shadow: 0 0 8px #ff4d1a;
     }
 
     h1 {
       margin: 0 0 12px;
       font-family: var(--font-display);
-      font-size: 44px;
+      font-size: 52px;
       font-weight: 700;
-      letter-spacing: -0.04em;
-      line-height: 1.06;
+      letter-spacing: -0.045em;
+      line-height: 0.98;
+      color: #ffffff;
+    }
+
+    h1 .dot-js {
+      color: var(--accent);
     }
 
     .lead {
-      font-size: 15.5px;
-      color: var(--text-sec);
-      margin: 0 0 20px;
-      max-width: 580px;
-      line-height: 1.6;
+      font-size: 15px;
+      color: #a6b0c3;
+      margin: 0 0 18px;
+      max-width: 540px;
+      line-height: 1.58;
+    }
+
+    .lead strong { color: #ffffff; }
+
+    .hero-cmd-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .hero-install-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #12141b;
+      border: 1px solid #2a3040;
+      border-radius: 10px;
+      padding: 7px 9px 7px 13px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 10px 24px rgba(0, 0, 0, 0.35);
+      max-width: 100%;
+    }
+
+    .hero-install-bar.indigo {
+      background: rgba(55, 26, 148, 0.24);
+      border-color: rgba(139, 92, 246, 0.45);
+    }
+
+    .hero-install-bar.indigo .cmd {
+      color: #e4ddff;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .author-bar {
@@ -260,40 +378,54 @@
       font-family: var(--font-mono);
       font-size: 11px;
       padding: 4px 9px;
-      border-radius: 6px;
-      background: var(--bg-panel);
-      border: 1px solid var(--border);
-      color: var(--text-sec);
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #9ba5b8;
     }
 
-    /* Logo Showcase Card */
+    /* Logo Showcase Card (Matching OG Card) */
     .logo-card {
-      background: var(--bg-panel);
-      border: 1px solid var(--border-strong);
-      border-radius: 16px;
-      padding: 16px;
+      background: linear-gradient(160deg, #161822 0%, #10121a 100%);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 20px;
+      padding: 18px 16px 14px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 12px;
-      box-shadow: var(--edge-hi), 0 16px 40px rgba(0, 0, 0, 0.42);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 24px 52px rgba(0, 0, 0, 0.6);
+    }
+
+    .logo-tooltip-pill {
+      background: #371a94;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 7px;
+      box-shadow: 0 8px 20px rgba(55, 26, 148, 0.48);
+      letter-spacing: 0.01em;
+      transition: background 0.18s ease, box-shadow 0.18s ease;
     }
 
     .logo-tile {
-      width: 156px;
-      height: 156px;
-      border-radius: 28px;
+      width: 136px;
+      height: 136px;
+      border-radius: 50%;
       background: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32);
-      padding: 12px;
-      transition: transform 0.22s ease;
+      box-shadow:
+        0 0 0 5px rgba(55, 26, 148, 0.36),
+        0 18px 36px rgba(0, 0, 0, 0.52);
+      padding: 16px;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
     }
 
     .logo-tile:hover {
-      transform: translateY(-3px) scale(1.02);
+      transform: translateY(-4px) scale(1.03);
     }
 
     .logo-tile svg {
@@ -308,9 +440,16 @@
       align-items: center;
       justify-content: space-between;
       gap: 6px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
       font-family: var(--font-mono);
-      font-size: 10.5px;
-      color: var(--text-muted);
+      font-size: 10px;
+      color: #8b95a8;
+    }
+
+    .logo-card-meta .live-badge {
+      color: #4ade80;
+      font-weight: 600;
     }
 
     .logo-card-actions {
@@ -584,22 +723,7 @@
 
     .docs-footer a:hover { text-decoration: underline; }
 
-    /* Hero Quick Install Bar */
-    .hero-install-bar {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      background: var(--bg-code);
-      border: 1px solid var(--border-strong);
-      border-radius: 8px;
-      padding: 8px 10px 8px 14px;
-      margin-bottom: 16px;
-      font-family: var(--font-mono);
-      font-size: 13px;
-      box-shadow: var(--edge-hi);
-      max-width: 100%;
-    }
-
+    /* Hero Command Prompt & Swatches */
     .hero-install-bar .prompt {
       color: var(--accent);
       font-weight: 700;
@@ -608,16 +732,15 @@
 
     .hero-install-bar .cmd {
       color: var(--text);
-      font-weight: 500;
+      font-weight: 600;
     }
 
-    /* SVG Swatches */
     .logo-swatches {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 7px;
-      margin-bottom: 10px;
+      margin: 2px 0;
     }
 
     .logo-swatch {
@@ -721,7 +844,7 @@
         </svg>
       </span>
       <span class="brand-title">floater.js</span>
-      <span class="version-tag">by JesseRoper · v3.1.0</span>
+      <span class="version-tag">by JesseRoper · v3.2.0</span>
     </a>
 
     <div class="header-actions">
@@ -749,17 +872,23 @@
     </nav>
 
     <main class="docs-content">
-      <!-- Split Hero with Official Floater.JS SVG Emblem -->
+      <!-- Flagship Hero Card (OG Card Inspired) -->
       <div class="docs-hero">
         <div>
-          <div class="hero-eyebrow">Official Library Documentation · v3.1.0</div>
-          <h1>floater.js</h1>
-          <p class="lead">The zero-dependency JavaScript library by <strong>JesseRoper</strong> for embedding draggable, touch-ready floating widgets, interactive modals, tooltips, long-press rumble, and haptic actions on any website worldwide.</p>
+          <div class="hero-eyebrow"><span class="live-dot" aria-hidden="true"></span>v3.2.0 · Zero-Dependency Library + CLI</div>
+          <h1>floater<span class="dot-js">.js</span></h1>
+          <p class="lead">Drop-in draggable floating widgets, iframe modals, hover tooltips, and haptic rumble — created by <strong>JesseRoper</strong>.</p>
 
-          <div class="hero-install-bar">
-            <span class="prompt">$</span>
-            <span class="cmd">npm i floater-js</span>
-            <button type="button" class="copy-btn" data-copy="npm i floater-js">Copy</button>
+          <div class="hero-cmd-row">
+            <div class="hero-install-bar">
+              <span class="prompt">$</span>
+              <span class="cmd">npx floater-js</span>
+              <button type="button" class="copy-btn" data-copy="npx floater-js">Copy</button>
+            </div>
+            <div class="hero-install-bar indigo">
+              <span class="cmd">npm i floater-js</span>
+              <button type="button" class="copy-btn" data-copy="npm i floater-js">Copy</button>
+            </div>
           </div>
 
           <div class="hero-actions">
@@ -769,23 +898,24 @@
           </div>
 
           <div class="author-bar">
-            <span class="spec-chip">by JesseRoper</span>
-            <span class="spec-chip">9 kB gzip · Zero Deps</span>
+            <span class="spec-chip">1-Line CDN</span>
             <span class="spec-chip">ESM + CJS + TS</span>
+            <span class="spec-chip">Cloudflare KV Embeds</span>
             <span class="spec-chip">MIT License</span>
           </div>
         </div>
 
         <aside class="logo-card" aria-label="Official Floater.JS SVG Emblem">
-          <div class="logo-tile">
+          <div class="logo-tooltip-pill" id="hero-logo-tooltip">JesseJesse.com</div>
+          <div class="logo-tile" id="hero-logo-tile">
             <svg id="hero-logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180" role="img" aria-label="Floater.JS by JesseRoper">
               <title>Floater.JS by JesseRoper</title>
               <path id="hero-logo-path" fill="#371a94" d="M55.3 53.2c-13.1 13-15.7 16.8-13.4 19.1.9.9 10.4 1.3 32.4 1.7l31.2.5.3 16.4c.3 19.4-.9 24.9-6.5 31.2-3.4 3.7-8 6.9-10.1 6.9-1.8 0-10.2-7.3-12.1-10.6-1.1-1.9-2.6-6.3-3.2-9.9-.9-5.3-1.5-6.6-3.3-7-1.1-.3-8.6-.4-16.6-.3l-14.5.3v6c0 11.1 9.5 25.5 20.1 30.4 5.8 2.8 15 2.8 23.3.1l6.2-2.1 8.5 2.1c9.4 2.4 14.8 1.9 22.4-2 5.4-2.7 14.6-12.2 17.8-18.4l2.7-5.1.3-34.2c.2-23.2-.1-34.9-.8-36.3-1-1.9-1.9-2-36.2-2H68.7L55.3 53.2zm80.5 22.2c.2 24.6 0 30.9-1.3 35.3-1.9 6.6-9.7 16.2-16.3 20-4.1 2.4-5.7 2.8-12.4 2.8-4.2 0-8-.3-8.3-.7-.3-.3 1.6-2.8 4.3-5.5 8.1-8.1 9.2-12.5 9.2-35.8 0-15.5-.3-19.6-1.4-20.8-2-2-11.4-2.6-36.1-2.3-11.5.1-21.8 0-22.8-.2-1.5-.4.5-2.9 9.5-11.9l11.3-11.3 32 .2 32 .3.3 29.9zM68.2 109c.4 1.4 1.3 4.5 1.9 7 .8 3.4 2.6 6 7 10.4 3.3 3.3 5.8 6 5.7 6.1-1 .7-10.3 2.5-13 2.5-4.8 0-13.2-4.5-16.7-8.8-5.8-7.4-10.2-18.5-7.7-19.6.6-.3 5.8-.4 11.6-.3 10.2.2 10.5.3 11.2 2.7z" />
             </svg>
           </div>
           <div class="logo-card-meta">
-            <span>OFFICIAL EMBLEM</span>
-            <span id="logo-color-label">#371a94</span>
+            <span>DRAG · RUMBLE · MODAL</span>
+            <span class="live-badge" id="logo-color-label">● LIVE</span>
           </div>
           <div class="logo-swatches" role="group" aria-label="Preview emblem color">
             <button type="button" class="logo-swatch active" data-logo-color="#371a94" style="background:#371a94;" title="Royal Indigo (#371a94)"></button>
@@ -819,7 +949,7 @@
       <!-- 1. Installation -->
       <section id="install">
         <h2>1. Installation &amp; Global CDN</h2>
-        <p>Install via <strong>npm</strong> or drop a single script tag onto any webpage — <strong>v3.1.0 auto-mounts immediately</strong> with the built-in Floater.JS emblem, drag-and-drop, tooltip, and modal:</p>
+        <p>Install via <strong>npm</strong> or drop a single script tag onto any webpage — <strong>v3.2.0 auto-mounts immediately</strong> with the built-in Floater.JS emblem, drag-and-drop, tooltip, and modal:</p>
 
         <div class="code-block">
           <div class="code-block-bar">
@@ -832,9 +962,9 @@
         <div class="code-block">
           <div class="code-block-bar">
             <span>HTML — jsDelivr npm CDN (Auto-Mounts Out of the Box)</span>
-            <button type="button" class="copy-btn" data-copy='<script src="https://cdn.jsdelivr.net/npm/floater-js@3.1.0" defer></script>'>Copy</button>
+            <button type="button" class="copy-btn" data-copy='<script src="https://cdn.jsdelivr.net/npm/floater-js@3.2.0" defer></script>'>Copy</button>
           </div>
-          <pre><code>&lt;script src="https://cdn.jsdelivr.net/npm/floater-js@3.1.0" defer&gt;&lt;/script&gt;</code></pre>
+          <pre><code>&lt;script src="https://cdn.jsdelivr.net/npm/floater-js@3.2.0" defer&gt;&lt;/script&gt;</code></pre>
         </div>
 
         <div class="code-block">
@@ -846,7 +976,7 @@
         </div>
 
         <div class="callout">
-          <strong>Programmatic mode tip:</strong> If you want to load the library without auto-mounting a default widget (so you can call <code>Floater.create({...})</code> manually later), add the <code>data-manual</code> attribute: <code>&lt;script src="https://cdn.jsdelivr.net/npm/floater-js@3.1.0" data-manual defer&gt;&lt;/script&gt;</code>. Also available via unpkg (<code>https://unpkg.com/floater-js@3.1.0</code>) and GitHub jsDelivr.
+          <strong>Programmatic mode tip:</strong> If you want to load the library without auto-mounting a default widget (so you can call <code>Floater.create({...})</code> manually later), add the <code>data-manual</code> attribute: <code>&lt;script src="https://cdn.jsdelivr.net/npm/floater-js@3.2.0" data-manual defer&gt;&lt;/script&gt;</code>. Also available via unpkg (<code>https://unpkg.com/floater-js@3.2.0</code>) and GitHub jsDelivr.
         </div>
       </section>
 
@@ -859,7 +989,7 @@
           <div class="code-block-bar">
             <span>HTML — Custom Attributes Auto-Mount</span>
             <button type="button" class="copy-btn" data-copy='<script
-  src="https://cdn.jsdelivr.net/npm/floater-js@3.1.0"
+  src="https://cdn.jsdelivr.net/npm/floater-js@3.2.0"
   data-url="https://jessejesse.com"
   data-tooltip="JesseJesse.com"
   data-tooltip-bg="#000000"
@@ -870,7 +1000,7 @@
 ></script>'>Copy</button>
           </div>
           <pre><code>&lt;script
-  src="https://cdn.jsdelivr.net/npm/floater-js@3.1.0"
+  src="https://cdn.jsdelivr.net/npm/floater-js@3.2.0"
   data-url="https://jessejesse.com"
   data-tooltip="JesseJesse.com"
   data-tooltip-bg="#000000"
@@ -931,7 +1061,7 @@ widget.on('dragend', (e) =&gt; console.log('Widget moved:', e.id));</code></pre>
 
         <div class="playground-box">
           <div class="playground-head">
-            <span class="playground-title">Interactive floater.js v3.1.0 Sandbox</span>
+            <span class="playground-title">Interactive floater.js v3.2.0 Sandbox</span>
             <span class="playground-badge">LIVE RUNTIME</span>
           </div>
 
@@ -1183,8 +1313,8 @@ import { FloaterLogo } from 'floater-js/logo';</code></pre>
             </thead>
             <tbody>
               <tr><td><strong>npm Registry</strong></td><td><code>https://www.npmjs.com/package/floater-js</code></td></tr>
-              <tr><td><strong>jsDelivr (npm)</strong></td><td><code>https://cdn.jsdelivr.net/npm/floater-js@3.1.0</code></td></tr>
-              <tr><td><strong>unpkg (npm)</strong></td><td><code>https://unpkg.com/floater-js@3.1.0</code></td></tr>
+              <tr><td><strong>jsDelivr (npm)</strong></td><td><code>https://cdn.jsdelivr.net/npm/floater-js@3.2.0</code></td></tr>
+              <tr><td><strong>unpkg (npm)</strong></td><td><code>https://unpkg.com/floater-js@3.2.0</code></td></tr>
               <tr><td><strong>Official Edge CDN</strong></td><td><code>https://fstudio.jessejesse.com/floater.js</code></td></tr>
               <tr><td><strong>Official Vector Logo</strong></td><td><code>https://fstudio.jessejesse.com/logo.svg</code></td></tr>
             </tbody>
@@ -1193,7 +1323,7 @@ import { FloaterLogo } from 'floater-js/logo';</code></pre>
       </section>
 
       <footer class="docs-footer">
-        <span><strong>floater.js</strong> v3.1.0 — by <strong>JesseRoper</strong> (MIT License)</span>
+        <span><strong>floater.js</strong> v3.2.0 — by <strong>JesseRoper</strong> (MIT License)</span>
         <span>
           <a href="/">Visual Studio</a> ·
           <a href="/floater.js" download="floater.js">Download Library</a> ·
@@ -1230,11 +1360,20 @@ import { FloaterLogo } from 'floater-js/logo';</code></pre>
 
       // Interactive SVG Emblem Color Swatches
       var logoPath = document.getElementById('hero-logo-path');
+      var logoTooltip = document.getElementById('hero-logo-tooltip');
+      var logoTile = document.getElementById('hero-logo-tile');
       var logoColorLabel = document.getElementById('logo-color-label');
       document.querySelectorAll('.logo-swatch').forEach(function (sw) {
         sw.addEventListener('click', function () {
           currentLogoColor = sw.getAttribute('data-logo-color') || '#371a94';
           if (logoPath) logoPath.setAttribute('fill', currentLogoColor);
+          if (logoTooltip) {
+            logoTooltip.style.background = currentLogoColor;
+            logoTooltip.style.boxShadow = '0 8px 20px ' + currentLogoColor + '77';
+          }
+          if (logoTile) {
+            logoTile.style.boxShadow = '0 0 0 5px ' + currentLogoColor + '5c, 0 18px 36px rgba(0, 0, 0, 0.52)';
+          }
           if (logoColorLabel) logoColorLabel.textContent = currentLogoColor;
           document.querySelectorAll('.logo-swatch').forEach(function (s) {
             s.classList.toggle('active', s === sw);
@@ -1298,7 +1437,7 @@ import { FloaterLogo } from 'floater-js/logo';</code></pre>
         var safeTip = String(opts.tooltip).replace(/"/g, '&quot;');
         var snippet =
           '<script\n' +
-          '  src="https://cdn.jsdelivr.net/npm/floater-js@3.1.0"\n' +
+          '  src="https://cdn.jsdelivr.net/npm/floater-js@3.2.0"\n' +
           '  data-url="https://jessejesse.com"\n' +
           '  data-tooltip="' + safeTip + '"\n' +
           '  data-tooltip-bg="' + opts.tooltipBg + '"\n' +
@@ -1335,7 +1474,7 @@ import { FloaterLogo } from 'floater-js/logo';</code></pre>
         inst.on('close', function () { log('Event "close" fired on docs-demo-1'); });
         inst.on('dragend', function () { log('Event "dragend" fired on docs-demo-1'); });
         inst.on('longpress', function () { log('Event "longpress" (rumble + vibrate) fired!'); });
-        log('Mounted floater.js v3.1.0 instance "docs-demo-1" (' + opts.corner + ', ' + opts.size + 'px).');
+        log('Mounted floater.js v3.2.0 instance "docs-demo-1" (' + opts.corner + ', ' + opts.size + 'px).');
       });
 
       document.getElementById('demo-spawn-second').addEventListener('click', function () {

@@ -972,7 +972,7 @@ ${dragJs}
 
     const id = sanitizeId(state.instanceId);
     const attrs = [
-      `src="https://cdn.jsdelivr.net/npm/floater-js@3.1.0"`,
+      `src="https://cdn.jsdelivr.net/npm/floater-js@3.2.0"`,
       `data-id="${escapeHtml(id)}"`,
       `data-url="${escapeHtml(state.targetUrl || 'https://jessejesse.com')}"`,
     ];
@@ -1202,7 +1202,7 @@ ${dragJs}
 
   function generateCdnTagSnippet() {
     const tag = buildLiveEmbedTag(true);
-    return `<!-- 1. Zero-Build jsDelivr Global CDN (floater-js@3.1.0 by JesseRoper) -->\n${tag}\n\n<!-- 2. unpkg CDN Mirror -->\n<script src="https://unpkg.com/floater-js@3.1.0" data-url="${escapeHtml(state.targetUrl || 'https://jessejesse.com')}" data-tooltip="${escapeHtml(state.tooltipText || 'JesseJesse.com')}" defer></script>\n\n<!-- 3. Official Edge CDN (fstudio.jessejesse.com) -->\n<script src="https://fstudio.jessejesse.com/floater.js" defer></script>\n`;
+    return `<!-- 1. Zero-Build jsDelivr Global CDN (floater-js@3.2.0 by JesseRoper) -->\n${tag}\n\n<!-- 2. unpkg CDN Mirror -->\n<script src="https://unpkg.com/floater-js@3.2.0" data-url="${escapeHtml(state.targetUrl || 'https://jessejesse.com')}" data-tooltip="${escapeHtml(state.tooltipText || 'JesseJesse.com')}" defer></script>\n\n<!-- 3. Official Edge CDN (fstudio.jessejesse.com) -->\n<script src="https://fstudio.jessejesse.com/floater.js" defer></script>\n`;
   }
 
   function generateFrameworksSnippet() {
@@ -1282,7 +1282,7 @@ export function BrandBadge() {
 //   <script src="${isHosted ? scriptSrc : `${window.location.origin}/b/${id}.js`}" defer></script>
 //
 // Zero-Build CDN:
-//   <script src="https://cdn.jsdelivr.net/npm/floater-js@3.1.0" defer></script>
+//   <script src="https://cdn.jsdelivr.net/npm/floater-js@3.2.0" defer></script>
 `;
   }
 

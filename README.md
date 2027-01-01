@@ -1,25 +1,20 @@
 <p align="center">
   <a href="https://fstudio.jessejesse.com">
-    <img src="./public/logo.svg" alt="Floater.JS by JesseRoper" width="110" height="110" />
+    <img src="./public/og-card.png" alt="floater.js v3.2.0 by JesseRoper — Zero-dependency floating widget library and visual studio" width="840" />
   </a>
-</p>
-
-<h1 align="center">floater.js</h1>
-
-<p align="center">
-  <strong>Zero-dependency interactive floating widget library, visual studio, and global edge CDN — created by JesseRoper.</strong>
 </p>
 
 <p align="center">
   <a href="https://github.com/lightfighter719/floater-studio/actions/workflows/deploy.yml"><img src="https://github.com/lightfighter719/floater-studio/actions/workflows/deploy.yml/badge.svg" alt="Deploy to Cloudflare Workers" /></a>
   <a href="https://www.npmjs.com/package/floater-js"><img src="https://img.shields.io/npm/v/floater-js?color=ff4d1a&label=npm" alt="npm version" /></a>
-  <a href="https://cdn.jsdelivr.net/npm/floater-js@3.1.0"><img src="https://img.shields.io/badge/CDN-jsDelivr-371a94" alt="jsDelivr CDN" /></a>
-  <a href="./packages/floater-js/package.json"><img src="https://img.shields.io/badge/license-MIT-22c55e" alt="MIT License" /></a>
+  <a href="https://www.npmjs.com/package/floater-js"><img src="https://img.shields.io/npm/dm/floater-js?color=371a94&label=downloads" alt="npm downloads" /></a>
+  <a href="https://cdn.jsdelivr.net/npm/floater-js@3.2.0"><img src="https://img.shields.io/badge/CDN-jsDelivr-22c55e" alt="jsDelivr CDN" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License" /></a>
 </p>
 
 <p align="center">
   <a href="https://fstudio.jessejesse.com"><strong>Live Visual Studio</strong></a> ·
-  <a href="https://fstudio.jessejesse.com/docs"><strong>Interactive Docs</strong></a> ·
+  <a href="https://fstudio.jessejesse.com/docs"><strong>Interactive Docs &amp; Playground</strong></a> ·
   <a href="https://www.npmjs.com/package/floater-js"><strong>npm Package</strong></a> ·
   <a href="./docs/FLOATER_JS.md"><strong>Architecture Guide</strong></a>
 </p>
@@ -28,19 +23,27 @@
 
 ## Quick Start
 
-### 1. Drop-In 1-Line Global CDN (Zero Build)
+### 1. Run the Zero-Dependency CLI
+
+```bash
+npx floater-js
+```
+
+Generate an interactive widget test page in seconds — or grab just the `<script>` tag (`npx floater-js --tag`).
+
+### 2. Drop-In 1-Line Global CDN (Zero Build)
 
 Auto-mounts immediately with the official Floater.JS vector emblem, drag-and-drop, tooltip, long-press rumble, and modal:
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/floater-js@3.1.0" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/floater-js@3.2.0" defer></script>
 ```
 
 Customize directly via HTML `data-*` attributes:
 
 ```html
 <script
-  src="https://cdn.jsdelivr.net/npm/floater-js@3.1.0"
+  src="https://cdn.jsdelivr.net/npm/floater-js@3.2.0"
   data-url="https://jessejesse.com"
   data-tooltip="JesseJesse.com"
   data-tooltip-bg="#371a94"
@@ -52,7 +55,7 @@ Customize directly via HTML `data-*` attributes:
 ></script>
 ```
 
-### 2. Install via npm (ESM, CommonJS, TypeScript & React)
+### 3. Install via npm (ESM, CommonJS, TypeScript & React)
 
 ```bash
 npm i floater-js
@@ -83,7 +86,7 @@ widget.on('open', (e) => console.log('Opened:', e.url));
 
 ## Highlights
 
-- **Standalone `floater-js` v3.1.0 Library** (`9 kB` gzipped, zero dependencies): Programmatic `Floater.create(options)` API, instance controller methods, lifecycle events, TypeScript types (`index.d.ts`), dual CJS/ESM exports, React `FloaterLogo` component, and 1-line CDN auto-mount.
+- **Standalone `floater-js` v3.2.0 Library** (`9 kB` gzipped, zero dependencies): Programmatic `Floater.create(options)` API, instance controller methods, lifecycle events, TypeScript types (`index.d.ts`), dual CJS/ESM exports, React `FloaterLogo` component, and 1-line CDN auto-mount.
 - **Collision-Free Scoped CSS**: Every widget isolates its styles under `.btn-<id>-*` so unlimited instances coexist cleanly on any website.
 - **Visual Studio (`fstudio.jessejesse.com`)**:
   - **5 Starter Presets**: Classic, Emblem, Portal, Support, and Direct Link.
@@ -101,8 +104,8 @@ widget.on('open', (e) => console.log('Opened:', e.url));
 | Channel | URL |
 | --- | --- |
 | **npm Registry** | [`https://www.npmjs.com/package/floater-js`](https://www.npmjs.com/package/floater-js) |
-| **jsDelivr CDN** | `https://cdn.jsdelivr.net/npm/floater-js@3.1.0` |
-| **unpkg CDN** | `https://unpkg.com/floater-js@3.1.0` |
+| **jsDelivr CDN** | `https://cdn.jsdelivr.net/npm/floater-js@3.2.0` |
+| **unpkg CDN** | `https://unpkg.com/floater-js@3.2.0` |
 | **Official Edge CDN** | `https://fstudio.jessejesse.com/floater.js` |
 | **Official Vector Emblem** | `https://fstudio.jessejesse.com/logo.svg` |
 | **Permanent KV Embeds** | `https://fstudio.jessejesse.com/b/<id>.js` |
@@ -142,7 +145,7 @@ Worker configuration lives in [`cloudflare.config.ts`](./cloudflare.config.ts) u
 │   ├── app.js                        # Live sandbox, code/CDN/React generators, ZIP builder & KV client
 │   ├── styles.css                    # Studio obsidian & vermilion workbench stylesheet
 │   ├── docs.html                     # Live interactive documentation & playground (/docs)
-│   ├── floater.js                    # Official edge-served standalone floater.js v3.1.0 runtime
+│   ├── floater.js                    # Official edge-served standalone floater.js v3.2.0 runtime
 │   └── logo.svg                      # Official 180×180 Floater.JS vector emblem
 ├── packages/
 │   └── floater-js/                   # Published npm package (npm i floater-js)

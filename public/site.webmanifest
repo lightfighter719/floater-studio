@@ -1,0 +1,17 @@
+{
+  "name": "floater.js Studio — by JesseRoper",
+  "short_name": "floater.js",
+  "description": "Zero-dependency interactive floating widget library, visual studio, and permanent global edge embeds.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090a0d",
+  "theme_color": "#090a0d",
+  "icons": [
+    {
+      "src": "/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
