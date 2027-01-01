@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>floater.js v3.0 — Official Library Documentation by JesseRoper</title>
+  <title>floater.js v3.1 — Official Library Documentation by JesseRoper</title>
   <meta name="description" content="floater.js by JesseRoper — Zero-dependency interactive floating widget library with drag-and-drop, iframe modals, tooltips, long-press rumble, haptics, and global edge embeds.">
+  <link rel="icon" type="image/svg+xml" href="/logo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -14,9 +15,11 @@
       --bg-root: #0d0e11;
       --bg-panel: #14161b;
       --bg-elevated: #1b1e25;
+      --bg-surface: #222630;
       --bg-code: #0f1116;
       --border: rgba(255, 255, 255, 0.08);
       --border-strong: rgba(255, 255, 255, 0.14);
+      --edge-hi: inset 0 1px 0 rgba(255, 255, 255, 0.055);
       --text: #f2f4f8;
       --text-sec: #9aa1b0;
       --text-muted: #687082;
@@ -32,7 +35,9 @@
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      background: radial-gradient(1100px 520px at 80% -10%, rgba(255, 77, 26, 0.06), transparent 60%), var(--bg-root);
+      background:
+        radial-gradient(1100px 540px at 82% -12%, rgba(255, 77, 26, 0.065), transparent 60%),
+        var(--bg-root);
       color: var(--text);
       font-family: var(--font-ui);
       font-size: 14px;
@@ -43,54 +48,58 @@
     ::-webkit-scrollbar { width: 7px; height: 7px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.14); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.24); }
 
     /* Top Bar */
     .docs-header {
       position: sticky;
       top: 0;
       z-index: 40;
-      height: 58px;
+      height: 60px;
       padding: 0 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      background: rgba(20, 22, 27, 0.92);
-      backdrop-filter: blur(10px);
+      background: rgba(20, 22, 27, 0.9);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
+      box-shadow: var(--edge-hi);
     }
 
     .brand-link {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       text-decoration: none;
       color: var(--text);
     }
 
     .brand-mark {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      background: linear-gradient(180deg, #252933 0%, #171a21 100%);
-      border: 1px solid var(--border-strong);
-      color: var(--accent);
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 3px;
       display: flex;
       align-items: center;
       justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      flex-shrink: 0;
     }
 
     .brand-title {
       font-family: var(--font-display);
       font-weight: 700;
-      font-size: 15px;
-      letter-spacing: -0.02em;
+      font-size: 16px;
+      letter-spacing: -0.025em;
     }
 
     .version-tag {
       font-family: var(--font-mono);
       font-size: 11px;
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 5px;
       background: var(--bg-elevated);
       border: 1px solid var(--border-strong);
@@ -100,12 +109,14 @@
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
+      flex-wrap: wrap;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
       height: 34px;
       padding: 0 13px;
@@ -118,54 +129,64 @@
       border: 1px solid var(--border-strong);
       background: var(--bg-elevated);
       color: var(--text);
-      transition: background 0.15s ease;
+      box-shadow: var(--edge-hi);
+      transition: background 0.15s ease, transform 0.1s ease;
+      white-space: nowrap;
     }
 
-    .btn:hover { background: #262b35; }
+    .btn:hover { background: var(--bg-surface); }
+    .btn:active { transform: translateY(1px); }
+
     .btn-primary {
       background: var(--accent);
       border-color: rgba(255, 255, 255, 0.14);
       color: #fff;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 4px 14px rgba(255, 77, 26, 0.24);
     }
     .btn-primary:hover { background: var(--accent-hover); }
 
     /* Docs Shell */
     .docs-layout {
-      max-width: 1240px;
+      max-width: 1260px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 240px minmax(0, 1fr);
-      gap: 40px;
-      padding: 32px 24px 96px;
+      grid-template-columns: 232px minmax(0, 1fr);
+      gap: 44px;
+      padding: 36px 24px 96px;
     }
 
     .toc {
       position: sticky;
-      top: 84px;
+      top: 86px;
       align-self: start;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
       padding-right: 12px;
+      border-right: 1px solid var(--border);
     }
 
     .toc-heading {
       font-family: var(--font-display);
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--text-muted);
-      margin: 12px 0 6px;
+      margin: 14px 0 5px 10px;
     }
+
+    .toc-heading:first-child { margin-top: 0; }
 
     .toc a {
       text-decoration: none;
       color: var(--text-sec);
       font-size: 13px;
+      font-weight: 500;
       padding: 5px 10px;
       border-radius: 6px;
-      transition: background 0.15s ease, color 0.15s ease;
+      border-left: 2px solid transparent;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
 
     .toc a:hover {
@@ -173,61 +194,196 @@
       color: var(--text);
     }
 
+    .toc a.active {
+      background: var(--bg-elevated);
+      color: var(--text);
+      border-left-color: var(--accent);
+    }
+
     .docs-content {
       min-width: 0;
-      max-width: 860px;
+      max-width: 880px;
+    }
+
+    /* Hero Split */
+    .docs-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 232px;
+      gap: 28px;
+      align-items: center;
+      padding-bottom: 30px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
     }
 
     h1 {
       margin: 0 0 12px;
       font-family: var(--font-display);
-      font-size: 38px;
+      font-size: 44px;
       font-weight: 700;
-      letter-spacing: -0.035em;
-      line-height: 1.12;
+      letter-spacing: -0.04em;
+      line-height: 1.06;
     }
 
     .lead {
-      font-size: 16px;
+      font-size: 15.5px;
       color: var(--text-sec);
-      margin: 0 0 24px;
-      max-width: 680px;
+      margin: 0 0 20px;
+      max-width: 580px;
+      line-height: 1.6;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
     }
 
     .author-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 34px;
-      padding-bottom: 24px;
-      border-bottom: 1px solid var(--border);
-      font-size: 12.5px;
-      color: var(--text-sec);
+      gap: 8px;
     }
 
     .spec-chip {
       font-family: var(--font-mono);
-      font-size: 11.5px;
+      font-size: 11px;
       padding: 4px 9px;
       border-radius: 6px;
       background: var(--bg-panel);
       border: 1px solid var(--border);
+      color: var(--text-sec);
+    }
+
+    /* Logo Showcase Card */
+    .logo-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--edge-hi), 0 16px 40px rgba(0, 0, 0, 0.42);
+    }
+
+    .logo-tile {
+      width: 156px;
+      height: 156px;
+      border-radius: 28px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32);
+      padding: 12px;
+      transition: transform 0.22s ease;
+    }
+
+    .logo-tile:hover {
+      transform: translateY(-3px) scale(1.02);
+    }
+
+    .logo-tile svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .logo-card-meta {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+
+    .logo-card-actions {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .mini-action {
+      appearance: none;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
       color: var(--text);
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .mini-action:hover { background: var(--bg-surface); }
+
+    /* Spec Strip */
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 42px;
+    }
+
+    .spec-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: var(--edge-hi);
+    }
+
+    .spec-metric {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+      letter-spacing: -0.02em;
+    }
+
+    .spec-desc {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--text-sec);
+      line-height: 1.5;
     }
 
     section {
       margin-bottom: 48px;
-      scroll-margin-top: 78px;
+      scroll-margin-top: 82px;
     }
 
     h2 {
-      margin: 0 0 12px;
+      margin: 0 0 14px;
       font-family: var(--font-display);
       font-size: 22px;
       font-weight: 700;
       letter-spacing: -0.025em;
-      padding-bottom: 8px;
+      padding-bottom: 9px;
       border-bottom: 1px solid var(--border);
     }
 
@@ -251,6 +407,17 @@
       color: #f2f4f8;
     }
 
+    .callout {
+      padding: 13px 15px;
+      border-radius: 10px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--accent);
+      margin: 14px 0 18px;
+      font-size: 13px;
+      color: var(--text-sec);
+    }
+
     .code-block {
       position: relative;
       margin: 14px 0 18px;
@@ -258,13 +425,14 @@
       background: var(--bg-code);
       border: 1px solid var(--border);
       overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
     }
 
     .code-block-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 7px 12px;
+      padding: 8px 13px;
       background: var(--bg-panel);
       border-bottom: 1px solid var(--border);
       font-family: var(--font-mono);
@@ -280,20 +448,21 @@
       font-family: var(--font-ui);
       font-size: 11px;
       font-weight: 600;
-      padding: 3px 9px;
+      padding: 3px 10px;
       border-radius: 5px;
       cursor: pointer;
+      transition: background 0.15s ease;
     }
 
-    .copy-btn:hover { background: #292f3b; }
+    .copy-btn:hover { background: var(--bg-surface); }
 
     pre {
       margin: 0;
-      padding: 14px 16px;
+      padding: 15px 17px;
       overflow-x: auto;
       font-family: var(--font-mono);
       font-size: 12.5px;
-      line-height: 1.6;
+      line-height: 1.62;
       color: #d8dee9;
     }
 
@@ -312,15 +481,34 @@
       padding: 18px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 13px;
       margin: 18px 0 24px;
+      box-shadow: var(--edge-hi);
+    }
+
+    .playground-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .playground-title {
       font-family: var(--font-display);
-      font-size: 14px;
+      font-size: 14.5px;
       font-weight: 700;
       color: var(--text);
+    }
+
+    .playground-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--mint);
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      padding: 2px 8px;
+      border-radius: 5px;
     }
 
     .playground-controls {
@@ -335,9 +523,9 @@
       background: var(--bg-code);
       border: 1px solid var(--border);
       border-radius: 7px;
-      padding: 10px 12px;
+      padding: 10px 13px;
       color: #86efac;
-      min-height: 40px;
+      min-height: 42px;
     }
 
     /* Tables */
@@ -346,6 +534,7 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       margin: 14px 0 20px;
+      background: var(--bg-panel);
     }
 
     table {
@@ -356,21 +545,22 @@
 
     th, td {
       text-align: left;
-      padding: 10px 12px;
+      padding: 10px 13px;
       border-bottom: 1px solid var(--border);
       vertical-align: top;
     }
 
     th {
-      background: var(--bg-panel);
+      background: var(--bg-elevated);
       font-family: var(--font-display);
-      font-size: 11.5px;
+      font-size: 11px;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--text-sec);
     }
 
     tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255, 255, 255, 0.015); }
     td { color: var(--text-sec); }
     td:first-child code { color: #ff7b54; }
 
@@ -394,13 +584,22 @@
 
     .docs-footer a:hover { text-decoration: underline; }
 
-    @media (max-width: 860px) {
+    @media (max-width: 960px) {
       .docs-layout {
         grid-template-columns: 1fr;
-        padding: 20px 16px 72px;
+        padding: 24px 16px 72px;
       }
       .toc { display: none; }
-      h1 { font-size: 30px; }
+      .docs-hero {
+        grid-template-columns: 1fr;
+      }
+      .logo-card {
+        max-width: 240px;
+      }
+      .spec-grid {
+        grid-template-columns: 1fr;
+      }
+      h1 { font-size: 34px; }
     }
   </style>
 </head>
@@ -408,18 +607,17 @@
   <header class="docs-header">
     <a href="/" class="brand-link">
       <span class="brand-mark" aria-hidden="true">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-          <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.8" opacity="0.45"/>
-          <circle cx="15.5" cy="15.5" r="4.5" fill="currentColor"/>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="26" height="26" role="img" aria-label="Floater.JS by JesseRoper">
+          <path fill="#371a94" d="M55.3 53.2c-13.1 13-15.7 16.8-13.4 19.1.9.9 10.4 1.3 32.4 1.7l31.2.5.3 16.4c.3 19.4-.9 24.9-6.5 31.2-3.4 3.7-8 6.9-10.1 6.9-1.8 0-10.2-7.3-12.1-10.6-1.1-1.9-2.6-6.3-3.2-9.9-.9-5.3-1.5-6.6-3.3-7-1.1-.3-8.6-.4-16.6-.3l-14.5.3v6c0 11.1 9.5 25.5 20.1 30.4 5.8 2.8 15 2.8 23.3.1l6.2-2.1 8.5 2.1c9.4 2.4 14.8 1.9 22.4-2 5.4-2.7 14.6-12.2 17.8-18.4l2.7-5.1.3-34.2c.2-23.2-.1-34.9-.8-36.3-1-1.9-1.9-2-36.2-2H68.7L55.3 53.2zm80.5 22.2c.2 24.6 0 30.9-1.3 35.3-1.9 6.6-9.7 16.2-16.3 20-4.1 2.4-5.7 2.8-12.4 2.8-4.2 0-8-.3-8.3-.7-.3-.3 1.6-2.8 4.3-5.5 8.1-8.1 9.2-12.5 9.2-35.8 0-15.5-.3-19.6-1.4-20.8-2-2-11.4-2.6-36.1-2.3-11.5.1-21.8 0-22.8-.2-1.5-.4.5-2.9 9.5-11.9l11.3-11.3 32 .2 32 .3.3 29.9zM68.2 109c.4 1.4 1.3 4.5 1.9 7 .8 3.4 2.6 6 7 10.4 3.3 3.3 5.8 6 5.7 6.1-1 .7-10.3 2.5-13 2.5-4.8 0-13.2-4.5-16.7-8.8-5.8-7.4-10.2-18.5-7.7-19.6.6-.3 5.8-.4 11.6-.3 10.2.2 10.5.3 11.2 2.7z" />
         </svg>
       </span>
       <span class="brand-title">floater.js</span>
-      <span class="version-tag">by JesseRoper · v3.0.0</span>
+      <span class="version-tag">by JesseRoper · v3.1.0</span>
     </a>
 
     <div class="header-actions">
       <a href="/floater.js" class="btn" download="floater.js">Download floater.js</a>
-      <a href="https://www.npmjs.com/package/floater-xyz" target="_blank" rel="noopener" class="btn">npm: floater-xyz ↗</a>
+      <a href="https://github.com/lightfighter719/floater-studio" target="_blank" rel="noopener" class="btn">GitHub ↗</a>
       <a href="/" class="btn btn-primary">Open Visual Studio →</a>
     </div>
   </header>
@@ -427,8 +625,8 @@
   <div class="docs-layout">
     <nav class="toc" aria-label="Documentation sections">
       <span class="toc-heading">Getting Started</span>
-      <a href="#install">Installation &amp; CDN</a>
-      <a href="#declarative">Zero-Code Auto-Init</a>
+      <a href="#install" class="active">Installation &amp; CDN</a>
+      <a href="#declarative">Zero-Code Attributes</a>
       <a href="#programmatic">Programmatic API</a>
       <a href="#playground">Live Playground</a>
       <span class="toc-heading">Reference</span>
@@ -437,74 +635,119 @@
       <a href="#events">Lifecycle Events</a>
       <span class="toc-heading">Ecosystem</span>
       <a href="#frameworks">React, Vue &amp; Astro</a>
-      <a href="#kv-api">Permanent Embed API</a>
+      <a href="#kv-api">Permanent Embeds</a>
       <a href="#cli">floater-xyz CLI</a>
     </nav>
 
     <main class="docs-content">
-      <h1>floater.js</h1>
-      <p class="lead">The zero-dependency JavaScript library by <strong>JesseRoper</strong> for embedding draggable, touch-ready floating widgets, interactive modals, tooltips, long-press rumble, and haptic actions on any website worldwide.</p>
+      <!-- Split Hero with Official Floater.JS SVG Emblem -->
+      <div class="docs-hero">
+        <div>
+          <div class="hero-eyebrow">Official Library Documentation · v3.1.0</div>
+          <h1>floater.js</h1>
+          <p class="lead">The zero-dependency JavaScript library by <strong>JesseRoper</strong> for embedding draggable, touch-ready floating widgets, interactive modals, tooltips, long-press rumble, and haptic actions on any website worldwide.</p>
 
-      <div class="author-bar">
-        <span class="spec-chip">by JesseRoper</span>
-        <span class="spec-chip">Zero Dependencies</span>
-        <span class="spec-chip">Global Edge CDN</span>
-        <span class="spec-chip">UMD + Browser Global</span>
-        <span class="spec-chip">MIT License</span>
+          <div class="hero-actions">
+            <a href="#playground" class="btn btn-primary">Try Live Playground</a>
+            <a href="#install" class="btn">Copy CDN Tag</a>
+            <a href="/" class="btn">Visual Studio →</a>
+          </div>
+
+          <div class="author-bar">
+            <span class="spec-chip">by JesseRoper</span>
+            <span class="spec-chip">Zero Dependencies</span>
+            <span class="spec-chip">Global Multi-CDN</span>
+            <span class="spec-chip">MIT License</span>
+          </div>
+        </div>
+
+        <aside class="logo-card" aria-label="Official Floater.JS SVG Emblem">
+          <div class="logo-tile">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180" role="img" aria-label="Floater.JS by JesseRoper">
+              <title>Floater.JS by JesseRoper</title>
+              <path fill="#371a94" d="M55.3 53.2c-13.1 13-15.7 16.8-13.4 19.1.9.9 10.4 1.3 32.4 1.7l31.2.5.3 16.4c.3 19.4-.9 24.9-6.5 31.2-3.4 3.7-8 6.9-10.1 6.9-1.8 0-10.2-7.3-12.1-10.6-1.1-1.9-2.6-6.3-3.2-9.9-.9-5.3-1.5-6.6-3.3-7-1.1-.3-8.6-.4-16.6-.3l-14.5.3v6c0 11.1 9.5 25.5 20.1 30.4 5.8 2.8 15 2.8 23.3.1l6.2-2.1 8.5 2.1c9.4 2.4 14.8 1.9 22.4-2 5.4-2.7 14.6-12.2 17.8-18.4l2.7-5.1.3-34.2c.2-23.2-.1-34.9-.8-36.3-1-1.9-1.9-2-36.2-2H68.7L55.3 53.2zm80.5 22.2c.2 24.6 0 30.9-1.3 35.3-1.9 6.6-9.7 16.2-16.3 20-4.1 2.4-5.7 2.8-12.4 2.8-4.2 0-8-.3-8.3-.7-.3-.3 1.6-2.8 4.3-5.5 8.1-8.1 9.2-12.5 9.2-35.8 0-15.5-.3-19.6-1.4-20.8-2-2-11.4-2.6-36.1-2.3-11.5.1-21.8 0-22.8-.2-1.5-.4.5-2.9 9.5-11.9l11.3-11.3 32 .2 32 .3.3 29.9zM68.2 109c.4 1.4 1.3 4.5 1.9 7 .8 3.4 2.6 6 7 10.4 3.3 3.3 5.8 6 5.7 6.1-1 .7-10.3 2.5-13 2.5-4.8 0-13.2-4.5-16.7-8.8-5.8-7.4-10.2-18.5-7.7-19.6.6-.3 5.8-.4 11.6-.3 10.2.2 10.5.3 11.2 2.7z" />
+            </svg>
+          </div>
+          <div class="logo-card-meta">
+            <span>OFFICIAL EMBLEM</span>
+            <span>SVG · 180×180</span>
+          </div>
+          <div class="logo-card-actions">
+            <button type="button" class="mini-action" id="btn-copy-logo-svg">Copy SVG</button>
+            <a href="/logo.svg" download="floater-logo.svg" class="mini-action">Download</a>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Engineering Highlights -->
+      <div class="spec-grid">
+        <div class="spec-card">
+          <div class="spec-metric">1-Line Drop-In</div>
+          <p class="spec-desc">Paste one <code>&lt;script&gt;</code> tag and <code>floater.js</code> auto-mounts immediately with the official vector emblem, tooltip, drag, and modal.</p>
+        </div>
+        <div class="spec-card">
+          <div class="spec-metric">Scoped CSS Isolation</div>
+          <p class="spec-desc">Every widget namespaces its styles under <code>.btn-&lt;id&gt;-*</code> so unlimited instances run safely on any host webpage.</p>
+        </div>
+        <div class="spec-card">
+          <div class="spec-metric">Full JS Controller</div>
+          <p class="spec-desc">Mount, hot-update, rumble, reposition, listen to lifecycle events, or tear down instances cleanly via <code>Floater.create()</code>.</p>
+        </div>
       </div>
 
       <!-- 1. Installation -->
       <section id="install">
-        <h2>1. Installation &amp; CDN</h2>
-        <p>Load <code>floater.js</code> directly from the global edge CDN on any webpage — no bundler or external stylesheet required:</p>
+        <h2>1. Installation &amp; Global CDN</h2>
+        <p>Drop a single script tag onto any webpage — <strong>v3.1.0 auto-mounts immediately</strong> with the built-in Floater.JS emblem, drag-and-drop, tooltip, and modal:</p>
 
         <div class="code-block">
           <div class="code-block-bar">
-            <span>HTML — Global CDN Script</span>
+            <span>HTML — jsDelivr Global Multi-CDN (Auto-Mounts Out of the Box)</span>
+            <button type="button" class="copy-btn" data-copy='<script src="https://cdn.jsdelivr.net/gh/lightfighter719/floater-studio@v3.1.0/packages/floater-js/floater.js" defer></script>'>Copy</button>
+          </div>
+          <pre><code>&lt;script src="https://cdn.jsdelivr.net/gh/lightfighter719/floater-studio@v3.1.0/packages/floater-js/floater.js" defer&gt;&lt;/script&gt;</code></pre>
+        </div>
+
+        <div class="code-block">
+          <div class="code-block-bar">
+            <span>HTML — Official Edge CDN (fstudio.jessejesse.com)</span>
             <button type="button" class="copy-btn" data-copy='<script src="https://fstudio.jessejesse.com/floater.js" defer></script>'>Copy</button>
           </div>
           <pre><code>&lt;script src="https://fstudio.jessejesse.com/floater.js" defer&gt;&lt;/script&gt;</code></pre>
         </div>
 
-        <p>Or generate a standalone zero-code widget straight from your terminal with JesseRoper's official npm CLI:</p>
-
-        <div class="code-block">
-          <div class="code-block-bar">
-            <span>Terminal — floater-xyz CLI</span>
-            <button type="button" class="copy-btn" data-copy="npm i floater-xyz && npx floater-xyz">Copy</button>
-          </div>
-          <pre><code>npm i floater-xyz
-npx floater-xyz</code></pre>
+        <div class="callout">
+          <strong>Programmatic mode tip:</strong> If you want to load the library without auto-mounting a default widget (so you can call <code>Floater.create({...})</code> manually later), add the <code>data-manual</code> attribute: <code>&lt;script src="...floater.js" data-manual defer&gt;&lt;/script&gt;</code>.
         </div>
       </section>
 
       <!-- 2. Zero-Code Declarative -->
       <section id="declarative">
-        <h2>2. Zero-Code Declarative Auto-Init</h2>
-        <p>Add <code>data-floater</code> and <code>data-*</code> attributes directly to your <code>&lt;script&gt;</code> tag and <strong>Floater.js</strong> mounts automatically on page load with zero JavaScript:</p>
+        <h2>2. Zero-Code Declarative Attributes</h2>
+        <p>Customize the destination URL, tooltip, artwork, corner, and size right inside HTML <code>data-*</code> attributes with zero JavaScript:</p>
 
         <div class="code-block">
           <div class="code-block-bar">
-            <span>HTML — Declarative Auto-Mount</span>
+            <span>HTML — Custom Attributes Auto-Mount</span>
             <button type="button" class="copy-btn" data-copy='<script
-  src="https://fstudio.jessejesse.com/floater.js"
-  data-floater
-  data-id="1798781028"
+  src="https://cdn.jsdelivr.net/gh/lightfighter719/floater-studio@v3.1.0/packages/floater-js/floater.js"
   data-url="https://jessejesse.com"
-  data-image="https://bimi-svg.netlify.app/apple-touch-icon.png"
   data-tooltip="JesseJesse.com"
+  data-tooltip-bg="#000000"
+  data-tooltip-color="#f8f8f2"
   data-corner="bottom-right"
+  data-size="60"
   defer
 ></script>'>Copy</button>
           </div>
           <pre><code>&lt;script
-  src="https://fstudio.jessejesse.com/floater.js"
-  data-floater
-  data-id="1798781028"
+  src="https://cdn.jsdelivr.net/gh/lightfighter719/floater-studio@v3.1.0/packages/floater-js/floater.js"
   data-url="https://jessejesse.com"
-  data-image="https://bimi-svg.netlify.app/apple-touch-icon.png"
   data-tooltip="JesseJesse.com"
+  data-tooltip-bg="#000000"
+  data-tooltip-color="#f8f8f2"
   data-corner="bottom-right"
+  data-size="60"
   defer
 &gt;&lt;/script&gt;</code></pre>
         </div>
@@ -513,15 +756,14 @@ npx floater-xyz</code></pre>
       <!-- 3. Programmatic API -->
       <section id="programmatic">
         <h2>3. Programmatic JavaScript API</h2>
-        <p>Call <code>Floater.create(options)</code> to create as many independent, CSS-scoped floating buttons as you need — each returns a full controller instance with methods and event listeners:</p>
+        <p>Call <code>Floater.create(options)</code> to create as many independent, CSS-scoped floating widgets as you need — each returns a full controller instance with methods and event listeners:</p>
 
         <div class="code-block">
           <div class="code-block-bar">
             <span>JavaScript — Full Controller Example</span>
-            <button type="button" class="copy-btn" data-copy="const btn = Floater.create({
+            <button type="button" class="copy-btn" data-copy="const widget = Floater.create({
   id: 'jesse-portal',
   url: 'https://jessejesse.com',
-  image: 'https://bimi-svg.netlify.app/apple-touch-icon.png',
   tooltip: 'JesseJesse.com',
   tooltipBg: '#000000',
   tooltipColor: '#f8f8f2',
@@ -532,13 +774,12 @@ npx floater-xyz</code></pre>
   vibrate: true,
 });
 
-btn.on('open', (e) => console.log('Popup opened:', e.url));
-btn.on('dragend', (e) => console.log('Button moved:', e.id));">Copy</button>
+widget.on('open', (e) => console.log('Popup opened:', e.url));
+widget.on('dragend', (e) => console.log('Widget moved:', e.id));">Copy</button>
           </div>
-          <pre><code>const btn = Floater.create({
+          <pre><code>const widget = Floater.create({
   id: 'jesse-portal',
   url: 'https://jessejesse.com',
-  image: 'https://bimi-svg.netlify.app/apple-touch-icon.png',
   tooltip: 'JesseJesse.com',
   tooltipBg: '#000000',
   tooltipColor: '#f8f8f2',
@@ -549,18 +790,21 @@ btn.on('dragend', (e) => console.log('Button moved:', e.id));">Copy</button>
   vibrate: true,
 });
 
-btn.on('open', (e) =&gt; console.log('Popup opened:', e.url));
-btn.on('dragend', (e) =&gt; console.log('Button moved:', e.id));</code></pre>
+widget.on('open', (e) =&gt; console.log('Popup opened:', e.url));
+widget.on('dragend', (e) =&gt; console.log('Widget moved:', e.id));</code></pre>
         </div>
       </section>
 
       <!-- 4. Live Interactive Playground -->
       <section id="playground">
         <h2>4. Live Interactive Library Playground</h2>
-        <p>This page loads <code>/floater.js</code> live. Click the controls below to spawn, rumble, update, or tear down real <strong>Floater.js</strong> instances right here on this page:</p>
+        <p>This page loads <code>/floater.js</code> live. Click the controls below to spawn, rumble, toggle modals, or tear down real <strong>floater.js</strong> instances right here on this page:</p>
 
         <div class="playground-box">
-          <div class="playground-title">Test floater.js v3.0.0 Live</div>
+          <div class="playground-head">
+            <span class="playground-title">Test floater.js v3.1.0 Live</span>
+            <span class="playground-badge">LIVE RUNTIME</span>
+          </div>
           <div class="playground-controls">
             <button type="button" class="btn btn-primary" id="demo-spawn">Spawn floater.js Widget</button>
             <button type="button" class="btn" id="demo-spawn-second">Spawn 2nd Widget (Bottom-Left)</button>
@@ -568,7 +812,7 @@ btn.on('dragend', (e) =&gt; console.log('Button moved:', e.id));</code></pre>
             <button type="button" class="btn" id="demo-toggle">Toggle Popup</button>
             <button type="button" class="btn" id="demo-destroy">Destroy All</button>
           </div>
-          <div class="event-log" id="demo-log">Ready — click "Spawn floater.js Widget" to mount a live instance.</div>
+          <div class="event-log" id="demo-log">Ready — click "Spawn floater.js Widget" to mount a live instance with the official SVG emblem.</div>
         </div>
       </section>
 
@@ -590,8 +834,8 @@ btn.on('dragend', (e) =&gt; console.log('Button moved:', e.id));</code></pre>
               <tr><td><code>url</code></td><td><code>string</code></td><td><code>"https://jessejesse.com"</code></td><td>Target URL for iframe modal or direct link navigation.</td></tr>
               <tr><td><code>action</code></td><td><code>"popup" | "link" | "callback"</code></td><td><code>"popup"</code></td><td>Click behavior: open centered iframe modal, navigate to URL, or invoke custom <code>onClick</code> callback.</td></tr>
               <tr><td><code>onClick</code></td><td><code>(instance) =&gt; void</code></td><td><code>null</code></td><td>Custom JavaScript callback invoked when clicked.</td></tr>
-              <tr><td><code>image</code></td><td><code>string</code></td><td><code>""</code></td><td>Image URL or Base64 Data URI rendered on the widget face (untinted on hover).</td></tr>
-              <tr><td><code>icon</code></td><td><code>string</code></td><td><code>""</code></td><td>Raw SVG markup rendered inside the widget when no image is set.</td></tr>
+              <tr><td><code>image</code></td><td><code>string</code></td><td><code>""</code></td><td>Custom image URL or Base64 Data URI (defaults to official Floater.JS SVG emblem when omitted).</td></tr>
+              <tr><td><code>icon</code></td><td><code>string</code></td><td><code>""</code></td><td>Custom raw SVG markup rendered inside the widget.</td></tr>
               <tr><td><code>text</code></td><td><code>string</code></td><td><code>""</code></td><td>Short label or emoji rendered on the widget face.</td></tr>
               <tr><td><code>size</code></td><td><code>number</code></td><td><code>60</code></td><td>Width and height of the widget in pixels.</td></tr>
               <tr><td><code>radius</code></td><td><code>number | string</code></td><td><code>"50%"</code></td><td>Border radius (<code>50%</code> circle, <code>16px</code> squircle, etc.).</td></tr>
@@ -689,12 +933,34 @@ export function FloaterWidget({ id = '1798781028' }: { id?: string }) {
   return null;
 }</code></pre>
         </div>
+        <h3>React <code>FloaterLogo</code> Brand Component</h3>
+        <div class="code-block">
+          <div class="code-block-bar">
+            <span>FloaterLogo.jsx</span>
+            <button type="button" class="copy-btn" data-copy='export function FloaterLogo({ size = 180, color = "#371a94", title = "Floater.JS by JesseRoper", ...props }) {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width={size} height={size} role="img" aria-label={title} {...props}>
+      <title>{title}</title>
+      <path fill={color} d="M55.3 53.2c-13.1 13-15.7 16.8-13.4 19.1.9.9 10.4 1.3 32.4 1.7l31.2.5.3 16.4c.3 19.4-.9 24.9-6.5 31.2-3.4 3.7-8 6.9-10.1 6.9-1.8 0-10.2-7.3-12.1-10.6-1.1-1.9-2.6-6.3-3.2-9.9-.9-5.3-1.5-6.6-3.3-7-1.1-.3-8.6-.4-16.6-.3l-14.5.3v6c0 11.1 9.5 25.5 20.1 30.4 5.8 2.8 15 2.8 23.3.1l6.2-2.1 8.5 2.1c9.4 2.4 14.8 1.9 22.4-2 5.4-2.7 14.6-12.2 17.8-18.4l2.7-5.1.3-34.2c.2-23.2-.1-34.9-.8-36.3-1-1.9-1.9-2-36.2-2H68.7L55.3 53.2zm80.5 22.2c.2 24.6 0 30.9-1.3 35.3-1.9 6.6-9.7 16.2-16.3 20-4.1 2.4-5.7 2.8-12.4 2.8-4.2 0-8-.3-8.3-.7-.3-.3 1.6-2.8 4.3-5.5 8.1-8.1 9.2-12.5 9.2-35.8 0-15.5-.3-19.6-1.4-20.8-2-2-11.4-2.6-36.1-2.3-11.5.1-21.8 0-22.8-.2-1.5-.4.5-2.9 9.5-11.9l11.3-11.3 32 .2 32 .3.3 29.9zM68.2 109c.4 1.4 1.3 4.5 1.9 7 .8 3.4 2.6 6 7 10.4 3.3 3.3 5.8 6 5.7 6.1-1 .7-10.3 2.5-13 2.5-4.8 0-13.2-4.5-16.7-8.8-5.8-7.4-10.2-18.5-7.7-19.6.6-.3 5.8-.4 11.6-.3 10.2.2 10.5.3 11.2 2.7z" />
+    </svg>
+  );
+}'>Copy</button>
+          </div>
+          <pre><code>export function FloaterLogo({ size = 180, color = "#371a94", title = "Floater.JS by JesseRoper", ...props }) {
+  return (
+    &lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width={size} height={size} role="img" aria-label={title} {...props}&gt;
+      &lt;title&gt;{title}&lt;/title&gt;
+      &lt;path fill={color} d="M55.3 53.2c-13.1 13-15.7 16.8-13.4 19.1..." /&gt;
+    &lt;/svg&gt;
+  );
+}</code></pre>
+        </div>
       </section>
 
       <!-- 9. Permanent Embed API -->
       <section id="kv-api">
         <h2>9. Permanent Global Edge Hosting</h2>
-        <p>Every widget published in the <a href="/" style="color: var(--accent);">floater.js Studio</a> is stored permanently in Cloudflare Workers KV and served globally with CORS enabled:</p>
+        <p>Every widget published in the <a href="/" style="color: var(--accent);">floater.js Studio</a> is stored permanently in Cloudflare Workers KV and served globally with edge caching and CORS enabled:</p>
 
         <div class="code-block">
           <div class="code-block-bar">
@@ -714,7 +980,7 @@ export function FloaterWidget({ id = '1798781028' }: { id?: string }) {
         <div class="code-block">
           <div class="code-block-bar">
             <span>Shell</span>
-            <button type="button" class="copy-btn" data-copy="npx floater-xyz">Copy</button>
+            <button type="button" class="copy-btn" data-copy="npm i floater-xyz && npx floater-xyz">Copy</button>
           </div>
           <pre><code>npm i floater-xyz
 npx floater-xyz</code></pre>
@@ -722,10 +988,11 @@ npx floater-xyz</code></pre>
       </section>
 
       <footer class="docs-footer">
-        <span><strong>floater.js</strong> v3.0.0 — by <strong>JesseRoper</strong> (MIT License)</span>
+        <span><strong>floater.js</strong> v3.1.0 — by <strong>JesseRoper</strong> (MIT License)</span>
         <span>
           <a href="/">Visual Studio</a> ·
           <a href="/floater.js" download="floater.js">Download Library</a> ·
+          <a href="/logo.svg" download="floater-logo.svg">SVG Logo</a> ·
           <a href="https://www.npmjs.com/package/floater-xyz" target="_blank" rel="noopener">npm: floater-xyz</a> ·
           <a href="https://github.com/lightfighter719/floater-studio" target="_blank" rel="noopener">GitHub</a>
         </span>
@@ -733,7 +1000,7 @@ npx floater-xyz</code></pre>
     </main>
   </div>
 
-  <script src="/floater.js"></script>
+  <script src="/floater.js" data-manual></script>
   <script>
     (function () {
       var logEl = document.getElementById('demo-log');
@@ -741,25 +1008,51 @@ npx floater-xyz</code></pre>
         logEl.textContent = '[' + new Date().toLocaleTimeString() + '] ' + msg;
       }
 
+      var OFFICIAL_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180" role="img" aria-label="Floater.JS by JesseRoper">\n  <title>Floater.JS by JesseRoper</title>\n  <path fill="#371a94" d="M55.3 53.2c-13.1 13-15.7 16.8-13.4 19.1.9.9 10.4 1.3 32.4 1.7l31.2.5.3 16.4c.3 19.4-.9 24.9-6.5 31.2-3.4 3.7-8 6.9-10.1 6.9-1.8 0-10.2-7.3-12.1-10.6-1.1-1.9-2.6-6.3-3.2-9.9-.9-5.3-1.5-6.6-3.3-7-1.1-.3-8.6-.4-16.6-.3l-14.5.3v6c0 11.1 9.5 25.5 20.1 30.4 5.8 2.8 15 2.8 23.3.1l6.2-2.1 8.5 2.1c9.4 2.4 14.8 1.9 22.4-2 5.4-2.7 14.6-12.2 17.8-18.4l2.7-5.1.3-34.2c.2-23.2-.1-34.9-.8-36.3-1-1.9-1.9-2-36.2-2H68.7L55.3 53.2zm80.5 22.2c.2 24.6 0 30.9-1.3 35.3-1.9 6.6-9.7 16.2-16.3 20-4.1 2.4-5.7 2.8-12.4 2.8-4.2 0-8-.3-8.3-.7-.3-.3 1.6-2.8 4.3-5.5 8.1-8.1 9.2-12.5 9.2-35.8 0-15.5-.3-19.6-1.4-20.8-2-2-11.4-2.6-36.1-2.3-11.5.1-21.8 0-22.8-.2-1.5-.4.5-2.9 9.5-11.9l11.3-11.3 32 .2 32 .3.3 29.9zM68.2 109c.4 1.4 1.3 4.5 1.9 7 .8 3.4 2.6 6 7 10.4 3.3 3.3 5.8 6 5.7 6.1-1 .7-10.3 2.5-13 2.5-4.8 0-13.2-4.5-16.7-8.8-5.8-7.4-10.2-18.5-7.7-19.6.6-.3 5.8-.4 11.6-.3 10.2.2 10.5.3 11.2 2.7z" />\n</svg>';
+
+      function copyText(text, btn) {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(text).then(function () {
+            var old = btn.textContent;
+            btn.textContent = 'Copied!';
+            setTimeout(function () { btn.textContent = old; }, 1400);
+          });
+        }
+      }
+
+      document.getElementById('btn-copy-logo-svg').addEventListener('click', function () {
+        copyText(OFFICIAL_SVG, this);
+      });
+
       document.querySelectorAll('.copy-btn').forEach(function (btn) {
         btn.addEventListener('click', function () {
-          var text = btn.getAttribute('data-copy') || '';
-          if (navigator.clipboard) {
-            navigator.clipboard.writeText(text).then(function () {
-              var old = btn.textContent;
-              btn.textContent = 'Copied!';
-              setTimeout(function () { btn.textContent = old; }, 1400);
-            });
-          }
+          copyText(btn.getAttribute('data-copy') || '', btn);
         });
       });
 
+      // Active-section TOC scroll spy
+      var tocLinks = Array.from(document.querySelectorAll('.toc a[href^="#"]'));
+      var sections = tocLinks.map(function (a) { return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+      if ('IntersectionObserver' in window) {
+        var obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              var id = '#' + entry.target.id;
+              tocLinks.forEach(function (a) {
+                a.classList.toggle('active', a.getAttribute('href') === id);
+              });
+            }
+          });
+        }, { rootMargin: '-20% 0px -65% 0px' });
+        sections.forEach(function (s) { obs.observe(s); });
+      }
+
+      // Live Playground controls
       document.getElementById('demo-spawn').addEventListener('click', function () {
         var inst = window.Floater.create({
           id: 'docs-demo-1',
           url: 'https://jessejesse.com',
-          image: 'https://bimi-svg.netlify.app/apple-touch-icon.png',
-          tooltip: 'JesseJesse.com — Drag me!',
+          tooltip: 'floater.js by JesseRoper — Drag me!',
           corner: 'bottom-right',
           size: 60,
         });
@@ -767,7 +1060,7 @@ npx floater-xyz</code></pre>
         inst.on('close', function () { log('Event "close" fired on docs-demo-1'); });
         inst.on('dragend', function () { log('Event "dragend" fired on docs-demo-1'); });
         inst.on('longpress', function () { log('Event "longpress" (rumble + vibrate) fired!'); });
-        log('Mounted Floater.js instance "docs-demo-1" (bottom-right). Try hovering, dragging, or clicking it!');
+        log('Mounted floater.js v3.1.0 instance "docs-demo-1" with official vector emblem!');
       });
 
       document.getElementById('demo-spawn-second').addEventListener('click', function () {
@@ -777,7 +1070,7 @@ npx floater-xyz</code></pre>
           text: '⚡',
           backgroundColor: '#ff4d1a',
           hoverColor: '#1b1e25',
-          tooltip: 'Custom Callback Button',
+          tooltip: 'Custom Callback Widget',
           corner: 'bottom-left',
           idleAnimation: 'float',
           onClick: function (self) {
@@ -785,26 +1078,26 @@ npx floater-xyz</code></pre>
             log('Custom onClick callback ran on docs-demo-2!');
           },
         });
-        log('Mounted 2nd independent button "docs-demo-2" (bottom-left) — zero CSS collisions!');
+        log('Mounted 2nd independent widget "docs-demo-2" (bottom-left) — zero CSS collisions!');
       });
 
       document.getElementById('demo-rumble').addEventListener('click', function () {
         var list = window.Floater.list();
-        if (!list.length) { log('Spawn a button first!'); return; }
+        if (!list.length) { log('Spawn a widget first!'); return; }
         list.forEach(function (i) { i.rumble(); });
         log('Triggered rumble() on ' + list.length + ' active instance(s).');
       });
 
       document.getElementById('demo-toggle').addEventListener('click', function () {
         var first = window.Floater.get('docs-demo-1');
-        if (!first) { log('Click "Spawn J.R. Button" first!'); return; }
+        if (!first) { log('Click "Spawn floater.js Widget" first!'); return; }
         first.toggle();
       });
 
       document.getElementById('demo-destroy').addEventListener('click', function () {
         var count = window.Floater.list().length;
         window.Floater.destroyAll();
-        log('Destroyed ' + count + ' active Floater.js instance(s).');
+        log('Destroyed ' + count + ' active floater.js instance(s).');
       });
     })();
   </script>

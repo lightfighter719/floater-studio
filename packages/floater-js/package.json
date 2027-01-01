@@ -1,6 +1,6 @@
 {
   "name": "floater-js",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "description": "floater.js by JesseRoper — Zero-dependency interactive floating widget library with drag-and-drop, iframe modals, tooltips, long-press rumble, and haptics.",
   "author": "JesseRoper",
   "license": "MIT",
@@ -14,6 +14,7 @@
   "types": "./index.d.ts",
   "files": [
     "floater.js",
+    "FloaterLogo.jsx",
     "index.d.ts",
     "README.md"
   ],
