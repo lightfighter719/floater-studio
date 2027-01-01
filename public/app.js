@@ -1777,6 +1777,16 @@ npm Package:
     }
   }
 
+  function setMobilePane(pane) {
+    const shell = document.getElementById('studio-shell');
+    if (shell) shell.dataset.mobilePane = pane;
+    document.querySelectorAll('.mobile-dock-btn').forEach((btn) => {
+      const isAct = btn.dataset.mobilePane === pane;
+      btn.classList.toggle('active', isAct);
+      btn.setAttribute('aria-current', isAct ? 'page' : 'false');
+    });
+  }
+
   function activateCodeTab(tabName) {
     activeCodeTab = tabName;
     document.querySelectorAll('[data-code-tab]').forEach((b) => {
@@ -1828,6 +1838,7 @@ npm Package:
       }
 
       activateCodeTab('embed');
+      setMobilePane('code');
       showGlobalToast(data.updated ? `Updated live embed /b/${data.id}.js` : `Published permanent embed /b/${data.id}.js`);
     } catch {
       showGlobalToast('Network error while saving to KV');
@@ -2548,6 +2559,13 @@ npm Package:
       showGlobalToast('Reset to floater.js Classic defaults');
     });
   }
+
+  // Mobile bottom dock switcher
+  document.querySelectorAll('.mobile-dock-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (btn.dataset.mobilePane) setMobilePane(btn.dataset.mobilePane);
+    });
+  });
 
   // Boot
   bindEvents();

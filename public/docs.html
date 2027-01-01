@@ -891,23 +891,203 @@
       width: fit-content;
     }
 
+    /* Mobile Jump Nav (hidden on desktop) */
+    .mobile-toc {
+      display: none;
+    }
+
+    section[id] {
+      scroll-margin-top: 84px;
+    }
+
     @media (max-width: 960px) {
+      html, body {
+        overflow-x: clip;
+      }
+
+      section[id] {
+        scroll-margin-top: 116px;
+      }
+
+      .docs-header {
+        padding: 0 14px;
+        gap: 10px;
+      }
+
+      .version-tag {
+        display: none;
+      }
+
+      .header-actions a[href="#kv-api"],
+      .header-actions a[href="#contact"] {
+        display: none;
+      }
+
+      .mobile-toc {
+        position: sticky;
+        top: 60px;
+        z-index: 35;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 14px;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        background: rgba(11, 12, 16, 0.94);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .mobile-toc::-webkit-scrollbar {
+        display: none;
+      }
+
+      .mobile-toc a {
+        flex-shrink: 0;
+        text-decoration: none;
+        font-family: var(--font-ui);
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text-sec);
+        background: var(--bg-elevated);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 5px 11px;
+        white-space: nowrap;
+        transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      }
+
+      .mobile-toc a.active {
+        background: rgba(255, 77, 26, 0.16);
+        border-color: rgba(255, 77, 26, 0.45);
+        color: #ffffff;
+      }
+
       .docs-layout {
         grid-template-columns: 1fr;
-        padding: 24px 16px 72px;
+        padding: 20px 14px 72px;
+        gap: 0;
       }
+
       .toc { display: none; }
+
       .docs-hero {
         grid-template-columns: 1fr;
+        padding: 22px 18px;
+        gap: 20px;
+        border-radius: 18px;
       }
+
       .logo-card {
-        max-width: 240px;
+        max-width: 264px;
+        width: 100%;
+        margin: 0 auto;
       }
+
       .spec-grid,
       .contact-grid {
         grid-template-columns: 1fr;
       }
-      h1 { font-size: 34px; }
+
+      h1 { font-size: 40px; }
+    }
+
+    @media (max-width: 600px) {
+      .docs-header {
+        height: 54px;
+        padding: 0 12px;
+      }
+
+      .mobile-toc {
+        top: 54px;
+        padding: 7px 12px;
+      }
+
+      .header-actions a[href*="npmjs.com"],
+      .header-actions a[href*="github.com"] {
+        display: none;
+      }
+
+      .header-actions .btn-primary {
+        height: 32px;
+        padding: 0 11px;
+        font-size: 12px;
+      }
+
+      h1 { font-size: 36px; }
+      h2 { font-size: 20px; }
+
+      .hero-cmd-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .hero-install-bar {
+        justify-content: space-between;
+        width: 100%;
+      }
+
+      .hero-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+
+      .hero-actions a:first-child {
+        grid-column: 1 / -1;
+      }
+
+      .playground-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .playground-grid .pg-field:first-child {
+        grid-column: 1 / -1;
+      }
+
+      .pg-input,
+      .pg-select {
+        font-size: 16px;
+        min-height: 38px;
+      }
+
+      .playground-controls .btn {
+        flex: 1 1 calc(50% - 4px);
+      }
+
+      .code-block-bar {
+        padding: 8px 10px;
+        gap: 8px;
+      }
+
+      .code-block-bar span {
+        font-size: 10.5px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      pre {
+        padding: 12px;
+        font-size: 11.5px;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .table-wrap {
+        -webkit-overflow-scrolling: touch;
+      }
+
+      th, td {
+        padding: 8px 10px;
+        font-size: 12px;
+      }
+
+      .docs-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
     }
   </style>
 </head>
@@ -931,6 +1111,19 @@
       <a href="/" class="btn btn-primary">Open Visual Studio →</a>
     </div>
   </header>
+
+  <nav class="mobile-toc" aria-label="Quick section jump">
+    <a href="#install" class="active">Install</a>
+    <a href="#declarative">Attributes</a>
+    <a href="#programmatic">JS API</a>
+    <a href="#playground">Playground</a>
+    <a href="#options">Options</a>
+    <a href="#methods">Methods</a>
+    <a href="#frameworks">React</a>
+    <a href="#kv-api">REST API</a>
+    <a href="#npm-package">CLI &amp; npm</a>
+    <a href="#contact">Contact</a>
+  </nav>
 
   <div class="docs-layout">
     <nav class="toc" aria-label="Documentation sections">
@@ -1628,8 +1821,9 @@ import { FloaterLogo } from 'floater-js/logo';</code></pre>
         });
       });
 
-      // Active-section TOC scroll spy
+      // Active-section TOC & Mobile Jump Nav scroll spy
       var tocLinks = Array.from(document.querySelectorAll('.toc a[href^="#"]'));
+      var mobileTocLinks = Array.from(document.querySelectorAll('.mobile-toc a[href^="#"]'));
       var sections = tocLinks.map(function (a) { return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
       if ('IntersectionObserver' in window) {
         var obs = new IntersectionObserver(function (entries) {
@@ -1638,6 +1832,13 @@ import { FloaterLogo } from 'floater-js/logo';</code></pre>
               var id = '#' + entry.target.id;
               tocLinks.forEach(function (a) {
                 a.classList.toggle('active', a.getAttribute('href') === id);
+              });
+              mobileTocLinks.forEach(function (a) {
+                var isMatch = a.getAttribute('href') === id;
+                a.classList.toggle('active', isMatch);
+                if (isMatch && a.scrollIntoView) {
+                  a.scrollIntoView({ inline: 'nearest', block: 'nearest' });
+                }
               });
             }
           });

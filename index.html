@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>floater.js — by JesseRoper | Interactive Floating Widget Studio &amp; Edge CDN</title>
   <meta name="description" content="floater.js by JesseRoper — Zero-dependency draggable floating widget library (npm i floater-js / npx floater-js), live visual studio, and permanent global edge embeds.">
   <meta name="author" content="JesseRoper">
@@ -64,7 +64,7 @@
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <div class="studio-shell">
+  <div class="studio-shell" id="studio-shell" data-mobile-pane="preview">
     <!-- Top Studio Bar -->
     <header class="topbar">
       <div class="topbar-left">
@@ -774,6 +774,22 @@
       </section>
     </main>
   </div>
+
+  <!-- Mobile-Only Bottom Navigation Dock -->
+  <nav class="mobile-dock" aria-label="Mobile studio views">
+    <button type="button" class="mobile-dock-btn active" data-mobile-pane="preview" id="mob-tab-preview" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+      <span>Preview</span>
+    </button>
+    <button type="button" class="mobile-dock-btn" data-mobile-pane="customize" id="mob-tab-customize" aria-current="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+      <span>Customize</span>
+    </button>
+    <button type="button" class="mobile-dock-btn" data-mobile-pane="code" id="mob-tab-code" aria-current="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      <span>Export</span>
+    </button>
+  </nav>
 
   <!-- Global Notification Toast -->
   <div class="global-toast" id="global-toast" role="status" aria-live="polite"></div>

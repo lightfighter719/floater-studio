@@ -1779,51 +1779,423 @@ input[type="color"]::-webkit-color-swatch {
   flex-shrink: 0;
 }
 
+/* Mobile Bottom Dock (hidden on desktop) */
+.mobile-dock {
+  display: none;
+}
+
 /* Responsive Breakpoints */
-@media (max-width: 1024px) {
+@media (max-width: 1100px) {
+  .npm-copy-btn {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
   html, body {
-    overflow: auto;
+    overflow: hidden;
+    height: 100dvh;
+    width: 100%;
+    overflow-x: clip;
   }
 
   .studio-shell {
-    height: auto;
-    min-height: 100vh;
+    height: 100dvh;
+    min-height: 100dvh;
+    overflow: hidden;
+    padding-bottom: calc(60px + env(safe-area-inset-bottom, 0px));
   }
 
   .topbar {
-    flex-wrap: wrap;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
     height: auto;
-    padding: 10px 14px;
+    min-height: 0;
+    padding: 10px 12px 9px;
+  }
+
+  .topbar-left {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .topbar-left .brand {
+    justify-content: flex-start;
+  }
+
+  .brand-text h1 {
+    font-size: 14.5px;
+  }
+
+  .brand-meta {
+    font-size: 10.5px;
+  }
+
+  .topbar-right {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    gap: 6px;
+    z-index: 5;
+  }
+
+  .topbar-right .btn-secondary,
+  .topbar-right .btn-primary {
+    height: 32px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+
+  #btn-export-zip-top span {
+    display: none;
+  }
+
+  #btn-export-zip-top {
+    width: 32px;
+    padding: 0;
+    justify-content: center;
   }
 
   .preset-bar {
-    order: 3;
+    display: flex;
+    flex-wrap: nowrap;
     width: 100%;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 6px;
+    padding: 2px 0;
+    margin: 0;
   }
 
+  .preset-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .preset-chip {
+    flex-shrink: 0;
+    height: 28px;
+    padding: 0 11px;
+    font-size: 11.5px;
+  }
+
+  /* Single-Pane Native Mobile App Switching (no features removed!) */
   .workbench {
+    flex: 1;
+    min-height: 0;
     flex-direction: column;
-    overflow: visible;
+    overflow: hidden;
   }
 
-  .inspector {
+  .inspector,
+  .workspace {
+    display: none;
     width: 100%;
     max-width: none;
     min-width: 0;
+    height: 100%;
+    flex: 1;
+    min-height: 0;
     border-right: none;
-    border-bottom: 1px solid var(--border-subtle);
+    border-bottom: none;
+  }
+
+  .studio-shell[data-mobile-pane="customize"] .inspector {
+    display: flex;
+  }
+
+  .studio-shell[data-mobile-pane="preview"] .workspace,
+  .studio-shell[data-mobile-pane="code"] .workspace {
+    display: flex;
+  }
+
+  .studio-shell[data-mobile-pane="preview"] .code-deck {
+    display: none !important;
+  }
+
+  .studio-shell[data-mobile-pane="preview"] .stage-area {
+    display: flex !important;
+    flex: 1 !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    border-bottom: none !important;
+  }
+
+  .studio-shell[data-mobile-pane="code"] .stage-toolbar,
+  .studio-shell[data-mobile-pane="code"] .stage-area {
+    display: none !important;
+  }
+
+  .studio-shell[data-mobile-pane="code"] .code-deck {
+    display: flex !important;
+    flex: 1 !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    border-top: none !important;
+  }
+
+  .inspector-tabs {
+    padding: 0 8px;
+  }
+
+  .tab-btn {
+    padding: 12px 6px;
+    font-size: 12.5px;
   }
 
   .inspector-scroll {
-    max-height: 460px;
+    max-height: none;
+    flex: 1;
+    padding: 14px 14px 28px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Prevent iOS Safari zoom on input focus */
+  .text-input,
+  .select-input,
+  .hex-input {
+    font-size: 16px;
+    min-height: 38px;
+  }
+
+  .seg-btn,
+  .corner-btn {
+    min-height: 36px;
+    font-size: 12.5px;
+  }
+
+  /* Stage Toolbar: Swipeable Horizontal Rail */
+  .stage-toolbar {
+    padding: 8px 10px;
+    gap: 8px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .stage-toolbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .toolbar-group {
+    flex-shrink: 0;
+  }
+
+  /* Hide desktop-only split/stage/code layout switcher on phones (handled by bottom dock) */
+  .stage-toolbar [aria-label="Workspace layout"] {
+    display: none;
   }
 
   .stage-area {
-    min-height: 440px;
+    padding: 10px;
+    min-height: 0;
   }
 
-  .code-deck {
-    min-height: 360px;
+  .browser-frame {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 100%;
+    min-height: 0;
+    border-radius: 12px;
+  }
+
+  .browser-chrome {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+
+  .address-bar {
+    font-size: 11px;
+    padding: 4px 8px;
+  }
+
+  .telemetry-pill {
+    display: none;
+  }
+
+  .host-site-content {
+    padding: 16px 14px 96px;
+  }
+
+  .host-nav-links {
+    display: none;
+  }
+
+  .host-heading {
+    font-size: 20px;
+  }
+
+  .host-lead {
+    font-size: 12.5px;
+  }
+
+  .host-mock-cards {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .preview-popup {
+    width: 94% !important;
+    max-width: 94% !important;
+    padding: 12px !important;
+  }
+
+  .preview-iframe-wrap iframe {
+    max-height: 50dvh;
+  }
+
+  /* Code Deck Mobile Ergonomics */
+  .code-deck-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 8px 10px;
+    height: auto;
+  }
+
+  .code-tabs {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    flex-wrap: nowrap;
+  }
+
+  .code-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .code-tab {
+    flex-shrink: 0;
+    padding: 7px 11px;
+    font-size: 12px;
+  }
+
+  .code-actions {
+    width: 100%;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .code-btn {
+    min-height: 34px;
+    padding: 0 11px;
+    font-size: 12px;
+  }
+
+  .embed-panel {
+    padding: 12px;
+    overflow-y: auto;
+  }
+
+  .embed-status-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .embed-status-actions {
+    width: 100%;
+    display: flex;
+    gap: 8px;
+  }
+
+  .embed-status-actions .code-btn {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .embed-snippet-box {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .embed-snippet-box code {
+    word-break: break-all;
+    font-size: 11.5px;
+  }
+
+  .code-viewer-wrap {
+    padding: 12px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .code-pre {
+    font-size: 11.5px;
+  }
+
+  /* Toast positioned safely above the bottom dock */
+  .global-toast {
+    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+    max-width: calc(100vw - 24px);
+    text-align: center;
+  }
+
+  /* Native Mobile Bottom Dock */
+  .mobile-dock {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 90;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+    background: rgba(14, 16, 21, 0.96);
+    backdrop-filter: blur(16px);
+    border-top: 1px solid var(--border-strong);
+    box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.55);
+  }
+
+  .mobile-dock-btn {
+    appearance: none;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-sec);
+    border-radius: 10px;
+    height: 44px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    font-family: var(--font-ui);
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .mobile-dock-btn svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .mobile-dock-btn.active {
+    background: rgba(255, 77, 26, 0.14);
+    border-color: rgba(255, 77, 26, 0.42);
+    color: #ffffff;
+  }
+
+  .mobile-dock-btn.active svg {
+    color: var(--accent);
+  }
+}
+
+@media (max-width: 420px) {
+  .brand-meta {
+    display: none;
+  }
+
+  .topbar-right .btn-primary span {
+    font-size: 11.5px;
   }
 }
