@@ -48,7 +48,7 @@ Customize directly with HTML `data-*` attributes:
 ```html
 <script
   src="https://cdn.jsdelivr.net/npm/floater-js@3.2.0"
-  data-url="https://jessejesse.com"
+  data-url="https://fstudio.jessejesse.com/docs"
   data-tooltip="JesseJesse.com"
   data-tooltip-bg="#371a94"
   data-tooltip-color="#ffffff"
@@ -70,7 +70,7 @@ import Floater from 'floater-js';
 
 const widget = Floater.create({
   id: 'my-widget',
-  url: 'https://jessejesse.com',
+  url: 'https://fstudio.jessejesse.com/docs',
   tooltip: 'JesseJesse.com',
   tooltipBg: '#000000',
   tooltipColor: '#f8f8f2',

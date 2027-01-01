@@ -1267,7 +1267,7 @@
             <span>HTML — Custom Attributes Auto-Mount</span>
             <button type="button" class="copy-btn" data-copy='<script
   src="https://cdn.jsdelivr.net/npm/floater-js@3.2.0"
-  data-url="https://jessejesse.com"
+  data-url="https://fstudio.jessejesse.com/docs"
   data-tooltip="JesseJesse.com"
   data-tooltip-bg="#000000"
   data-tooltip-color="#f8f8f2"
@@ -1278,7 +1278,7 @@
           </div>
           <pre><code>&lt;script
   src="https://cdn.jsdelivr.net/npm/floater-js@3.2.0"
-  data-url="https://jessejesse.com"
+  data-url="https://fstudio.jessejesse.com/docs"
   data-tooltip="JesseJesse.com"
   data-tooltip-bg="#000000"
   data-tooltip-color="#f8f8f2"
@@ -1299,7 +1299,7 @@
             <span>JavaScript — Full Controller Example</span>
             <button type="button" class="copy-btn" data-copy="const widget = Floater.create({
   id: 'jesse-portal',
-  url: 'https://jessejesse.com',
+  url: 'https://fstudio.jessejesse.com/docs',
   tooltip: 'JesseJesse.com',
   tooltipBg: '#000000',
   tooltipColor: '#f8f8f2',
@@ -1315,7 +1315,7 @@ widget.on('dragend', (e) => console.log('Widget moved:', e.id));">Copy</button>
           </div>
           <pre><code>const widget = Floater.create({
   id: 'jesse-portal',
-  url: 'https://jessejesse.com',
+  url: 'https://fstudio.jessejesse.com/docs',
   tooltip: 'JesseJesse.com',
   tooltipBg: '#000000',
   tooltipColor: '#f8f8f2',
@@ -1416,7 +1416,7 @@ widget.on('dragend', (e) =&gt; console.log('Widget moved:', e.id));</code></pre>
             </thead>
             <tbody>
               <tr><td><code>id</code></td><td><code>string</code></td><td>auto CSPRNG</td><td>Unique instance ID used to scope <code>.btn-&lt;id&gt;-*</code> CSS and retrieve via <code>Floater.get(id)</code>.</td></tr>
-              <tr><td><code>url</code></td><td><code>string</code></td><td><code>"https://jessejesse.com"</code></td><td>Target URL for iframe modal or direct link navigation.</td></tr>
+              <tr><td><code>url</code></td><td><code>string</code></td><td><code>"https://fstudio.jessejesse.com/docs"</code></td><td>Target URL for iframe modal or direct link navigation.</td></tr>
               <tr><td><code>action</code></td><td><code>"popup" | "link" | "callback"</code></td><td><code>"popup"</code></td><td>Click behavior: open centered iframe modal, navigate to URL, or invoke custom <code>onClick</code> callback.</td></tr>
               <tr><td><code>onClick</code></td><td><code>(instance) =&gt; void</code></td><td><code>null</code></td><td>Custom JavaScript callback invoked when clicked.</td></tr>
               <tr><td><code>image</code></td><td><code>string</code></td><td><code>""</code></td><td>Custom image URL or Base64 Data URI (defaults to official Floater.JS SVG emblem when omitted).</td></tr>
@@ -1590,7 +1590,7 @@ export function FloaterWidget({ id = '1798781028' }: { id?: string }) {
   -d &apos;{
     "id": "my-brand-widget",
     "script": "/* your floater.js bundle */",
-    "config": { "targetUrl": "https://jessejesse.com", "tooltipText": "JesseJesse.com" }
+    "config": { "targetUrl": "https://fstudio.jessejesse.com/docs", "tooltipText": "JesseJesse.com" }
   }&apos;'>Copy</button>
           </div>
           <pre><code>curl -X POST https://fstudio.jessejesse.com/api/buttons \
@@ -1598,7 +1598,7 @@ export function FloaterWidget({ id = '1798781028' }: { id?: string }) {
   -d '{
     "id": "my-brand-widget",
     "script": "/* your floater.js bundle */",
-    "config": { "targetUrl": "https://jessejesse.com", "tooltipText": "JesseJesse.com" }
+    "config": { "targetUrl": "https://fstudio.jessejesse.com/docs", "tooltipText": "JesseJesse.com" }
   }'</code></pre>
         </div>
 
@@ -1650,7 +1650,7 @@ npx floater-js --yes
 npx floater-js --tag | pbcopy
 
 # Full custom one-liner
-npx floater-js --url https://jessejesse.com --tooltip "JesseJesse.com" --corner bottom-left --bg "#371a94" --idle float --out demo.html --yes
+npx floater-js --url https://fstudio.jessejesse.com/docs --tooltip "JesseJesse.com" --corner bottom-left --bg "#371a94" --idle float --out demo.html --yes
 
 # Install as a dependency
 npm i floater-js</code></pre>
@@ -1667,7 +1667,7 @@ npm i floater-js</code></pre>
               </tr>
             </thead>
             <tbody>
-              <tr><td><code>-u, --url &lt;url&gt;</code></td><td><code>https://jessejesse.com</code></td><td>Destination URL opened in the popup modal or direct link.</td></tr>
+              <tr><td><code>-u, --url &lt;url&gt;</code></td><td><code>https://fstudio.jessejesse.com/docs</code></td><td>Destination URL opened in the popup modal or direct link.</td></tr>
               <tr><td><code>-t, --tooltip &lt;text&gt;</code></td><td><code>JesseJesse.com</code></td><td>Hover / touch tooltip label.</td></tr>
               <tr><td><code>-c, --corner &lt;pos&gt;</code></td><td><code>bottom-right</code></td><td>Viewport corner: <code>bottom-right</code>, <code>bottom-left</code>, <code>top-right</code>, or <code>top-left</code>.</td></tr>
               <tr><td><code>-s, --size &lt;px&gt;</code></td><td><code>60</code></td><td>Button width and height in pixels.</td></tr>
@@ -1864,7 +1864,7 @@ import { FloaterLogo } from 'floater-js/logo';</code></pre>
       function getPgOptions() {
         return {
           id: 'docs-demo-1',
-          url: 'https://jessejesse.com',
+          url: 'https://fstudio.jessejesse.com/docs',
           tooltip: pgTooltip ? pgTooltip.value : 'floater.js by JesseRoper',
           tooltipBg: pgTipBg ? pgTipBg.value : '#371a94',
           tooltipColor: '#ffffff',
@@ -1881,7 +1881,7 @@ import { FloaterLogo } from 'floater-js/logo';</code></pre>
         var snippet =
           '<script\n' +
           '  src="https://cdn.jsdelivr.net/npm/floater-js@3.2.0"\n' +
-          '  data-url="https://jessejesse.com"\n' +
+          '  data-url="https://fstudio.jessejesse.com/docs"\n' +
           '  data-tooltip="' + safeTip + '"\n' +
           '  data-tooltip-bg="' + opts.tooltipBg + '"\n' +
           '  data-tooltip-color="#ffffff"\n' +

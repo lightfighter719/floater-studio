@@ -77,7 +77,7 @@
       offsetY: 20,
       zIndex: 1000,
       actionMode: 'popup',
-      targetUrl: 'https://jessejesse.com',
+      targetUrl: 'https://fstudio.jessejesse.com/docs',
       linkNewTab: true,
       showTooltip: true,
       tooltipBg: '#000000',
@@ -123,7 +123,7 @@
       offsetY: 24,
       zIndex: 1000,
       actionMode: 'popup',
-      targetUrl: 'https://jessejesse.com',
+      targetUrl: 'https://fstudio.jessejesse.com/docs',
       linkNewTab: true,
       showTooltip: true,
       tooltipBg: '#371a94',
@@ -169,7 +169,7 @@
       offsetY: 24,
       zIndex: 1000,
       actionMode: 'popup',
-      targetUrl: 'https://jessejesse.com',
+      targetUrl: 'https://fstudio.jessejesse.com/docs',
       linkNewTab: true,
       showTooltip: true,
       tooltipBg: '#111318',
@@ -215,7 +215,7 @@
       offsetY: 24,
       zIndex: 1200,
       actionMode: 'popup',
-      targetUrl: 'https://jessejesse.com',
+      targetUrl: 'https://fstudio.jessejesse.com/docs',
       linkNewTab: true,
       showTooltip: true,
       tooltipBg: '#0f172a',
@@ -261,7 +261,7 @@
       offsetY: 22,
       zIndex: 1000,
       actionMode: 'link',
-      targetUrl: 'https://jessejesse.com',
+      targetUrl: 'https://fstudio.jessejesse.com/docs',
       linkNewTab: true,
       showTooltip: true,
       tooltipBg: '#111318',
@@ -974,7 +974,7 @@ ${dragJs}
     const attrs = [
       `src="https://cdn.jsdelivr.net/npm/floater-js@3.2.0"`,
       `data-id="${escapeHtml(id)}"`,
-      `data-url="${escapeHtml(state.targetUrl || 'https://jessejesse.com')}"`,
+      `data-url="${escapeHtml(state.targetUrl || 'https://fstudio.jessejesse.com/docs')}"`,
     ];
     if (state.actionMode === 'link') attrs.push(`data-action="link"`);
     if (state.sourceType === 'image' && state.imageUrl) {
@@ -1202,7 +1202,7 @@ ${dragJs}
 
   function generateCdnTagSnippet() {
     const tag = buildLiveEmbedTag(true);
-    return `<!-- 1. Zero-Build jsDelivr Global CDN (floater-js@3.2.0 by JesseRoper) -->\n${tag}\n\n<!-- 2. unpkg CDN Mirror -->\n<script src="https://unpkg.com/floater-js@3.2.0" data-url="${escapeHtml(state.targetUrl || 'https://jessejesse.com')}" data-tooltip="${escapeHtml(state.tooltipText || 'JesseJesse.com')}" defer></script>\n\n<!-- 3. Official Edge CDN (fstudio.jessejesse.com) -->\n<script src="https://fstudio.jessejesse.com/floater.js" defer></script>\n`;
+    return `<!-- 1. Zero-Build jsDelivr Global CDN (floater-js@3.2.0 by JesseRoper) -->\n${tag}\n\n<!-- 2. unpkg CDN Mirror -->\n<script src="https://unpkg.com/floater-js@3.2.0" data-url="${escapeHtml(state.targetUrl || 'https://fstudio.jessejesse.com/docs')}" data-tooltip="${escapeHtml(state.tooltipText || 'JesseJesse.com')}" defer></script>\n\n<!-- 3. Official Edge CDN (fstudio.jessejesse.com) -->\n<script src="https://fstudio.jessejesse.com/floater.js" defer></script>\n`;
   }
 
   function generateFrameworksSnippet() {
@@ -1211,7 +1211,7 @@ ${dragJs}
     const isHosted = scriptSrc.startsWith('http');
     const configLines = [
       `  id: '${escapeJsString(id)}',`,
-      `  url: '${escapeJsString(state.targetUrl || 'https://jessejesse.com')}',`,
+      `  url: '${escapeJsString(state.targetUrl || 'https://fstudio.jessejesse.com/docs')}',`,
       `  action: '${escapeJsString(state.actionMode)}',`,
     ];
     if (state.sourceType === 'image' && state.imageUrl) {
@@ -2177,7 +2177,7 @@ npm Package:
       updateAll();
     });
     el.targetUrl.addEventListener('input', () => {
-      state.targetUrl = el.targetUrl.value.trim() || 'https://jessejesse.com';
+      state.targetUrl = el.targetUrl.value.trim() || 'https://fstudio.jessejesse.com/docs';
       updateAll();
     });
     el.iframeTitle.addEventListener('input', () => {

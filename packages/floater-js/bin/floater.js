@@ -4,7 +4,7 @@
  * Usage:
  *   npx floater-js
  *   npx floater-js --yes
- *   npx floater-js --url https://jessejesse.com --tooltip "JesseJesse.com" --yes
+ *   npx floater-js --url https://fstudio.jessejesse.com/docs --tooltip "JesseJesse.com" --yes
  *   npx floater-js --tag
  */
 
@@ -14,8 +14,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const readline = require('node:readline/promises');
 
-const VERSION = '3.2.0';
-const CDN_URL = `https://cdn.jsdelivr.net/npm/floater-js@${VERSION}`;
+const VERSION = '3.2.1';
+const CDN_URL = 'https://cdn.jsdelivr.net/npm/floater-js@3';
 
 const C = {
   reset: '\x1b[0m',
@@ -85,7 +85,7 @@ ${C.bold}Usage:${C.reset}
   npx floater-js --tag                Print the 1-line CDN <script> tag to stdout
 
 ${C.bold}Options:${C.reset}
-  -u, --url <url>          Destination URL (default: https://jessejesse.com)
+  -u, --url <url>          Destination URL (default: https://fstudio.jessejesse.com/docs)
   -t, --tooltip <text>     Tooltip label (default: JesseJesse.com)
   -c, --corner <corner>    bottom-right | bottom-left | top-right | top-left
   -s, --size <px>          Button size in pixels (default: 60)
@@ -310,7 +310,7 @@ async function run() {
   }
 
   const defaults = {
-    url: args.url || 'https://jessejesse.com',
+    url: args.url || 'https://fstudio.jessejesse.com/docs',
     tooltip: args.tooltip || 'JesseJesse.com',
     tooltipBg: args.tooltipBg || '#371a94',
     tooltipColor: args.tooltipColor || '#ffffff',

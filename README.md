@@ -34,7 +34,7 @@ npx floater-js --yes
 npx floater-js --tag | pbcopy
 
 # Full custom one-liner
-npx floater-js --url https://jessejesse.com --tooltip "JesseJesse.com" --corner bottom-left --bg "#371a94" --idle float --yes
+npx floater-js --url https://fstudio.jessejesse.com/docs --tooltip "JesseJesse.com" --corner bottom-left --bg "#371a94" --idle float --yes
 ```
 
 Run `npx floater-js --help` for all flags (`--url`, `--tooltip`, `--corner`, `--size`, `--bg`, `--color`, `--idle`, `--image`, `--action`, `--out`, `--yes`, `--tag`).
@@ -52,7 +52,7 @@ Customize directly via HTML `data-*` attributes:
 ```html
 <script
   src="https://cdn.jsdelivr.net/npm/floater-js@3.2.0"
-  data-url="https://jessejesse.com"
+  data-url="https://fstudio.jessejesse.com/docs"
   data-tooltip="JesseJesse.com"
   data-tooltip-bg="#371a94"
   data-tooltip-color="#ffffff"
@@ -75,7 +75,7 @@ import { FloaterLogo } from 'floater-js/logo';
 
 const widget = Floater.create({
   id: 'my-widget',
-  url: 'https://jessejesse.com',
+  url: 'https://fstudio.jessejesse.com/docs',
   tooltip: 'JesseJesse.com',
   tooltipBg: '#371a94',
   tooltipColor: '#ffffff',

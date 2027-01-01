@@ -1,5 +1,5 @@
 /**
- * floater.js v3.2.0 — Zero-Dependency Interactive Widget Library
+ * floater.js v3.2.1 — Zero-Dependency Interactive Widget Library
  * Created by JesseRoper
  * https://fstudio.jessejesse.com
  * https://github.com/lightfighter719/floater-studio
@@ -16,7 +16,7 @@
 })(typeof globalThis !== 'undefined' ? globalThis : typeof window !== 'undefined' ? window : this, function () {
   'use strict';
 
-  var VERSION = '3.2.0';
+  var VERSION = '3.2.1';
   var instances = new Map();
 
   var DEFAULT_LOGO_SVG =
@@ -33,7 +33,7 @@
 
   var DEFAULTS = {
     id: '',
-    url: 'https://jessejesse.com',
+    url: 'https://fstudio.jessejesse.com/docs',
     action: 'popup', // 'popup' | 'link' | 'callback'
     newTab: true,
     onClick: null,

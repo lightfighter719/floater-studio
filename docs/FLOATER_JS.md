@@ -222,7 +222,7 @@ Every button saved in Floater Studio (and exported via **Download Config `.json`
 | `offsetY` | `number` | `20` | Vertical distance from viewport edge (`px`). |
 | `zIndex` | `number` | `1000` | CSS stacking layer (`popup` uses `zIndex + 2`). |
 | `actionMode` | `"popup" \| "link"` | `"popup"` | Click behavior (`popup` iframe modal or `link` navigation). |
-| `targetUrl` | `string` | `"https://jessejesse.com"` | Destination URL for iframe `src` or direct link. |
+| `targetUrl` | `string` | `"https://fstudio.jessejesse.com/docs"` | Destination URL for iframe `src` or direct link. |
 | `linkNewTab` | `boolean` | `true` | Opens `link` mode in a new tab with `noopener,noreferrer`. |
 | `showTooltip` | `boolean` | `true` | Enables or disables the hover/touch tooltip. |
 | `draggable` | `boolean` | `true` | Enables mouse and touch drag-and-drop repositioning. |
@@ -365,12 +365,12 @@ npx floater-js --yes
 npx floater-js --tag | pbcopy
 
 # Full non-interactive one-liner
-npx floater-js --url https://jessejesse.com --tooltip "JesseJesse.com" --corner bottom-left --bg "#371a94" --idle float --out demo.html --yes
+npx floater-js --url https://fstudio.jessejesse.com/docs --tooltip "JesseJesse.com" --corner bottom-left --bg "#371a94" --idle float --out demo.html --yes
 ```
 
 | Flag | Default | Description |
 | --- | --- | --- |
-| `-u, --url <url>` | `https://jessejesse.com` | Destination URL for iframe popup or direct link |
+| `-u, --url <url>` | `https://fstudio.jessejesse.com/docs` | Destination URL for iframe popup or direct link |
 | `-t, --tooltip <text>` | `JesseJesse.com` | Hover / touch tooltip label |
 | `-c, --corner <pos>` | `bottom-right` | `bottom-right`, `bottom-left`, `top-right`, or `top-left` |
 | `-s, --size <px>` | `60` | Widget diameter in pixels |
@@ -397,7 +397,7 @@ import { FloaterLogo } from 'floater-js/logo';
 
 const widget = createFloater({
   id: 'my-widget',
-  url: 'https://jessejesse.com',
+  url: 'https://fstudio.jessejesse.com/docs',
   tooltip: 'JesseJesse.com',
 });
 ```

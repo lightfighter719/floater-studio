@@ -1,6 +1,6 @@
 {
   "name": "floater-js",
-  "version": "3.2.0",
+  "version": "3.2.1",
   "description": "floater.js by JesseRoper — Zero-dependency interactive floating widget library + CLI (npx floater-js) with drag-and-drop, iframe modals, tooltips, long-press rumble, and haptics.",
   "author": "JesseRoper",
   "license": "MIT",
