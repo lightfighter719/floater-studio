@@ -1,0 +1,30 @@
+{
+  "name": "floater-js",
+  "version": "3.0.0",
+  "description": "Zero-dependency floating action button library with drag-and-drop, iframe modals, tooltips, long-press rumble, and haptics — by Jesse Roper.",
+  "author": "Jesse Roper",
+  "license": "MIT",
+  "homepage": "https://fstudio.jessejesse.com/docs",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lightfighter719/floater-studio.git",
+    "directory": "packages/floater-js"
+  },
+  "main": "./floater.js",
+  "types": "./index.d.ts",
+  "files": [
+    "floater.js",
+    "index.d.ts",
+    "README.md"
+  ],
+  "keywords": [
+    "floater",
+    "floater.js",
+    "floater-xyz",
+    "floating-button",
+    "fab",
+    "draggable",
+    "modal",
+    "jesse-roper"
+  ]
+}

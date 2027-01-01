@@ -157,6 +157,9 @@ const server = http.createServer(async (req, res) => {
   }
 
   let safePath = path.normalize(pathname).replace(/^(\.\.[/\\])+/, '');
+  if (safePath === '/docs' || safePath === '/docs/') {
+    safePath = '/docs.html';
+  }
   if (safePath === '/' || safePath === '') {
     fs.readFile(ROOT_INDEX, (err, data) => {
       if (err) {
