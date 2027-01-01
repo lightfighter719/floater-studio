@@ -64,7 +64,7 @@ function corsHeaders(): Record<string, string> {
 }
 
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
     const { pathname } = url;
 
@@ -76,11 +76,11 @@ export default {
       return jsonResponse({ status: 'ok', storage: 'kv' });
     }
 
-    // Permanent Hosted Button Script: GET /b/<id>.js (or /b/<id>)
-    if (request.method === 'GET' && pathname.startsWith('/b/')) {
+    // Permanent Hosted Button Script: GET/HEAD /b/<id>.js (or /b/<id>)
+    if ((request.method === 'GET' || request.method === 'HEAD') && pathname.startsWith('/b/')) {
       const raw = pathname.slice(3).replace(/\.js$/i, '');
       if (!ID_REGEX.test(raw)) {
-        return new Response('// Invalid floater button ID\n', {
+        return new Response('// Invalid floater.js widget ID\n', {
           status: 400,
           headers: {
             'Content-Type': 'application/javascript; charset=utf-8',
@@ -89,10 +89,20 @@ export default {
         });
       }
 
+      const cache = caches.default;
+      const cacheKey = new Request(`${url.origin}/b/${raw}.js`, { method: 'GET' });
+      const cached = await cache.match(cacheKey);
+      if (cached) {
+        console.log(JSON.stringify({ event: 'embed_cache_hit', id: raw }));
+        return request.method === 'HEAD'
+          ? new Response(null, { status: cached.status, headers: cached.headers })
+          : cached;
+      }
+
       const script = await env.FLOATER_KV.get(`script:${raw}`, 'text');
       if (!script) {
         console.log(JSON.stringify({ event: 'embed_miss', id: raw }));
-        return new Response(`// Floater button "${raw}" not found\n`, {
+        return new Response(`// floater.js widget "${raw}" not found\n`, {
           status: 404,
           headers: {
             'Content-Type': 'application/javascript; charset=utf-8',
@@ -102,17 +112,22 @@ export default {
         });
       }
 
-      console.log(JSON.stringify({ event: 'embed_hit', id: raw }));
-      return new Response(script, {
+      console.log(JSON.stringify({ event: 'embed_kv_hit', id: raw }));
+      const response = new Response(script, {
         status: 200,
         headers: {
           'Content-Type': 'application/javascript; charset=utf-8',
           'Access-Control-Allow-Origin': '*',
           'Cross-Origin-Resource-Policy': 'cross-origin',
-          'Cache-Control': 'public, max-age=300, stale-while-revalidate=86400',
+          'Cache-Control': 'public, max-age=300, s-maxage=86400, stale-while-revalidate=86400',
           'X-Floater-Id': raw,
         },
       });
+
+      ctx.waitUntil(cache.put(cacheKey, response.clone()));
+      return request.method === 'HEAD'
+        ? new Response(null, { status: 200, headers: response.headers })
+        : response;
     }
 
     // Load saved button config: GET /api/buttons/<id>
@@ -240,6 +255,7 @@ export default {
 
         const origin = url.origin;
         const scriptUrl = `${origin}/b/${requestedId}.js`;
+        ctx.waitUntil(caches.default.delete(new Request(scriptUrl, { method: 'GET' })));
 
         console.log(
           JSON.stringify({
