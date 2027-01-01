@@ -888,6 +888,8 @@
 
     const fullCode = `// floater.js by JesseRoper — https://fstudio.jessejesse.com
 (function() {
+  function mount() {
+   if (!document.body) return;
    var style = document.createElement('style');
    style.innerHTML = \`
      .${prefix}-floating-button {
@@ -931,6 +933,12 @@ ${dragJs}
        triggerAction();
      }
    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mount);
+  } else {
+    mount();
+  }
 })();
 `;
 
@@ -956,193 +964,55 @@ ${dragJs}
     return 'floater.js';
   }
 
-  function generateTestHtml() {
+  function buildLiveEmbedTag(multiline) {
     const src = getActiveScriptSrc();
-    const isRemote = src.startsWith('http');
-    const scriptTag = `<script src="${src}" defer></script>`;
-    return `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Floater Test — floater.js by JesseRoper</title>
-  ${scriptTag}
-
-  <style>
-    * {
-      box-sizing: border-box;
+    if (src.startsWith('http')) {
+      return `<script src="${escapeHtml(src)}" defer></script>`;
     }
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      background: #090909;
-      color: #f5f5f5;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    const id = sanitizeId(state.instanceId);
+    const attrs = [
+      `src="https://cdn.jsdelivr.net/npm/floater-js@3.1.0"`,
+      `data-id="${escapeHtml(id)}"`,
+      `data-url="${escapeHtml(state.targetUrl || 'https://jessejesse.com')}"`,
+    ];
+    if (state.actionMode === 'link') attrs.push(`data-action="link"`);
+    if (state.sourceType === 'image' && state.imageUrl) {
+      attrs.push(`data-image="${escapeHtml(state.imageUrl)}"`);
+    } else if (state.sourceType === 'text' && state.glyphText) {
+      attrs.push(`data-text="${escapeHtml(state.glyphText)}"`);
+      if (state.bgColor) attrs.push(`data-bg="${escapeHtml(state.bgColor)}"`);
+    } else if (state.sourceType === 'icon' && state.bgColor) {
+      attrs.push(`data-bg="${escapeHtml(state.bgColor)}"`);
     }
-
-    .container {
-      width: 100%;
-      max-width: 560px;
-      text-align: center;
+    if (state.showTooltip) {
+      attrs.push(`data-tooltip="${escapeHtml(state.tooltipText || '')}"`);
+      attrs.push(`data-tooltip-bg="${escapeHtml(state.tooltipBg)}"`);
+      attrs.push(`data-tooltip-color="${escapeHtml(state.tooltipColor)}"`);
+    } else {
+      attrs.push(`data-tooltip=""`);
     }
+    if (state.corner !== 'bottom-right') attrs.push(`data-corner="${escapeHtml(state.corner)}"`);
+    if (Number(state.size) !== 60) attrs.push(`data-size="${Number(state.size)}"`);
+    if (Number(state.radius) !== 50) attrs.push(`data-radius="${Number(state.radius)}%"`);
+    if (!state.draggable) attrs.push(`data-draggable="false"`);
+    if (!state.longPressEnabled) attrs.push(`data-long-press="false"`);
+    if (state.idleAnim && state.idleAnim !== 'none') attrs.push(`data-idle="${escapeHtml(state.idleAnim)}"`);
+    attrs.push(`defer`);
 
-    .container h1 {
-      font-size: clamp(25px, 5vw, 36px);
-      font-weight: 700;
-      letter-spacing: -1.2px;
-      margin: 0 0 12px;
+    if (multiline) {
+      return `<script\n${attrs.map((a) => '  ' + a).join('\n')}\n></script>`;
     }
-
-    .container p {
-      color: #888;
-      font-size: 14px;
-      margin: 0 0 28px;
-    }
-
-    .code-card {
-      position: relative;
-      padding: 22px;
-      background: #141414;
-      border: 1px solid #292929;
-      border-radius: 14px;
-      text-align: left;
-    }
-
-    .code-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 18px;
-    }
-
-    .code-header span {
-      color: #888;
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-
-    #copyButton {
-      border: 1px solid #383838;
-      background: #242424;
-      color: #fff;
-      padding: 9px 15px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.2s, border-color 0.2s;
-    }
-
-    #copyButton:hover {
-      background: #333;
-      border-color: #555;
-    }
-
-    #copyButton.copied {
-      background: #173522;
-      border-color: #28613b;
-      color: #8ee6a7;
-    }
-
-    textarea {
-      display: block;
-      width: 100%;
-      min-height: 90px;
-      resize: vertical;
-      border: none;
-      outline: none;
-      background: transparent;
-      color: #d4d4d4;
-      font-family: "SFMono-Regular", Consolas, monospace;
-      font-size: 13px;
-      line-height: 1.8;
-      overflow-wrap: anywhere;
-    }
-
-    .footer {
-      margin-top: 20px;
-      color: #555;
-      font-size: 12px;
-    }
-
-    .footer a {
-      color: #888;
-      text-decoration: none;
-    }
-
-    .footer a:hover {
-      color: #f5f5f5;
-    }
-  </style>
-</head>
-
-<body>
-  <main class="container">
-    <h1>Just Add This to Your HTML</h1>
-    <p>${isRemote ? "One simple script. That's all it takes." : "Keep floater.js in the same folder — one simple script, that's all it takes."}</p>
-
-    <div class="code-card">
-      <div class="code-header">
-        <span>Floater.js · HTML</span>
-        <button id="copyButton" onclick="copyCode()">
-          Copy Code
-        </button>
-      </div>
-
-      <textarea id="code" readonly spellcheck="false">${scriptTag}</textarea>
-    </div>
-
-    <div class="footer">
-      Powered by <a href="https://fstudio.jessejesse.com" target="_blank" rel="noopener">Floater Studio</a> · by JesseRoper
-    </div>
-  </main>
-
-  <script>
-    async function copyCode() {
-      const code = document.getElementById("code").value;
-      const button = document.getElementById("copyButton");
-
-      try {
-        await navigator.clipboard.writeText(code);
-      } catch {
-        const textarea = document.getElementById("code");
-        textarea.select();
-        document.execCommand("copy");
-        textarea.setSelectionRange(0, 0);
-      }
-
-      button.textContent = "Copied!";
-      button.classList.add("copied");
-
-      setTimeout(() => {
-        button.textContent = "Copy Code";
-        button.classList.remove("copied");
-      }, 2000);
-    }
-  </script>
-</body>
-</html>
-`;
+    return `<script ${attrs.join(' ')}></script>`;
   }
 
-  function generateStandaloneHtml() {
-    const js = generateFloaterJs(false).replace(/<\/script>/gi, '<\\/script>');
-    const src = getActiveScriptSrc();
-    const displayTag = src.startsWith('http')
-      ? `<script src="${src}" defer></script>`
-      : `<script src="https://cdn.jsdelivr.net/npm/floater-js@3.1.0" defer></script>`;
+  function renderExportPageHtml({ title, subtitle, headScriptTag, displayTag, inlineJs }) {
     return `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Floater Standalone — floater.js by JesseRoper</title>
+  <title>${title}</title>${headScriptTag ? `\n  ${headScriptTag}` : ''}
 
   <style>
     * {
@@ -1229,7 +1099,7 @@ ${dragJs}
     textarea {
       display: block;
       width: 100%;
-      min-height: 90px;
+      min-height: 96px;
       resize: vertical;
       border: none;
       outline: none;
@@ -1261,7 +1131,7 @@ ${dragJs}
 <body>
   <main class="container">
     <h1>Just Add This to Your HTML</h1>
-    <p>Standalone preview with your custom floater.js embedded inline.</p>
+    <p>${subtitle}</p>
 
     <div class="code-card">
       <div class="code-header">
@@ -1301,44 +1171,37 @@ ${dragJs}
         button.classList.remove("copied");
       }, 2000);
     }
-  </script>
-  <script>
-${js}
-  </script>
+  </script>${inlineJs ? `\n  <script>\n${inlineJs}\n  </script>` : ''}
 </body>
 </html>
 `;
   }
 
-  function generateCdnTagSnippet() {
-    const id = sanitizeId(state.instanceId);
-    const attrs = [
-      `  src="https://cdn.jsdelivr.net/npm/floater-js@3.1.0"`,
-      `  data-id="${escapeHtml(id)}"`,
-      `  data-url="${escapeHtml(state.targetUrl || 'https://jessejesse.com')}"`,
-    ];
-    if (state.actionMode === 'link') attrs.push(`  data-action="link"`);
-    if (state.sourceType === 'image' && state.imageUrl) {
-      attrs.push(`  data-image="${escapeHtml(state.imageUrl)}"`);
-    } else if (state.sourceType === 'text' && state.glyphText) {
-      attrs.push(`  data-text="${escapeHtml(state.glyphText)}"`);
-    }
-    if (state.showTooltip) {
-      attrs.push(`  data-tooltip="${escapeHtml(state.tooltipText || '')}"`);
-      attrs.push(`  data-tooltip-bg="${escapeHtml(state.tooltipBg)}"`);
-      attrs.push(`  data-tooltip-color="${escapeHtml(state.tooltipColor)}"`);
-    } else {
-      attrs.push(`  data-tooltip=""`);
-    }
-    if (state.corner !== 'bottom-right') attrs.push(`  data-corner="${escapeHtml(state.corner)}"`);
-    if (Number(state.size) !== 60) attrs.push(`  data-size="${Number(state.size)}"`);
-    if (Number(state.radius) !== 50) attrs.push(`  data-radius="${Number(state.radius)}%"`);
-    if (!state.draggable) attrs.push(`  data-draggable="false"`);
-    if (!state.longPressEnabled) attrs.push(`  data-long-press="false"`);
-    if (state.idleAnim && state.idleAnim !== 'none') attrs.push(`  data-idle="${escapeHtml(state.idleAnim)}"`);
-    attrs.push(`  defer`);
+  function generateTestHtml() {
+    const liveTag = buildLiveEmbedTag(false);
+    return renderExportPageHtml({
+      title: 'Floater Test — floater.js by JesseRoper',
+      subtitle: "One simple script. That's all it takes.",
+      headScriptTag: liveTag,
+      displayTag: liveTag,
+      inlineJs: '',
+    });
+  }
 
-    const tag = `<script\n${attrs.join('\n')}\n></script>`;
+  function generateStandaloneHtml() {
+    const js = generateFloaterJs(false).replace(/<\/script>/gi, '<\\/script>');
+    const liveTag = buildLiveEmbedTag(false);
+    return renderExportPageHtml({
+      title: 'Floater Standalone — floater.js by JesseRoper',
+      subtitle: 'Standalone preview with your custom floater.js embedded inline.',
+      headScriptTag: '',
+      displayTag: liveTag,
+      inlineJs: js,
+    });
+  }
+
+  function generateCdnTagSnippet() {
+    const tag = buildLiveEmbedTag(true);
     return `<!-- 1. Zero-Build jsDelivr Global CDN (floater-js@3.1.0 by JesseRoper) -->\n${tag}\n\n<!-- 2. unpkg CDN Mirror -->\n<script src="https://unpkg.com/floater-js@3.1.0" data-url="${escapeHtml(state.targetUrl || 'https://jessejesse.com')}" data-tooltip="${escapeHtml(state.tooltipText || 'JesseJesse.com')}" defer></script>\n\n<!-- 3. Official Edge CDN (fstudio.jessejesse.com) -->\n<script src="https://fstudio.jessejesse.com/floater.js" defer></script>\n`;
   }
 
