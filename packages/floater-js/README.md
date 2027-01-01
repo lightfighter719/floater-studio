@@ -8,20 +8,35 @@
 
 ---
 
-## Install
+## Quick Start
+
+### 1. Run the Interactive CLI (Zero Setup)
 
 ```bash
-npm install floater-js
+npx floater-js
 ```
 
-### Or Drop-In via CDN (Zero Build Required)
+Or generate a ready-to-open HTML page or copyable `<script>` tag non-interactively:
+
+```bash
+npx floater-js --yes
+npx floater-js --tag
+```
+
+### 2. Install as a Library
+
+```bash
+npm i floater-js
+```
+
+### 3. Or Drop-In via CDN (Zero Build Required)
 
 ```html
 <!-- jsDelivr (auto-mounts immediately with official SVG emblem) -->
-<script src="https://cdn.jsdelivr.net/npm/floater-js@3.1.0" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/floater-js@3.2.0" defer></script>
 
 <!-- unpkg -->
-<script src="https://unpkg.com/floater-js@3.1.0" defer></script>
+<script src="https://unpkg.com/floater-js@3.2.0" defer></script>
 ```
 
 ---
@@ -32,13 +47,14 @@ Customize directly with HTML `data-*` attributes:
 
 ```html
 <script
-  src="https://cdn.jsdelivr.net/npm/floater-js@3.1.0"
+  src="https://cdn.jsdelivr.net/npm/floater-js@3.2.0"
   data-url="https://jessejesse.com"
   data-tooltip="JesseJesse.com"
-  data-tooltip-bg="#000000"
-  data-tooltip-color="#f8f8f2"
+  data-tooltip-bg="#371a94"
+  data-tooltip-color="#ffffff"
   data-corner="bottom-right"
   data-size="60"
+  data-idle="float"
   defer
 ></script>
 ```

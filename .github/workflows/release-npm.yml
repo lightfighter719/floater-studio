@@ -26,6 +26,7 @@ jobs:
         run: |
           node --check packages/floater-js/floater.js
           node --check packages/floater-js/floater.mjs
+          node --check packages/floater-js/bin/floater.js
 
       - name: Publish to npm
         working-directory: packages/floater-js
