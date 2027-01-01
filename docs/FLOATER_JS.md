@@ -1,7 +1,9 @@
-# Floater.js — Complete Library Documentation
+# floater.js — Complete Library Documentation
 
-**Author:** Jesse Roper (`J.R.`)
+**Author:** JesseRoper
 **Live Studio:** [https://fstudio.jessejesse.com](https://fstudio.jessejesse.com)
+**Live Docs:** [https://fstudio.jessejesse.com/docs](https://fstudio.jessejesse.com/docs)
+**Global CDN:** `https://fstudio.jessejesse.com/floater.js`
 **npm CLI:** [`floater-xyz`](https://www.npmjs.com/package/floater-xyz)
 **Repository:** [https://github.com/lightfighter719/floater-studio](https://github.com/lightfighter719/floater-studio)
 
@@ -434,4 +436,4 @@ Want to build custom behavior on top of `Floater.js`?
 
 ---
 
-*Built with precision by **Jesse Roper**.*
+*Built with precision by **JesseRoper**.*

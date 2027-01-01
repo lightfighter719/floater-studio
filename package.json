@@ -2,7 +2,7 @@
   "name": "floater-studio",
   "version": "1.1.0",
   "type": "module",
-  "description": "Floater.js visual floating button creator, live sandbox previewer, KV permanent embed host, and code exporter",
+  "description": "floater.js by JesseRoper — Zero-dependency interactive floating widget library, live visual studio, global edge CDN, and KV permanent embed host",
   "main": "server.js",
   "repository": {
     "type": "git",

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Floater.js v3.0 — Official Library Documentation by Jesse Roper</title>
-  <meta name="description" content="Complete documentation for Floater.js by Jesse Roper: zero-dependency floating action buttons with drag-and-drop, iframe modals, tooltips, long-press rumble, haptics, and permanent edge embeds.">
+  <title>floater.js v3.0 — Official Library Documentation by JesseRoper</title>
+  <meta name="description" content="floater.js by JesseRoper — Zero-dependency interactive floating widget library with drag-and-drop, iframe modals, tooltips, long-press rumble, haptics, and global edge embeds.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -413,8 +413,8 @@
           <circle cx="15.5" cy="15.5" r="4.5" fill="currentColor"/>
         </svg>
       </span>
-      <span class="brand-title">Floater.js Docs</span>
-      <span class="version-tag">v3.0.0</span>
+      <span class="brand-title">floater.js</span>
+      <span class="version-tag">by JesseRoper · v3.0.0</span>
     </a>
 
     <div class="header-actions">
@@ -442,12 +442,13 @@
     </nav>
 
     <main class="docs-content">
-      <h1>Floater.js Library</h1>
-      <p class="lead">A zero-dependency JavaScript library by <strong>Jesse Roper</strong> for building draggable, touch-ready floating action buttons with scoped CSS isolation, hover tooltips, iframe modals, long-press rumble, and haptic feedback.</p>
+      <h1>floater.js</h1>
+      <p class="lead">The zero-dependency JavaScript library by <strong>JesseRoper</strong> for embedding draggable, touch-ready floating widgets, interactive modals, tooltips, long-press rumble, and haptic actions on any website worldwide.</p>
 
       <div class="author-bar">
-        <span class="spec-chip">Author: Jesse Roper (J.R.)</span>
+        <span class="spec-chip">by JesseRoper</span>
         <span class="spec-chip">Zero Dependencies</span>
+        <span class="spec-chip">Global Edge CDN</span>
         <span class="spec-chip">UMD + Browser Global</span>
         <span class="spec-chip">MIT License</span>
       </div>
@@ -455,17 +456,17 @@
       <!-- 1. Installation -->
       <section id="install">
         <h2>1. Installation &amp; CDN</h2>
-        <p>Load <code>floater.js</code> directly from the hosted edge CDN on any webpage — no bundler or CSS file required:</p>
+        <p>Load <code>floater.js</code> directly from the global edge CDN on any webpage — no bundler or external stylesheet required:</p>
 
         <div class="code-block">
           <div class="code-block-bar">
-            <span>HTML — Hosted CDN Script</span>
+            <span>HTML — Global CDN Script</span>
             <button type="button" class="copy-btn" data-copy='<script src="https://fstudio.jessejesse.com/floater.js" defer></script>'>Copy</button>
           </div>
           <pre><code>&lt;script src="https://fstudio.jessejesse.com/floater.js" defer&gt;&lt;/script&gt;</code></pre>
         </div>
 
-        <p>Or generate a standalone zero-code button directly from your terminal with Jesse Roper's npm CLI:</p>
+        <p>Or generate a standalone zero-code widget straight from your terminal with JesseRoper's official npm CLI:</p>
 
         <div class="code-block">
           <div class="code-block-bar">
@@ -559,15 +560,15 @@ btn.on('dragend', (e) =&gt; console.log('Button moved:', e.id));</code></pre>
         <p>This page loads <code>/floater.js</code> live. Click the controls below to spawn, rumble, update, or tear down real <strong>Floater.js</strong> instances right here on this page:</p>
 
         <div class="playground-box">
-          <div class="playground-title">Test Floater.js v3.0.0 Live</div>
+          <div class="playground-title">Test floater.js v3.0.0 Live</div>
           <div class="playground-controls">
-            <button type="button" class="btn btn-primary" id="demo-spawn">Spawn J.R. Button</button>
-            <button type="button" class="btn" id="demo-spawn-second">Spawn 2nd Button (Bottom-Left)</button>
+            <button type="button" class="btn btn-primary" id="demo-spawn">Spawn floater.js Widget</button>
+            <button type="button" class="btn" id="demo-spawn-second">Spawn 2nd Widget (Bottom-Left)</button>
             <button type="button" class="btn" id="demo-rumble">Trigger Rumble</button>
             <button type="button" class="btn" id="demo-toggle">Toggle Popup</button>
             <button type="button" class="btn" id="demo-destroy">Destroy All</button>
           </div>
-          <div class="event-log" id="demo-log">Ready — click "Spawn J.R. Button" to mount a live Floater.js instance.</div>
+          <div class="event-log" id="demo-log">Ready — click "Spawn floater.js Widget" to mount a live instance.</div>
         </div>
       </section>
 
@@ -589,10 +590,10 @@ btn.on('dragend', (e) =&gt; console.log('Button moved:', e.id));</code></pre>
               <tr><td><code>url</code></td><td><code>string</code></td><td><code>"https://jessejesse.com"</code></td><td>Target URL for iframe modal or direct link navigation.</td></tr>
               <tr><td><code>action</code></td><td><code>"popup" | "link" | "callback"</code></td><td><code>"popup"</code></td><td>Click behavior: open centered iframe modal, navigate to URL, or invoke custom <code>onClick</code> callback.</td></tr>
               <tr><td><code>onClick</code></td><td><code>(instance) =&gt; void</code></td><td><code>null</code></td><td>Custom JavaScript callback invoked when clicked.</td></tr>
-              <tr><td><code>image</code></td><td><code>string</code></td><td><code>""</code></td><td>Image URL or Base64 Data URI rendered on the button face (untinted on hover).</td></tr>
-              <tr><td><code>icon</code></td><td><code>string</code></td><td><code>""</code></td><td>Raw SVG markup rendered inside the button when no image is set.</td></tr>
-              <tr><td><code>text</code></td><td><code>string</code></td><td><code>""</code></td><td>Short label or emoji rendered on the button face.</td></tr>
-              <tr><td><code>size</code></td><td><code>number</code></td><td><code>60</code></td><td>Width and height of the button in pixels.</td></tr>
+              <tr><td><code>image</code></td><td><code>string</code></td><td><code>""</code></td><td>Image URL or Base64 Data URI rendered on the widget face (untinted on hover).</td></tr>
+              <tr><td><code>icon</code></td><td><code>string</code></td><td><code>""</code></td><td>Raw SVG markup rendered inside the widget when no image is set.</td></tr>
+              <tr><td><code>text</code></td><td><code>string</code></td><td><code>""</code></td><td>Short label or emoji rendered on the widget face.</td></tr>
+              <tr><td><code>size</code></td><td><code>number</code></td><td><code>60</code></td><td>Width and height of the widget in pixels.</td></tr>
               <tr><td><code>radius</code></td><td><code>number | string</code></td><td><code>"50%"</code></td><td>Border radius (<code>50%</code> circle, <code>16px</code> squircle, etc.).</td></tr>
               <tr><td><code>corner</code></td><td><code>string</code></td><td><code>"bottom-right"</code></td><td><code>"top-left"</code>, <code>"top-right"</code>, <code>"bottom-left"</code>, or <code>"bottom-right"</code>.</td></tr>
               <tr><td><code>offsetX</code> / <code>offsetY</code></td><td><code>number</code></td><td><code>20</code></td><td>Distance in pixels from the anchored viewport edges.</td></tr>
@@ -600,7 +601,7 @@ btn.on('dragend', (e) =&gt; console.log('Button moved:', e.id));</code></pre>
               <tr><td><code>tooltipBg</code> / <code>tooltipColor</code></td><td><code>string</code></td><td><code>"#000000"</code> / <code>"#f8f8f2"</code></td><td>Tooltip background color and text color.</td></tr>
               <tr><td><code>tooltipOpacity</code></td><td><code>number</code></td><td><code>0.85</code></td><td>Tooltip background opacity between <code>0</code> and <code>1</code>.</td></tr>
               <tr><td><code>draggable</code></td><td><code>boolean</code></td><td><code>true</code></td><td>Enables mouse &amp; touch drag-and-drop with a 5px click-vs-drag threshold.</td></tr>
-              <tr><td><code>clampViewport</code></td><td><code>boolean</code></td><td><code>true</code></td><td>Prevents dragging the button outside the visible viewport.</td></tr>
+              <tr><td><code>clampViewport</code></td><td><code>boolean</code></td><td><code>true</code></td><td>Prevents dragging the widget outside the visible viewport.</td></tr>
               <tr><td><code>longPress</code> / <code>longPressMs</code></td><td><code>boolean</code> / <code>number</code></td><td><code>true</code> / <code>500</code></td><td>Triggers rumble shake, haptic vibration, and action after holding.</td></tr>
               <tr><td><code>vibrate</code></td><td><code>boolean</code></td><td><code>true</code></td><td>Calls <code>navigator.vibrate(200)</code> on long-press where supported.</td></tr>
               <tr><td><code>idleAnimation</code></td><td><code>"none" | "float" | "pulse"</code></td><td><code>"none"</code></td><td>Optional idle micro-motion loop.</td></tr>
@@ -623,7 +624,7 @@ btn.on('dragend', (e) =&gt; console.log('Button moved:', e.id));</code></pre>
               </tr>
             </thead>
             <tbody>
-              <tr><td><code>Floater.create(options)</code></td><td>Mounts a new scoped floating button and returns its <code>FloaterInstance</code>.</td></tr>
+              <tr><td><code>Floater.create(options)</code></td><td>Mounts a new scoped floater.js widget and returns its <code>FloaterInstance</code>.</td></tr>
               <tr><td><code>Floater.get(id)</code></td><td>Returns an active instance controller by ID.</td></tr>
               <tr><td><code>Floater.list()</code></td><td>Returns an array of all active <code>FloaterInstance</code> controllers on the page.</td></tr>
               <tr><td><code>Floater.destroy(id)</code> / <code>destroyAll()</code></td><td>Cleanly removes DOM nodes, injected styles, and event listeners.</td></tr>
@@ -631,9 +632,9 @@ btn.on('dragend', (e) =&gt; console.log('Button moved:', e.id));</code></pre>
               <tr><td><code>instance.rumble()</code></td><td>Triggers the 300ms rumble shake + optional mobile vibration.</td></tr>
               <tr><td><code>instance.setTooltip(text)</code></td><td>Updates tooltip label and <code>aria-label</code> live.</td></tr>
               <tr><td><code>instance.setUrl(url)</code></td><td>Changes destination URL live.</td></tr>
-              <tr><td><code>instance.setPosition(x, y)</code> / <code>resetPosition()</code></td><td>Moves the button to explicit coordinates or snaps back to its corner anchor.</td></tr>
+              <tr><td><code>instance.setPosition(x, y)</code> / <code>resetPosition()</code></td><td>Moves the widget to explicit coordinates or snaps back to its corner anchor.</td></tr>
               <tr><td><code>instance.update(partialOptions)</code></td><td>Hot-updates any options and regenerates scoped styles without remounting.</td></tr>
-              <tr><td><code>instance.destroy()</code></td><td>Unmounts this specific floating button cleanly.</td></tr>
+              <tr><td><code>instance.destroy()</code></td><td>Unmounts this specific floater.js widget cleanly.</td></tr>
             </tbody>
           </table>
         </div>
@@ -692,24 +693,24 @@ export function FloaterWidget({ id = '1798781028' }: { id?: string }) {
 
       <!-- 9. Permanent Embed API -->
       <section id="kv-api">
-        <h2>9. Permanent Edge Hosting API</h2>
-        <p>Every button published in <a href="/" style="color: var(--accent);">Floater Studio</a> is stored permanently in Cloudflare Workers KV and served globally with CORS enabled:</p>
+        <h2>9. Permanent Global Edge Hosting</h2>
+        <p>Every widget published in the <a href="/" style="color: var(--accent);">floater.js Studio</a> is stored permanently in Cloudflare Workers KV and served globally with CORS enabled:</p>
 
         <div class="code-block">
           <div class="code-block-bar">
-            <span>Permanent Hosted Script Embed</span>
+            <span>Permanent Global Script Embed</span>
             <button type="button" class="copy-btn" data-copy='<script src="https://fstudio.jessejesse.com/b/1798781028.js" defer></script>'>Copy</button>
           </div>
           <pre><code>&lt;script src="https://fstudio.jessejesse.com/b/1798781028.js" defer&gt;&lt;/script&gt;</code></pre>
         </div>
 
-        <p>Publish unlimited buttons under unique IDs (<code>/b/support.js</code>, <code>/b/portfolio.js</code>, etc.) and edit them in-place via <code>https://fstudio.jessejesse.com/?id=&lt;your-id&gt;</code>.</p>
+        <p>Publish unlimited widgets under unique IDs (<code>/b/support.js</code>, <code>/b/portfolio.js</code>, etc.) and edit them in-place via <code>https://fstudio.jessejesse.com/?id=&lt;your-id&gt;</code>.</p>
       </section>
 
       <!-- 10. CLI -->
       <section id="cli">
         <h2>10. Official CLI (<code>floater-xyz</code>)</h2>
-        <p>Use Jesse Roper's zero-code npm package to scaffold a floating button from any terminal:</p>
+        <p>Use JesseRoper's zero-code npm package to scaffold a <code>floater.js</code> widget straight from any terminal:</p>
         <div class="code-block">
           <div class="code-block-bar">
             <span>Shell</span>
@@ -721,7 +722,7 @@ npx floater-xyz</code></pre>
       </section>
 
       <footer class="docs-footer">
-        <span>Floater.js v3.0.0 — Created by <strong>Jesse Roper</strong> (MIT License)</span>
+        <span><strong>floater.js</strong> v3.0.0 — by <strong>JesseRoper</strong> (MIT License)</span>
         <span>
           <a href="/">Visual Studio</a> ·
           <a href="/floater.js" download="floater.js">Download Library</a> ·

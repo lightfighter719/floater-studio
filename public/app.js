@@ -836,7 +836,7 @@
       : `
    button.addEventListener('click', triggerAction);`;
 
-    const fullCode = `// Floater.js source code by J.R. — generated with Floater Studio
+    const fullCode = `// floater.js by JesseRoper — https://fstudio.jessejesse.com
 (function() {
    var style = document.createElement('style');
    style.innerHTML = \`
@@ -868,7 +868,7 @@
    button.className = '${prefix}-floating-button';
    button.setAttribute('role', 'button');
    button.setAttribute('tabindex', '0');
-   button.setAttribute('aria-label', '${escapeJsString(state.tooltipText || 'Open Floating Menu')}');${buttonContentJs}
+   button.setAttribute('aria-label', '${escapeJsString(state.tooltipText || 'Open floater.js widget')}');${buttonContentJs}
    document.body.appendChild(button);
 ${tooltipJs}
 ${actionJs}
@@ -890,7 +890,7 @@ ${dragJs}
 
     // Safe minifier: strips only full-line comments and indentation without touching URLs or strings
     return (
-      '/* Floater.js by J.R. */\n' +
+      '/* floater.js by JesseRoper */\n' +
       fullCode
         .replace(/^\s*\/\/[^\n]*$/gm, '')
         .replace(/^[ \t]+/gm, '')
@@ -913,11 +913,11 @@ ${dragJs}
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Test Floater</title>
+    <title>floater.js by JesseRoper</title>
 </head>
 <body>
-    <h1>Floating Button Test</h1>
-    <p>This is a test page for the floating button functionality.</p>
+    <h1>floater.js Demo</h1>
+    <p>Powered by floater.js by JesseRoper — hover, drag, long-press, or click the widget.</p>
     <script src="${src}"${src.startsWith('http') ? ' defer' : ''}></script>
 </body>
 </html>
@@ -931,7 +931,7 @@ ${dragJs}
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Test Floater — Standalone</title>
+    <title>floater.js by JesseRoper — Standalone</title>
     <style>
       body {
         font-family: system-ui, -apple-system, sans-serif;
@@ -945,7 +945,7 @@ ${dragJs}
     </style>
 </head>
 <body>
-    <h1>Floating Button Test</h1>
+    <h1>floater.js by JesseRoper</h1>
     <p>This standalone page has <code>floater.js</code> embedded inline. Open it in any browser to test drag, hover tooltip, long-press rumble, and click actions immediately.</p>
     <script>
 ${js}
@@ -959,23 +959,24 @@ ${js}
     const scriptSrc = getActiveScriptSrc();
     const isHosted = scriptSrc.startsWith('http');
     return `// =========================================================================
-// 1. Permanent Hosted Embed (Zero-Deploy Drop-In)
+// 1. Permanent Global Edge Embed (floater.js by JesseRoper)
 // =========================================================================
-// ${isHosted ? 'Your button is published permanently! Paste this into any HTML <head> or <body>:' : 'Click "Publish Embed" to save permanently to edge storage, then paste:'}
+// ${isHosted ? 'Your widget is live globally! Paste this into any HTML <head> or <body>:' : 'Click "Publish Embed" to save permanently to edge storage, then paste:'}
 //
 //   <script src="${isHosted ? scriptSrc : `${window.location.origin}/b/${sanitizeId(state.instanceId)}.js`}" defer></script>
 
 
 // =========================================================================
-// 2. Official CLI Package (floater-xyz by Jesse Roper)
+// 2. Official CLI Package (floater-xyz by JesseRoper)
 // =========================================================================
 // Install globally or run directly with npx:
 //
 //   npm i floater-xyz
 //   npx floater-xyz
 //
+// Docs:    https://fstudio.jessejesse.com/docs
 // Package: https://www.npmjs.com/package/floater-xyz
-// Studio:  https://github.com/lightfighter719/floater-studio
+// GitHub:  https://github.com/lightfighter719/floater-studio
 
 
 // =========================================================================
@@ -1131,19 +1132,21 @@ export function FloaterWidget() {
     const js = generateFloaterJs(minifyJs);
     const html = generateTestHtml();
     const standalone = generateStandaloneHtml();
-    const readme = `Floater.js Export Bundle (by J.R.)
-=================================
+    const readme = `floater.js Export Bundle — by JesseRoper
+=========================================
 
 Files included:
-- floater.js      : Self-contained floating button script
-- index.html      : Ready-to-run host test page loading floater.js
+- floater.js      : Self-contained floater.js widget script
+- index.html      : Ready-to-run host page loading floater.js
 - standalone.html : Single-file HTML with floater.js embedded inline
+
+Docs & Global Studio:
+  https://fstudio.jessejesse.com
+  https://fstudio.jessejesse.com/docs
 
 CLI alternative:
   npm i floater-xyz
   npx floater-xyz
-
-Generated with Floater Studio.
 `;
     const zipBlob = buildZipBlob([
       { name: 'floater.js', content: js },
@@ -2224,7 +2227,7 @@ Generated with Floater Studio.
         b.classList.toggle('active', b.dataset.preset === 'jr-classic');
       });
       syncControlsFromState();
-      showGlobalToast('Reset to J.R. Classic defaults');
+      showGlobalToast('Reset to floater.js Classic defaults');
     });
   }
 

@@ -1,6 +1,6 @@
 /**
- * Floater.js v3.0.0 — Zero-dependency Floating Action Button Library
- * Created by Jesse Roper (J.R.)
+ * floater.js v3.0.0 — Zero-Dependency Interactive Widget Library
+ * Created by JesseRoper
  * https://fstudio.jessejesse.com
  * https://github.com/lightfighter719/floater-studio
  * License: MIT

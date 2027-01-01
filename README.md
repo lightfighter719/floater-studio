@@ -1,8 +1,10 @@
-# Floater Studio & Floater.js
+# floater.js — by JesseRoper
 
-> Visual floating action button creator, live drag/popup sandbox, permanent Cloudflare KV embed host, and zero-dependency **`Floater.js`** library — by **Jesse Roper**.
+> Zero-dependency interactive floating widget library, global edge CDN, visual studio, and permanent Cloudflare KV embed host — created by **JesseRoper**.
 
 **Live Studio:** [https://fstudio.jessejesse.com](https://fstudio.jessejesse.com)
+**Interactive Docs:** [https://fstudio.jessejesse.com/docs](https://fstudio.jessejesse.com/docs)
+**Global CDN Script:** [`https://fstudio.jessejesse.com/floater.js`](https://fstudio.jessejesse.com/floater.js)
 **npm CLI:** [`floater-xyz`](https://www.npmjs.com/package/floater-xyz) (`npm i floater-xyz`)
 **Full Library Docs:** [docs/FLOATER_JS.md](./docs/FLOATER_JS.md)
 
@@ -10,7 +12,8 @@
 
 ## Features
 
-- **Zero-Dependency `Floater.js` Output**: Self-contained IIFE script with scoped `.btn-<id>-*` CSS isolation so multiple buttons never collide with host site styles.
+- **Complete Standalone `floater.js` v3.0.0 Library**: Programmatic `Floater.create(options)` API with controller methods, lifecycle events, TypeScript types (`packages/floater-js/index.d.ts`), and zero-code `<script data-floater>` auto-init.
+- **Collision-Free Scoped CSS**: Every instance isolates its CSS under `.btn-<id>-*` so unlimited widgets run safely on any host website worldwide.
 - **Full Visual Customization**:
   - Artwork modes: **Image URL**, **drag-and-drop Base64 upload**, **8 built-in SVG icons**, or **Text / Emoji**.
   - Geometry & Surface: Size (`40–96px`), corner radius (`0–50%`), **Tooltip Background**, **Tooltip Text**, **Tooltip Opacity**, drop shadow presets, border ring, corner anchor + X/Y offsets, and z-index.
@@ -106,4 +109,4 @@ Read the complete guide to creating, customizing, embedding, and extending **`Fl
 
 ## License
 
-MIT — Created by **Jesse Roper**.
+MIT — Created by **JesseRoper**.

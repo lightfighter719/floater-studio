@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Floater Studio — Visual Floating Button Creator &amp; Permanent Embed Host</title>
-  <meta name="description" content="Design, preview, drag-test, publish permanent hosted script embeds, and export zero-dependency Floater.js floating action buttons.">
+  <title>floater.js — by JesseRoper | Interactive Widget Studio &amp; Edge CDN</title>
+  <meta name="description" content="floater.js by JesseRoper — Zero-dependency floating widget library, live interactive studio, permanent global edge embeds, and CLI.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -23,13 +23,13 @@
             </svg>
           </div>
           <div class="brand-text">
-            <h1>Floater Studio</h1>
-            <span class="brand-meta">Floater.js by J.R.</span>
+            <h1>floater.js</h1>
+            <span class="brand-meta">by JesseRoper</span>
           </div>
         </div>
 
         <div class="preset-bar" role="group" aria-label="Starter presets">
-          <button type="button" class="preset-chip active" data-preset="jr-classic" id="preset-jr-classic">J.R. Classic</button>
+          <button type="button" class="preset-chip active" data-preset="jr-classic" id="preset-jr-classic">Classic</button>
           <button type="button" class="preset-chip" data-preset="obsidian-portal" id="preset-obsidian-portal">Portal</button>
           <button type="button" class="preset-chip" data-preset="support-beacon" id="preset-support-beacon">Support</button>
           <button type="button" class="preset-chip" data-preset="cli-link" id="preset-cli-link">Direct Link</button>
@@ -499,7 +499,7 @@
                 <span class="spec-tag mono">v2.4.0</span>
               </div>
 
-              <p class="helper-copy">Generate floating buttons right from your terminal using J.R.'s official zero-code CLI package.</p>
+              <p class="helper-copy">Generate floater.js widgets straight from your terminal with JesseRoper's official zero-code CLI package.</p>
 
               <div class="cli-card">
                 <div class="cli-line">
@@ -522,7 +522,7 @@
               <div class="group-header">
                 <h2 class="group-title">Preset Portability</h2>
               </div>
-              <p class="helper-copy">Save your button settings as JSON or load a previously exported configuration.</p>
+              <p class="helper-copy">Save your floater.js configuration as JSON or import a previously exported preset.</p>
 
               <div class="button-stack">
                 <button type="button" class="btn-secondary full-width" id="btn-export-json">Download Config (.json)</button>
@@ -530,7 +530,7 @@
                   <span>Import Config (.json)</span>
                   <input type="file" id="input-import-json" accept="application/json,.json" hidden>
                 </label>
-                <button type="button" class="btn-ghost full-width" id="btn-reset-defaults">Reset to J.R. Classic Defaults</button>
+                <button type="button" class="btn-ghost full-width" id="btn-reset-defaults">Reset to Classic Defaults</button>
               </div>
             </div>
           </section>
@@ -580,7 +580,7 @@
                 </div>
                 <div class="address-bar mono">
                   <span class="lock-icon" aria-hidden="true">●</span>
-                  <span id="preview-url-display">yoursite.com/test-floater.html</span>
+                  <span id="preview-url-display">yoursite.com/index.html</span>
                 </div>
                 <div class="telemetry-pill mono" id="stage-telemetry">ANCHOR: bottom-right</div>
               </div>
@@ -589,16 +589,16 @@
               <div class="host-viewport theme-dark" id="host-viewport">
                 <div class="host-site-content">
                   <div class="host-nav">
-                    <span class="host-logo">ACME // HOST PAGE</span>
+                    <span class="host-logo">FLOATER.JS // LIVE SANDBOX</span>
                     <div class="host-nav-links">
                       <span>Docs</span>
-                      <span>Showcase</span>
-                      <span>Pricing</span>
+                      <span>CDN</span>
+                      <span>CLI</span>
                     </div>
                   </div>
                   <div class="host-hero">
-                    <h3 class="host-heading">Floating Button Test</h3>
-                    <p class="host-lead">This is a live test sandbox for your generated <code>floater.js</code> script. Hover for the tooltip, drag the button anywhere across the viewport, hold to feel the long-press rumble, or click to launch your modal.</p>
+                    <h3 class="host-heading">floater.js by JesseRoper</h3>
+                    <p class="host-lead">Zero-dependency interactive floating widgets for any website worldwide. Hover for the tooltip, drag freely across the viewport, hold for long-press rumble, or click to launch your modal.</p>
                     <div class="host-hints">
                       <span class="hint-chip">Click → Trigger Action</span>
                       <span class="hint-chip">Drag → Reposition</span>
