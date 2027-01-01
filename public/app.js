@@ -1314,7 +1314,7 @@ Generated with Floater Studio.
 
   function openPreviewPopup() {
     if (state.actionMode === 'link') {
-      showStageToast(`DIRECT LINK → ${state.targetUrl} (${state.linkNewTab ? '_blank' : '_self'})`);
+      showStageToast(`Opens ${state.targetUrl}${state.linkNewTab ? ' in a new tab' : ''}`);
       return;
     }
     popupIsOpen = true;
