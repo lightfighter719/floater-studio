@@ -348,7 +348,42 @@ Just give each button its own unique **Button ID / Embed Slug** and corner ancho
 
 ---
 
-## 9. Using the `floater-js` npm Package
+## 9. Using the `floater-js` CLI & npm Package
+
+### Interactive CLI (`npx floater-js`)
+
+Scaffold a ready-to-open `floater-test.html` page or print a 1-line CDN `<script>` tag straight from any terminal with zero dependencies:
+
+```bash
+# Interactive prompt wizard
+npx floater-js
+
+# Skip prompts and write floater-test.html with defaults
+npx floater-js --yes
+
+# Print only the 1-line <script> tag (pipe straight to clipboard on macOS)
+npx floater-js --tag | pbcopy
+
+# Full non-interactive one-liner
+npx floater-js --url https://jessejesse.com --tooltip "JesseJesse.com" --corner bottom-left --bg "#371a94" --idle float --out demo.html --yes
+```
+
+| Flag | Default | Description |
+| --- | --- | --- |
+| `-u, --url <url>` | `https://jessejesse.com` | Destination URL for iframe popup or direct link |
+| `-t, --tooltip <text>` | `JesseJesse.com` | Hover / touch tooltip label |
+| `-c, --corner <pos>` | `bottom-right` | `bottom-right`, `bottom-left`, `top-right`, or `top-left` |
+| `-s, --size <px>` | `60` | Widget diameter in pixels |
+| `--bg <hex>` / `--color <hex>` | `#371a94` / `#ffffff` | Tooltip background & text colors |
+| `--idle <mode>` | `float` | `float`, `pulse`, or `none` |
+| `--image <url>` | official SVG emblem | Custom artwork URL |
+| `--action <mode>` | `popup` | `popup` or `link` |
+| `-o, --out <filename>` | `floater-test.html` | Output HTML filename |
+| `-y, --yes` | `false` | Skip prompts and write immediately |
+| `--tag` | `false` | Output only the `<script>` tag to stdout |
+| `-v, --version` / `-h, --help` | — | Show CLI version or usage help |
+
+### Library Install (`npm i floater-js`)
 
 Install **floater-js** in any Node, Vite, Next.js, React, Vue, or Astro project:
 

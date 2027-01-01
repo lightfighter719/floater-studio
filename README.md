@@ -26,10 +26,18 @@
 ### 1. Run the Zero-Dependency CLI
 
 ```bash
+# Interactive wizard (generates ready-to-open floater-test.html + CDN tag)
 npx floater-js
+
+# Instant zero-prompt generation or copyable 1-line <script> tag
+npx floater-js --yes
+npx floater-js --tag | pbcopy
+
+# Full custom one-liner
+npx floater-js --url https://jessejesse.com --tooltip "JesseJesse.com" --corner bottom-left --bg "#371a94" --idle float --yes
 ```
 
-Generate an interactive widget test page in seconds — or grab just the `<script>` tag (`npx floater-js --tag`).
+Run `npx floater-js --help` for all flags (`--url`, `--tooltip`, `--corner`, `--size`, `--bg`, `--color`, `--idle`, `--image`, `--action`, `--out`, `--yes`, `--tag`).
 
 ### 2. Drop-In 1-Line Global CDN (Zero Build)
 
