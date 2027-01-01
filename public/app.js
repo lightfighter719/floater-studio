@@ -958,48 +958,353 @@ ${dragJs}
 
   function generateTestHtml() {
     const src = getActiveScriptSrc();
+    const isRemote = src.startsWith('http');
+    const scriptTag = `<script src="${src}" defer></script>`;
     return `<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>floater.js by JesseRoper</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Floater Test — floater.js by JesseRoper</title>
+  ${scriptTag}
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: #090909;
+      color: #f5f5f5;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 560px;
+      text-align: center;
+    }
+
+    .container h1 {
+      font-size: clamp(25px, 5vw, 36px);
+      font-weight: 700;
+      letter-spacing: -1.2px;
+      margin: 0 0 12px;
+    }
+
+    .container p {
+      color: #888;
+      font-size: 14px;
+      margin: 0 0 28px;
+    }
+
+    .code-card {
+      position: relative;
+      padding: 22px;
+      background: #141414;
+      border: 1px solid #292929;
+      border-radius: 14px;
+      text-align: left;
+    }
+
+    .code-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .code-header span {
+      color: #888;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    #copyButton {
+      border: 1px solid #383838;
+      background: #242424;
+      color: #fff;
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    #copyButton:hover {
+      background: #333;
+      border-color: #555;
+    }
+
+    #copyButton.copied {
+      background: #173522;
+      border-color: #28613b;
+      color: #8ee6a7;
+    }
+
+    textarea {
+      display: block;
+      width: 100%;
+      min-height: 90px;
+      resize: vertical;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: #d4d4d4;
+      font-family: "SFMono-Regular", Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.8;
+      overflow-wrap: anywhere;
+    }
+
+    .footer {
+      margin-top: 20px;
+      color: #555;
+      font-size: 12px;
+    }
+
+    .footer a {
+      color: #888;
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      color: #f5f5f5;
+    }
+  </style>
 </head>
+
 <body>
-    <h1>floater.js Demo</h1>
-    <p>Powered by floater.js by JesseRoper — hover, drag, long-press, or click the widget.</p>
-    <script src="${src}"${src.startsWith('http') ? ' defer' : ''}></script>
+  <main class="container">
+    <h1>Just Add This to Your HTML</h1>
+    <p>${isRemote ? "One simple script. That's all it takes." : "Keep floater.js in the same folder — one simple script, that's all it takes."}</p>
+
+    <div class="code-card">
+      <div class="code-header">
+        <span>Floater.js · HTML</span>
+        <button id="copyButton" onclick="copyCode()">
+          Copy Code
+        </button>
+      </div>
+
+      <textarea id="code" readonly spellcheck="false">${scriptTag}</textarea>
+    </div>
+
+    <div class="footer">
+      Powered by <a href="https://fstudio.jessejesse.com" target="_blank" rel="noopener">Floater Studio</a> · by JesseRoper
+    </div>
+  </main>
+
+  <script>
+    async function copyCode() {
+      const code = document.getElementById("code").value;
+      const button = document.getElementById("copyButton");
+
+      try {
+        await navigator.clipboard.writeText(code);
+      } catch {
+        const textarea = document.getElementById("code");
+        textarea.select();
+        document.execCommand("copy");
+        textarea.setSelectionRange(0, 0);
+      }
+
+      button.textContent = "Copied!";
+      button.classList.add("copied");
+
+      setTimeout(() => {
+        button.textContent = "Copy Code";
+        button.classList.remove("copied");
+      }, 2000);
+    }
+  </script>
 </body>
 </html>
 `;
   }
 
   function generateStandaloneHtml() {
-    const js = generateFloaterJs(false);
+    const js = generateFloaterJs(false).replace(/<\/script>/gi, '<\\/script>');
+    const src = getActiveScriptSrc();
+    const displayTag = src.startsWith('http')
+      ? `<script src="${src}" defer></script>`
+      : `<script src="https://cdn.jsdelivr.net/npm/floater-js@3.1.0" defer></script>`;
     return `<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>floater.js by JesseRoper — Standalone</title>
-    <style>
-      body {
-        font-family: system-ui, -apple-system, sans-serif;
-        max-width: 720px;
-        margin: 64px auto;
-        padding: 0 24px;
-        background: #0f1115;
-        color: #f2f4f8;
-      }
-      p { color: #9aa1b0; line-height: 1.6; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Floater Standalone — floater.js by JesseRoper</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: #090909;
+      color: #f5f5f5;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 560px;
+      text-align: center;
+    }
+
+    .container h1 {
+      font-size: clamp(25px, 5vw, 36px);
+      font-weight: 700;
+      letter-spacing: -1.2px;
+      margin: 0 0 12px;
+    }
+
+    .container p {
+      color: #888;
+      font-size: 14px;
+      margin: 0 0 28px;
+    }
+
+    .code-card {
+      position: relative;
+      padding: 22px;
+      background: #141414;
+      border: 1px solid #292929;
+      border-radius: 14px;
+      text-align: left;
+    }
+
+    .code-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .code-header span {
+      color: #888;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    #copyButton {
+      border: 1px solid #383838;
+      background: #242424;
+      color: #fff;
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    #copyButton:hover {
+      background: #333;
+      border-color: #555;
+    }
+
+    #copyButton.copied {
+      background: #173522;
+      border-color: #28613b;
+      color: #8ee6a7;
+    }
+
+    textarea {
+      display: block;
+      width: 100%;
+      min-height: 90px;
+      resize: vertical;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: #d4d4d4;
+      font-family: "SFMono-Regular", Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.8;
+      overflow-wrap: anywhere;
+    }
+
+    .footer {
+      margin-top: 20px;
+      color: #555;
+      font-size: 12px;
+    }
+
+    .footer a {
+      color: #888;
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      color: #f5f5f5;
+    }
+  </style>
 </head>
+
 <body>
-    <h1>floater.js by JesseRoper</h1>
-    <p>This standalone page has <code>floater.js</code> embedded inline. Open it in any browser to test drag, hover tooltip, long-press rumble, and click actions immediately.</p>
-    <script>
+  <main class="container">
+    <h1>Just Add This to Your HTML</h1>
+    <p>Standalone preview with your custom floater.js embedded inline.</p>
+
+    <div class="code-card">
+      <div class="code-header">
+        <span>Floater.js · HTML</span>
+        <button id="copyButton" onclick="copyCode()">
+          Copy Code
+        </button>
+      </div>
+
+      <textarea id="code" readonly spellcheck="false">${displayTag}</textarea>
+    </div>
+
+    <div class="footer">
+      Powered by <a href="https://fstudio.jessejesse.com" target="_blank" rel="noopener">Floater Studio</a> · by JesseRoper
+    </div>
+  </main>
+
+  <script>
+    async function copyCode() {
+      const code = document.getElementById("code").value;
+      const button = document.getElementById("copyButton");
+
+      try {
+        await navigator.clipboard.writeText(code);
+      } catch {
+        const textarea = document.getElementById("code");
+        textarea.select();
+        document.execCommand("copy");
+        textarea.setSelectionRange(0, 0);
+      }
+
+      button.textContent = "Copied!";
+      button.classList.add("copied");
+
+      setTimeout(() => {
+        button.textContent = "Copy Code";
+        button.classList.remove("copied");
+      }, 2000);
+    }
+  </script>
+  <script>
 ${js}
-    </script>
+  </script>
 </body>
 </html>
 `;
