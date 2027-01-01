@@ -165,7 +165,6 @@ Worker configuration lives in [`cloudflare.config.ts`](./cloudflare.config.ts) u
 ```
 
 ---
-
 ## License
 
-MIT — Created by **JesseRoper**.
+[MIT](https://github.com/lightfighter719/floater-studio/blob/main/LICENSE) — Created by **JesseRoper**.
